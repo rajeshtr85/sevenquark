@@ -438,6 +438,138 @@
     .logo-stumble {
       animation: logoStumble 1s cubic-bezier(0.22, 1, 0.36, 1);
     }
+
+    /* ==================== LIGHT MODE THEME ==================== */
+    html.light body {
+      background-color: #F4F7FB;
+      color: #0F172A;
+    }
+    html.light .glass-hud {
+      background: rgba(255, 255, 255, 0.82);
+      border-color: rgba(15, 23, 42, 0.1) !important;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+    html.light .tech-grid-panel {
+      background-image:
+        linear-gradient(to right, rgba(30, 115, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 115, 255, 0.07) 1px, transparent 1px);
+    }
+    html.light .text-white {
+      color: #0F172A !important;
+    }
+    html.light .hover\:text-white:hover {
+      color: #1E73FF !important;
+    }
+    html.light .bg-electric.text-white,
+    html.light .bg-electric .text-white {
+      color: #FFFFFF !important;
+    }
+    html.light .text-ice,
+    html.light .text-ice\/80,
+    html.light .text-ice\/75,
+    html.light .text-ice\/70,
+    html.light .text-ice\/65,
+    html.light .text-ice\/60,
+    html.light .text-ice\/55,
+    html.light .text-ice\/50 {
+      color: #334155 !important;
+    }
+    html.light .text-blue-300 {
+      color: #1D4ED8 !important;
+    }
+    html.light .border-white\/15,
+    html.light .border-white\/10,
+    html.light .border-white\/5 {
+      border-color: rgba(15, 23, 42, 0.12) !important;
+    }
+    html.light .bg-white\/\[0\.03\],
+    html.light .bg-white\/\[0\.02\],
+    html.light .bg-white\/\[0\.015\],
+    html.light .bg-white\/5 {
+      background-color: rgba(15, 23, 42, 0.04) !important;
+    }
+    html.light .bg-white\/15 {
+      background-color: rgba(15, 23, 42, 0.18) !important;
+    }
+    html.light .eng-video-stage {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(30, 115, 255, 0.1), transparent 68%),
+        linear-gradient(to right, rgba(30, 115, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 115, 255, 0.06) 1px, transparent 1px),
+        #EEF2F7;
+      background-size: 100% 100%, 20px 20px, 20px 20px, 100% 100%;
+    }
+    html.light #quark-svg circle.node-core,
+    html.light #quark-svg polygon {
+      fill: #0F172A;
+    }
+    html.light #quark-svg .quark-node.is-active circle.node-core,
+    html.light #quark-svg .quark-star-group.is-active polygon {
+      fill: #1E73FF;
+    }
+    html.light #header-logo circle,
+    html.light #header-logo polygon {
+      fill: #0F172A;
+    }
+    html.light #platforms svg rect[fill^="rgba(15,23,42"] {
+      fill: #F8FAFC !important;
+      stroke: #1E73FF !important;
+    }
+    html.light #platforms svg rect[fill="rgba(30,115,255,0.12)"] {
+      fill: #EFF6FF !important;
+      stroke: rgba(30, 115, 255, 0.35) !important;
+    }
+    html.light #platforms svg line[stroke="#93C5FD"],
+    html.light #platforms svg line[stroke^="rgba(147,197,253"] {
+      stroke: #64748B !important;
+    }
+    html.light #platforms svg path[stroke="#60A5FA"][fill^="rgba(30,115,255"] {
+      fill: #DBEAFE !important;
+      stroke: #1E73FF !important;
+    }
+    /* Engagement Models & Approach Diagrams in Light Mode */
+    html.light #engagement svg rect[fill="#0B111A"],
+    html.light #engagement svg circle[fill="#0B111A"],
+    html.light #engagement svg path[fill="#0F172A"],
+    html.light #approach svg rect[fill="#0F172A"] {
+      fill: #FFFFFF !important;
+      stroke: #1E73FF !important;
+    }
+    html.light #engagement svg rect[stroke="#22C55E"] {
+      stroke: #16A34A !important;
+    }
+    html.light #engagement svg text[fill="#E6ECF5"],
+    html.light #engagement svg text[fill="#93C5FD"],
+    html.light #engagement svg text[fill="#94A3B8"] {
+      fill: #0F172A !important;
+    }
+    html.light #engagement svg text[fill="#86EFAC"] {
+      fill: #15803D !important;
+    }
+    html.light #engagement .text-blue-300\/80 {
+      color: #1D4ED8 !important;
+    }
+    html.light #engagement .text-emerald-300\/90 {
+      color: #15803D !important;
+    }
+    html.light .text-emerald-300,
+    html.light .text-emerald-300\/85 {
+      color: #047857 !important;
+    }
+    html.light .border-emerald-400\/40 {
+      border-color: rgba(5, 150, 105, 0.45) !important;
+    }
+    html.light #engagement svg polygon[fill="rgba(15,23,42,0.75)"] {
+      fill: #BFDBFE !important;
+      stroke: #1E73FF !important;
+    }
+    html.light #policy-modal {
+      background-color: rgba(15, 23, 42, 0.45);
+    }
+    html.light .theme-icon-sun { display: none; }
+    html.light .theme-icon-moon { display: block; }
+    .theme-icon-sun { display: block; }
+    .theme-icon-moon { display: none; }
   </style>
 </head>
 <body class="antialiased selection:bg-electric/30 selection:text-white">
@@ -544,16 +676,34 @@
       </div>
 
       <div class="hidden md:flex items-center gap-3">
+        <button id="theme-toggle-btn" type="button" aria-label="Toggle Light/Dark Mode" title="Switch Theme" class="p-2 rounded-xl border border-white/15 text-ice hover:border-electric/60 hover:text-white transition-colors">
+          <svg class="w-4 h-4 theme-icon-sun" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0-1.414-1.414M7.05 7.05 5.636 5.636M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-4 h-4 theme-icon-moon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
+          </svg>
+        </button>
         <a href="#contact" class="px-5 py-2 rounded-xl bg-electric text-white font-semibold text-xs tracking-wider uppercase hover:bg-blue-500 transition-all shadow-lg shadow-electric/25">
           Contact
         </a>
       </div>
 
-      <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="md:hidden p-2 rounded-lg border border-white/15 text-ice hover:border-electric/60 transition-colors">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
-        </svg>
-      </button>
+      <div class="md:hidden flex items-center gap-2">
+        <button id="theme-toggle-mobile" type="button" aria-label="Toggle Light/Dark Mode" title="Switch Theme" class="p-2 rounded-lg border border-white/15 text-ice hover:border-electric/60 transition-colors">
+          <svg class="w-4 h-4 theme-icon-sun" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0-1.414-1.414M7.05 7.05 5.636 5.636M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-4 h-4 theme-icon-moon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
+          </svg>
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="p-2 rounded-lg border border-white/15 text-ice hover:border-electric/60 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
     </nav>
 
     <div id="mobile-menu" class="hidden md:hidden max-w-7xl mx-auto mt-2 glass-hud border border-white/10 rounded-2xl p-5 shadow-2xl">
@@ -1435,6 +1585,19 @@
       // 1. Dynamic Footer Year
       const yearEl = document.getElementById('year');
       if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // 1a. Light / Dark Mode Switcher (persisted in localStorage)
+      const rootEl = document.documentElement;
+      const savedTheme = localStorage.getItem('sq-theme');
+      if (savedTheme === 'light') {
+        rootEl.classList.add('light');
+      }
+      const toggleTheme = () => {
+        const isLight = rootEl.classList.toggle('light');
+        localStorage.setItem('sq-theme', isLight ? 'light' : 'dark');
+      };
+      document.getElementById('theme-toggle-btn')?.addEventListener('click', toggleTheme);
+      document.getElementById('theme-toggle-mobile')?.addEventListener('click', toggleTheme);
 
       // 2. Mobile Menu Toggle + Outside-Tap + Escape Dismissal + aria-expanded
       const headerEl = document.querySelector('header');
