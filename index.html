@@ -180,9 +180,18 @@
     .quark-node,
     .quark-star-group {
       cursor: pointer;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+      pointer-events: all;
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, filter 0.3s ease;
       transform-box: fill-box;
       transform-origin: center;
+    }
+    .quark-node:focus,
+    .quark-node:focus-visible,
+    .quark-star-group:focus,
+    .quark-star-group:focus-visible {
+      outline: none;
     }
     .quark-halo {
       opacity: 0;
@@ -657,31 +666,38 @@
                   <line id="spoke-5" class="quark-spoke" x1="18.8" y1="32" x2="33.5" y2="40.5" stroke="#1E73FF" stroke-width="3.2" stroke-linecap="round" />
 
                   <g class="quark-node" data-quark="0" tabindex="0" role="button" aria-label="Up Quark">
+                    <circle cx="50" cy="14" r="14" fill="transparent" />
                     <circle class="quark-halo" cx="50" cy="14" r="10.5" fill="rgba(30,115,255,0.22)" stroke="#60A5FA" stroke-width="1" />
                     <circle class="node-core" cx="50" cy="14" r="7.2" fill="#F4F6F9" />
                   </g>
                   <g class="quark-node" data-quark="1" tabindex="0" role="button" aria-label="Charm Quark">
+                    <circle cx="81.2" cy="32" r="14" fill="transparent" />
                     <circle class="quark-halo" cx="81.2" cy="32" r="10.5" fill="rgba(30,115,255,0.22)" stroke="#60A5FA" stroke-width="1" />
                     <circle class="node-core" cx="81.2" cy="32" r="7.2" fill="#F4F6F9" />
                   </g>
                   <g class="quark-node" data-quark="2" tabindex="0" role="button" aria-label="Top Quark">
+                    <circle cx="81.2" cy="68" r="14" fill="transparent" />
                     <circle class="quark-halo" cx="81.2" cy="68" r="10.5" fill="rgba(30,115,255,0.22)" stroke="#60A5FA" stroke-width="1" />
                     <circle class="node-core" cx="81.2" cy="68" r="7.2" fill="#F4F6F9" />
                   </g>
                   <g class="quark-node" data-quark="3" tabindex="0" role="button" aria-label="Down Quark">
+                    <circle cx="50" cy="86" r="14" fill="transparent" />
                     <circle class="quark-halo" cx="50" cy="86" r="10.5" fill="rgba(30,115,255,0.22)" stroke="#60A5FA" stroke-width="1" />
                     <circle class="node-core" cx="50" cy="86" r="7.2" fill="#F4F6F9" />
                   </g>
                   <g class="quark-node" data-quark="4" tabindex="0" role="button" aria-label="Strange Quark">
+                    <circle cx="18.8" cy="68" r="14" fill="transparent" />
                     <circle class="quark-halo" cx="18.8" cy="68" r="10.5" fill="rgba(30,115,255,0.22)" stroke="#60A5FA" stroke-width="1" />
                     <circle class="node-core" cx="18.8" cy="68" r="7.2" fill="#F4F6F9" />
                   </g>
                   <g class="quark-node" data-quark="5" tabindex="0" role="button" aria-label="Bottom Quark">
+                    <circle cx="18.8" cy="32" r="14" fill="transparent" />
                     <circle class="quark-halo" cx="18.8" cy="32" r="10.5" fill="rgba(30,115,255,0.22)" stroke="#60A5FA" stroke-width="1" />
                     <circle class="node-core" cx="18.8" cy="32" r="7.2" fill="#F4F6F9" />
                   </g>
 
                   <g class="quark-star-group" data-quark="star" tabindex="0" role="button" aria-label="The Seventh Quark">
+                    <circle cx="50" cy="50" r="18" fill="transparent" />
                     <circle class="star-ring quark-halo" cx="50" cy="50" r="16" fill="rgba(30,115,255,0.18)" stroke="#60A5FA" stroke-width="1.2" stroke-dasharray="3 2" />
                     <polygon points="50,36.5 53.3,44.3 61.7,43.25 56.6,50 61.7,56.75 53.3,55.7 50,63.5 46.7,55.7 38.3,56.75 43.4,50 38.3,43.25 46.7,44.3" fill="#F4F6F9" />
                   </g>
@@ -1530,13 +1546,52 @@
         if (infoCard) infoCard.classList.add('border-electric/50');
       };
       if (quarkSvg) {
+        let lastScrollY = window.scrollY;
+        let justSelectedAt = 0;
+        let selectedKey = null;
+
+        const originalClear = clearQuarkState;
+        const resetSelection = () => {
+          selectedKey = null;
+          originalClear();
+        };
+
         quarkSvg.querySelectorAll('[data-quark]').forEach((node) => {
           const key = node.getAttribute('data-quark');
-          node.addEventListener('mouseenter', () => activateQuark(key, node));
+          const selectNode = (e) => {
+            if (e) e.stopPropagation();
+            justSelectedAt = Date.now();
+            lastScrollY = window.scrollY;
+            selectedKey = key;
+            activateQuark(key, node);
+          };
+          node.addEventListener('mouseenter', () => {
+            if (!selectedKey) activateQuark(key, node);
+          });
           node.addEventListener('focus', () => activateQuark(key, node));
-          node.addEventListener('click', () => activateQuark(key, node));
+          node.addEventListener('click', selectNode);
+          node.addEventListener('touchend', selectNode, { passive: true });
         });
-        quarkSvg.addEventListener('mouseleave', clearQuarkState);
+
+        quarkSvg.addEventListener('mouseleave', () => {
+          if (!selectedKey) originalClear();
+        });
+
+        document.addEventListener('click', (e) => {
+          if (selectedKey && !quarkSvg.contains(e.target)) {
+            resetSelection();
+          }
+        });
+
+        // Reset selected quark back to unselected mode only after an intentional scroll on mobile
+        window.addEventListener('scroll', () => {
+          if (window.innerWidth >= 1024 || !selectedKey) return;
+          if (Date.now() - justSelectedAt < 400) return;
+          if (Math.abs(window.scrollY - lastScrollY) > 25) {
+            resetSelection();
+            lastScrollY = window.scrollY;
+          }
+        }, { passive: true });
       }
 
       // 7. One-Click Copy Email Feedback
@@ -1771,6 +1826,11 @@
           slingEnabled = val;
           slingToggle.checked = val;
           document.body.classList.toggle('select-none', val);
+          // Lock page scrolling only on mobile view (< 1024px) while Sling is active
+          const lockScroll = val && window.innerWidth < 1024;
+          document.documentElement.style.overflow = lockScroll ? 'hidden' : '';
+          document.body.style.overflow = lockScroll ? 'hidden' : '';
+          document.body.style.touchAction = lockScroll ? 'none' : '';
           isPulling = false;
           isMovingStem = false;
           pullX = 0;
