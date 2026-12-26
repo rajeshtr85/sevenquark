@@ -329,12 +329,14 @@
       animation: engFlowDash 1.8s linear infinite;
     }
     @keyframes engProgressSweep {
-      0% { width: 0%; opacity: 1; }
-      72% { width: 100%; opacity: 1; }
-      90% { width: 100%; opacity: 0.4; }
-      100% { width: 0%; opacity: 0; }
+      0% { transform: scaleX(0); opacity: 1; }
+      72% { transform: scaleX(1); opacity: 1; }
+      90% { transform: scaleX(1); opacity: 0.4; }
+      100% { transform: scaleX(0); opacity: 0; }
     }
     .eng-pipeline-fill {
+      transform-box: fill-box;
+      transform-origin: left center;
       animation: engProgressSweep 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     }
     @keyframes engCubeFloat {
@@ -437,6 +439,214 @@
     }
     .logo-stumble {
       animation: logoStumble 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Interactive Parallax 3D Gyroscope Core (Hero) */
+    .gyro-viewport {
+      perspective: 900px;
+    }
+    .gyro-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.16s ease-out;
+      will-change: transform;
+    }
+    .gyro-ring {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      border-radius: 9999px;
+      transform-style: preserve-3d;
+      pointer-events: none;
+    }
+    @keyframes gyroSpin1 {
+      from { transform: rotateX(68deg) rotateY(14deg) rotateZ(0deg); }
+      to   { transform: rotateX(68deg) rotateY(14deg) rotateZ(360deg); }
+    }
+    @keyframes gyroSpin2 {
+      from { transform: rotateX(-52deg) rotateY(42deg) rotateZ(360deg); }
+      to   { transform: rotateX(-52deg) rotateY(42deg) rotateZ(0deg); }
+    }
+    @keyframes gyroSpin3 {
+      from { transform: rotateX(22deg) rotateY(-64deg) rotateZ(0deg); }
+      to   { transform: rotateX(22deg) rotateY(-64deg) rotateZ(360deg); }
+    }
+    @keyframes gyroGlide {
+      0%, 100% { transform: rotateX(4deg) rotateY(-6deg); }
+      50%      { transform: rotateX(-4deg) rotateY(6deg); }
+    }
+    .gyro-auto-glide {
+      animation: gyroGlide 7s ease-in-out infinite;
+    }
+    .gyro-ring-1 {
+      width: 96%;
+      height: 96%;
+      border: 1.5px solid rgba(30, 115, 255, 0.55);
+      box-shadow: 0 0 18px rgba(30, 115, 255, 0.22), inset 0 0 12px rgba(30, 115, 255, 0.12);
+      animation: gyroSpin1 14s linear infinite;
+    }
+    .gyro-ring-2 {
+      width: 82%;
+      height: 82%;
+      border: 1.5px dashed rgba(96, 165, 250, 0.65);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.18);
+      animation: gyroSpin2 11s linear infinite;
+    }
+    .gyro-ring-3 {
+      width: 68%;
+      height: 68%;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      animation: gyroSpin3 9s linear infinite;
+    }
+    .gyro-dot {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: #60A5FA;
+      box-shadow: 0 0 10px rgba(96, 165, 250, 0.95);
+    }
+    .gyro-core {
+      background: radial-gradient(circle at 35% 30%, rgba(56, 189, 248, 0.28), rgba(30, 115, 255, 0.12) 55%, rgba(6, 10, 16, 0.78));
+      border: 1px solid rgba(96, 165, 250, 0.5);
+      box-shadow: 0 0 36px rgba(30, 115, 255, 0.28), inset 0 0 22px rgba(96, 165, 250, 0.18);
+    }
+    html.light .gyro-ring-1 {
+      border-color: rgba(30, 115, 255, 0.65);
+      box-shadow: 0 0 16px rgba(30, 115, 255, 0.18);
+    }
+    html.light .gyro-ring-2 {
+      border-color: rgba(29, 78, 216, 0.5);
+    }
+    html.light .gyro-ring-3 {
+      border-color: rgba(15, 23, 42, 0.22);
+    }
+    html.light .gyro-core {
+      background: radial-gradient(circle at 35% 30%, #FFFFFF, #EFF6FF 60%, #DBEAFE);
+      border-color: rgba(30, 115, 255, 0.45);
+      box-shadow: 0 10px 28px rgba(30, 115, 255, 0.16), inset 0 0 18px rgba(30, 115, 255, 0.1);
+    }
+    @keyframes chipFloat {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-4px); }
+    }
+    .gyro-chip {
+      animation: chipFloat 4.2s ease-in-out infinite;
+    }
+    .gyro-orbit-label {
+      position: absolute;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(230, 236, 245, 0.34);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+    }
+    html.light .gyro-orbit-label {
+      color: rgba(15, 23, 42, 0.28);
+    }
+    @media (min-width: 640px) {
+      .gyro-orbit-label {
+        font-size: 10px;
+      }
+    }
+
+    /* Live Engineering Command HUD (Hero Option 3) */
+    @keyframes hudWaveScroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .hud-wave-track {
+      animation: hudWaveScroll 6s linear infinite;
+    }
+    @keyframes hudBarSweep {
+      0%   { width: 8%; }
+      30%  { width: 38%; }
+      62%  { width: 68%; }
+      88%  { width: 100%; }
+      100% { width: 100%; }
+    }
+    .hud-pipeline-progress {
+      animation: hudBarSweep 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    @keyframes hudEqBar {
+      0%, 100% { transform: scaleY(0.35); opacity: 0.5; }
+      50%      { transform: scaleY(1); opacity: 1; }
+    }
+    .hud-eq-bar {
+      transform-origin: bottom;
+      animation: hudEqBar 1.5s ease-in-out infinite;
+    }
+    .hud-screen {
+      background:
+        linear-gradient(to right, rgba(30, 115, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 115, 255, 0.06) 1px, transparent 1px),
+        rgba(6, 10, 16, 0.72);
+      background-size: 20px 20px;
+    }
+    html.light .hud-screen {
+      background:
+        linear-gradient(to right, rgba(30, 115, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 115, 255, 0.08) 1px, transparent 1px),
+        #EEF2F7;
+      background-size: 20px 20px;
+    }
+    html.light .hud-pill {
+      background-color: #FFFFFF !important;
+      border-color: rgba(15, 23, 42, 0.12) !important;
+    }
+
+    /* Orbiting Full-Spectrum Discipline Hub (Hero Option 2) */
+    @keyframes hubSpinCW {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes hubSpinCCW {
+      from { transform: rotate(360deg); }
+      to   { transform: rotate(0deg); }
+    }
+    .hub-ring-outer {
+      animation: hubSpinCW 28s linear infinite;
+    }
+    .hub-ring-mid {
+      animation: hubSpinCCW 22s linear infinite;
+    }
+    .hub-ring-inner {
+      animation: hubSpinCW 16s linear infinite;
+    }
+    .hub-badge-outer {
+      animation: hubSpinCCW 28s linear infinite;
+    }
+    .hub-badge-mid {
+      animation: hubSpinCW 22s linear infinite;
+    }
+    .hub-badge-inner {
+      animation: hubSpinCCW 16s linear infinite;
+    }
+    .hub-pill {
+      background: rgba(11, 17, 26, 0.88);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      color: #E6ECF5;
+      box-shadow: 0 0 14px rgba(30, 115, 255, 0.25);
+    }
+    .hub-core {
+      background: radial-gradient(circle at 32% 30%, #38BDF8, #1E73FF 60%, #1D4ED8);
+      box-shadow: 0 0 32px rgba(30, 115, 255, 0.55), inset 0 0 12px rgba(255, 255, 255, 0.35);
+    }
+    html.light .hub-pill {
+      background: #FFFFFF;
+      border-color: rgba(30, 115, 255, 0.45);
+      color: #0F172A;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
+    }
+    html.light .hub-core {
+      background: radial-gradient(circle at 32% 30%, #60A5FA, #1E73FF 65%, #1D4ED8);
+      box-shadow: 0 10px 26px rgba(30, 115, 255, 0.35);
     }
 
     /* ==================== LIGHT MODE THEME ==================== */
@@ -737,41 +947,77 @@
             Seven Quark Technologies LLP partners with enterprises and product leaders across hardware, embedded firmware, mechanical design, industrial automation, validation labs, and modular enterprise SaaS platforms - delivering turnkey R&amp;D programs at scale.
           </p>
 
-          <div class="hero-reveal mt-8 flex flex-wrap items-center gap-4" style="animation-delay: 0.35s;">
-            <a href="#capabilities" class="px-7 py-3.5 rounded-xl bg-electric text-white font-semibold text-sm hover:bg-blue-500 transition-all shadow-lg shadow-electric/30">
+          <div class="hero-reveal mt-8 flex flex-nowrap sm:flex-wrap items-center gap-2.5 sm:gap-4" style="animation-delay: 0.35s;">
+            <a href="#capabilities" class="flex-1 sm:flex-none text-center whitespace-nowrap px-3.5 sm:px-7 py-3 sm:py-3.5 rounded-xl bg-electric text-white font-semibold text-xs sm:text-sm hover:bg-blue-500 transition-all shadow-lg shadow-electric/30">
               Explore Capabilities
             </a>
-            <a href="#contact" class="px-7 py-3.5 rounded-xl glass-hud border border-white/15 text-ice font-semibold text-sm hover:border-electric/60 hover:text-white transition-all">
+            <a href="#contact" class="flex-1 sm:flex-none text-center whitespace-nowrap px-3.5 sm:px-7 py-3 sm:py-3.5 rounded-xl glass-hud border border-white/15 text-ice font-semibold text-xs sm:text-sm hover:border-electric/60 hover:text-white transition-all">
               contact@sevenquark.in
             </a>
           </div>
         </div>
 
         <div class="lg:col-span-5 hero-reveal" style="animation-delay: 0.3s;">
-          <div class="glass-hud tech-grid-panel border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl shadow-black/40 relative overflow-hidden">
+          <div class="glass-hud tech-grid-panel border border-white/10 rounded-3xl p-5 sm:p-6 shadow-2xl shadow-black/40 relative overflow-hidden">
             <div class="absolute -top-24 -right-24 w-56 h-56 bg-electric/15 rounded-full blur-3xl pointer-events-none"></div>
             <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
-            <div class="relative z-10 flex items-center justify-center py-4 sm:py-6">
-              <div class="relative w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center">
-                <svg viewBox="0 0 200 200" class="w-full h-full overflow-visible">
-                  <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(30,115,255,0.22)" stroke-width="1" stroke-dasharray="4 6" class="orbit-cw" style="transform-origin: 100px 100px;" />
-                  <circle cx="100" cy="100" r="64" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="2 5" class="orbit-ccw" style="transform-origin: 100px 100px;" />
-                  <line x1="100" y1="6" x2="100" y2="26" stroke="rgba(30,115,255,0.45)" stroke-width="1.2" />
-                  <line x1="100" y1="174" x2="100" y2="194" stroke="rgba(30,115,255,0.45)" stroke-width="1.2" />
-                  <line x1="6" y1="100" x2="26" y2="100" stroke="rgba(30,115,255,0.45)" stroke-width="1.2" />
-                  <line x1="174" y1="100" x2="194" y2="100" stroke="rgba(30,115,255,0.45)" stroke-width="1.2" />
-                  <circle cx="100" cy="100" r="42" fill="rgba(30,115,255,0.08)" stroke="rgba(96,165,250,0.45)" stroke-width="1.5" />
+            <!-- Orbiting Full-Spectrum Discipline Hub -->
+            <div class="relative z-10 flex items-center justify-center py-2 sm:py-3">
+              <div class="relative w-[240px] h-[240px] sm:w-[290px] sm:h-[290px] flex items-center justify-center select-none">
+
+                <!-- Static Laser Spokes Background -->
+                <svg viewBox="0 0 240 240" class="absolute inset-0 w-full h-full pointer-events-none" fill="none" aria-hidden="true">
+                  <circle cx="120" cy="120" r="108" stroke="rgba(30,115,255,0.22)" stroke-width="1" stroke-dasharray="4 5" />
+                  <circle cx="120" cy="120" r="82" stroke="rgba(96,165,250,0.24)" stroke-width="1" stroke-dasharray="3 4" />
+                  <circle cx="120" cy="120" r="56" stroke="rgba(96,165,250,0.32)" stroke-width="1" />
+                  <line x1="120" y1="12" x2="120" y2="228" stroke="rgba(30,115,255,0.12)" stroke-width="1" />
+                  <line x1="12" y1="120" x2="228" y2="120" stroke="rgba(30,115,255,0.12)" stroke-width="1" />
+                  <line x1="44" y1="44" x2="196" y2="196" stroke="rgba(30,115,255,0.08)" stroke-width="1" />
+                  <line x1="196" y1="44" x2="44" y2="196" stroke="rgba(30,115,255,0.08)" stroke-width="1" />
                 </svg>
-                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-                  <span class="font-mono text-[10px] tracking-[0.22em] text-blue-300 uppercase">Full</span>
-                  <span class="text-xl sm:text-2xl font-black text-white tracking-tight mt-0.5">Lifecycle</span>
-                  <span class="font-mono text-[9px] tracking-[0.2em] text-ice/55 uppercase mt-1">R&amp;D Partner</span>
+
+                <!-- Outer Orbit Layer (Stage 3: Deployment & Scale — AUTO, SAAS) -->
+                <div class="hub-ring-outer absolute inset-[5%] rounded-full">
+                  <div class="absolute top-1/2 right-0 translate-x-1/2 -translate-y-1/2">
+                    <div class="hub-badge-outer hub-pill px-2.5 py-1 rounded-full font-mono text-[9px] sm:text-[10px] font-bold tracking-wider">AUTO</div>
+                  </div>
+                  <div class="absolute top-1/2 left-0 -translate-x-1/2 -translate-y-1/2">
+                    <div class="hub-badge-outer hub-pill px-2.5 py-1 rounded-full font-mono text-[9px] sm:text-[10px] font-bold tracking-wider">SAAS</div>
+                  </div>
+                </div>
+
+                <!-- Middle Orbit Layer (Stage 2: Integration & Validation — MECH, LAB) -->
+                <div class="hub-ring-mid absolute inset-[16%] rounded-full">
+                  <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2">
+                    <div class="hub-badge-mid hub-pill px-2.5 py-0.5 rounded-full font-mono text-[9px] font-bold tracking-wider">MECH</div>
+                  </div>
+                  <div class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2">
+                    <div class="hub-badge-mid hub-pill px-2.5 py-0.5 rounded-full font-mono text-[9px] font-bold tracking-wider">LAB</div>
+                  </div>
+                </div>
+
+                <!-- Inner Orbit Layer (Stage 1: Core Foundation — HW, FW) -->
+                <div class="hub-ring-inner absolute inset-[27%] rounded-full">
+                  <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2">
+                    <div class="hub-badge-inner hub-pill px-2 py-0.5 rounded-full font-mono text-[8px] sm:text-[9px] font-bold tracking-wider text-blue-300">HW</div>
+                  </div>
+                  <div class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2">
+                    <div class="hub-badge-inner hub-pill px-2 py-0.5 rounded-full font-mono text-[8px] sm:text-[9px] font-bold tracking-wider text-blue-300">FW</div>
+                  </div>
+                </div>
+
+                <!-- Glowing Central 7Q Core -->
+                <div class="hub-core relative z-10 w-16 h-16 sm:w-20 sm:h-20 rounded-full flex flex-col items-center justify-center text-center">
+                  <span class="font-mono text-[8px] sm:text-[9px] tracking-[0.2em] text-blue-100 uppercase">7Q</span>
+                  <span class="text-sm sm:text-base font-black text-white leading-none mt-0.5">CORE</span>
+                  <span class="font-mono text-[7px] sm:text-[8px] tracking-[0.14em] text-blue-100/80 uppercase mt-1">ER&amp;D</span>
                 </div>
               </div>
             </div>
 
-            <div class="relative z-10 mt-3 pt-5 border-t border-white/10 grid grid-cols-3 gap-3 text-center">
+            <!-- Bottom Trust Strip -->
+            <div class="relative z-10 mt-4 pt-4 border-t border-white/10 grid grid-cols-3 gap-2.5 sm:gap-3 text-center">
               <div class="p-2.5 rounded-2xl bg-white/[0.02] border border-white/5">
                 <p class="font-mono text-sm font-bold text-white">100%</p>
                 <p class="font-mono text-[9px] tracking-wider text-ice/55 uppercase mt-1">IP Ownership</p>
@@ -1000,7 +1246,7 @@
 
           <!-- Card 07 (Centered + Seated 3D Robot) -->
           <div class="relative md:col-span-2 md:w-[calc(50%-0.5rem)] md:mx-auto lg:col-span-1 lg:col-start-2 lg:w-full lg:mx-0">
-            <div class="seated-robot hidden sm:block absolute -bottom-3.5 right-4 z-20 w-14 h-14 pointer-events-none select-none" aria-hidden="true">
+            <div class="seated-robot block absolute -bottom-2.5 sm:-bottom-3.5 right-3 sm:right-4 z-20 w-11 h-11 sm:w-14 sm:h-14 pointer-events-none select-none" aria-hidden="true">
               <svg viewBox="0 0 64 64" fill="none">
                 <defs>
                   <linearGradient id="robHead" x1="0" y1="0" x2="1" y2="1">
@@ -1276,12 +1522,15 @@
                 Live Pipeline
               </div>
               <svg viewBox="0 0 360 110" class="w-full h-full max-w-[440px]" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="pipelineGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#1E73FF" />
+                    <stop offset="55%" stop-color="#60A5FA" />
+                    <stop offset="100%" stop-color="#FFFFFF" />
+                  </linearGradient>
+                </defs>
                 <line x1="48" y1="62" x2="312" y2="62" stroke="rgba(148,163,184,0.28)" stroke-width="3" stroke-linecap="round" />
-                <foreignObject x="48" y="60" width="264" height="4">
-                  <div xmlns="http://www.w3.org/1999/xhtml" class="w-full h-full rounded-full overflow-hidden">
-                    <div class="eng-pipeline-fill h-full rounded-full bg-gradient-to-r from-electric via-blue-400 to-white"></div>
-                  </div>
-                </foreignObject>
+                <rect class="eng-pipeline-fill" x="48" y="60.5" width="264" height="3" rx="1.5" fill="url(#pipelineGrad)" />
                 <g>
                   <circle cx="48" cy="62" r="10" fill="#0B111A" stroke="#60A5FA" stroke-width="2" />
                   <circle cx="48" cy="62" r="4" fill="#38BDF8" class="eng-node-pulse" />
@@ -1661,6 +1910,24 @@
           card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
         });
       });
+
+      // 5a. Hero Interactive Parallax 3D Gyroscope Tilt (Desktop)
+      const gyroCard = document.getElementById('hero-gyro-card');
+      const gyroStage = document.getElementById('hero-gyro-stage');
+      if (gyroCard && gyroStage) {
+        gyroCard.addEventListener('mousemove', (e) => {
+          if (window.innerWidth < 1024) return;
+          const rect = gyroCard.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          gyroStage.classList.remove('gyro-auto-glide');
+          gyroStage.style.transform = `rotateX(${(-y * 22).toFixed(1)}deg) rotateY(${(x * 24).toFixed(1)}deg)`;
+        });
+        gyroCard.addEventListener('mouseleave', () => {
+          gyroStage.style.transform = '';
+          gyroStage.classList.add('gyro-auto-glide');
+        });
+      }
 
       // 6. Interactive Seven Quark Logo
       const quarkSvg = document.getElementById('quark-svg');
