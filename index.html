@@ -47,7 +47,7 @@
   <!-- Fonts: Montserrat & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -78,13 +78,9 @@
       overflow-x: hidden;
     }
 
-    section[id] {
-      scroll-margin-top: 84px;
-    }
+    section[id] { scroll-margin-top: 84px; }
     @media (min-width: 1024px) {
-      section[id] {
-        scroll-margin-top: 0px;
-      }
+      section[id] { scroll-margin-top: 0px; }
     }
 
     .tech-grid-panel {
@@ -112,73 +108,41 @@
       transition: width 0.08s linear;
     }
 
-    #bg-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    #sling-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 60;
-      pointer-events: none;
-    }
+    #bg-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+    #sling-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 60; pointer-events: none; }
 
     @keyframes heroFadeUp {
       0% { opacity: 0; transform: translateY(14px); }
       100% { opacity: 1; transform: translateY(0); }
     }
-    .hero-reveal {
-      opacity: 0;
-      animation: heroFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    .hero-reveal { opacity: 0; animation: heroFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
     .reveal-on-scroll {
       opacity: 0;
       transform: translateY(14px);
       transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .reveal-on-scroll.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
 
     @keyframes sysPulse {
       0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(30, 115, 255, 0.7); }
       50% { opacity: 0.65; box-shadow: 0 0 0 6px rgba(30, 115, 255, 0); }
     }
-    .sys-dot {
-      animation: sysPulse 2.2s infinite;
-    }
+    .sys-dot { animation: sysPulse 2.2s infinite; }
 
     /* Spotlight Hover Bento Cards + Compact Blueprint Background */
-    .spotlight-card {
-      position: relative;
-      overflow: hidden;
-    }
+    .spotlight-card { position: relative; overflow: hidden; }
     .spotlight-card::before {
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(
-        380px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(30, 115, 255, 0.14),
-        transparent 45%
-      );
+      background: radial-gradient(380px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(30, 115, 255, 0.14), transparent 45%);
       opacity: 0;
       transition: opacity 0.35s ease;
       pointer-events: none;
       z-index: 1;
     }
-    .spotlight-card:hover::before {
-      opacity: 1;
-    }
+    .spotlight-card:hover::before { opacity: 1; }
     .card-bg-blueprint {
       position: absolute;
       right: -10px;
@@ -191,31 +155,15 @@
       pointer-events: none;
       z-index: 0;
     }
-    .spotlight-card:hover .card-bg-blueprint {
-      opacity: 0.16;
-      transform: scale(1.03);
-    }
+    .spotlight-card:hover .card-bg-blueprint { opacity: 0.16; transform: scale(1.03); }
 
     /* Interactive Quark Logo SVG Animations */
-    @keyframes orbitCW {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    @keyframes orbitCCW {
-      from { transform: rotate(360deg); }
-      to { transform: rotate(0deg); }
-    }
-    .orbit-cw {
-      transform-origin: 50px 50px;
-      animation: orbitCW 24s linear infinite;
-    }
-    .orbit-ccw {
-      transform-origin: 50px 50px;
-      animation: orbitCCW 18s linear infinite;
-    }
+    @keyframes orbitCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes orbitCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    .orbit-cw { transform-origin: 50px 50px; animation: orbitCW 24s linear infinite; }
+    .orbit-ccw { transform-origin: 50px 50px; animation: orbitCCW 18s linear infinite; }
 
-    .quark-node,
-    .quark-star-group {
+    .quark-node, .quark-star-group {
       cursor: pointer;
       outline: none;
       -webkit-tap-highlight-color: transparent;
@@ -231,44 +179,18 @@
       transform: scale(0.75);
       transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .quark-edge,
-    .quark-spoke {
-      transition: stroke 0.3s ease, stroke-width 0.3s ease, opacity 0.3s ease, filter 0.3s ease;
-    }
+    .quark-edge, .quark-spoke { transition: stroke 0.3s ease, stroke-width 0.3s ease, opacity 0.3s ease, filter 0.3s ease; }
     #quark-svg.has-active .quark-node:not(.is-active),
-    #quark-svg.has-active .quark-star-group:not(.is-active) {
-      opacity: 0.35;
-    }
+    #quark-svg.has-active .quark-star-group:not(.is-active) { opacity: 0.35; }
     #quark-svg.has-active .quark-edge:not(.is-active),
-    #quark-svg.has-active .quark-spoke:not(.is-active) {
-      opacity: 0.25;
-    }
-    .quark-node.is-active {
-      transform: scale(1.18);
-      filter: drop-shadow(0 0 8px rgba(30, 115, 255, 0.95));
-    }
-    .quark-node.is-active .quark-halo {
-      opacity: 1;
-      transform: scale(1.35);
-    }
-    .quark-node.is-active circle.node-core {
-      fill: #FFFFFF;
-      stroke: #1E73FF;
-      stroke-width: 1.8;
-    }
-    .quark-star-group.is-active {
-      transform: scale(1.16);
-      filter: drop-shadow(0 0 12px rgba(30, 115, 255, 1));
-    }
-    .quark-star-group.is-active polygon {
-      fill: #FFFFFF;
-    }
-    .quark-star-group.is-active .star-ring {
-      opacity: 1;
-      transform: scale(1.25);
-    }
-    .quark-edge.is-active,
-    .quark-spoke.is-active {
+    #quark-svg.has-active .quark-spoke:not(.is-active) { opacity: 0.25; }
+    .quark-node.is-active { transform: scale(1.18); filter: drop-shadow(0 0 8px rgba(30, 115, 255, 0.95)); }
+    .quark-node.is-active .quark-halo { opacity: 1; transform: scale(1.35); }
+    .quark-node.is-active circle.node-core { fill: #FFFFFF; stroke: #1E73FF; stroke-width: 1.8; }
+    .quark-star-group.is-active { transform: scale(1.16); filter: drop-shadow(0 0 12px rgba(30, 115, 255, 1)); }
+    .quark-star-group.is-active polygon { fill: #FFFFFF; }
+    .quark-star-group.is-active .star-ring { opacity: 1; transform: scale(1.25); }
+    .quark-edge.is-active, .quark-spoke.is-active {
       stroke: #60A5FA;
       stroke-width: 4.2;
       opacity: 1;
@@ -288,54 +210,29 @@
       animation: emailShimmer 4.5s ease-in-out infinite;
       pointer-events: none;
     }
-    @keyframes emailFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-3px); }
-    }
-    .email-float {
-      animation: emailFloat 4s ease-in-out infinite;
-    }
+    @keyframes emailFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+    .email-float { animation: emailFloat 4s ease-in-out infinite; }
 
-    /* Phase Card Animated Icons & Stages */
-    @keyframes phaseSpinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    @keyframes phaseSpinRev {
-      from { transform: rotate(360deg); }
-      to { transform: rotate(0deg); }
-    }
-    @keyframes phaseWave {
-      0%, 100% { stroke-dashoffset: 0; }
-      50% { stroke-dashoffset: 18; }
-    }
-    @keyframes phaseLaunch {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-3.5px); }
-    }
+    /* Phase Card & Engagement Animated Icons */
+    @keyframes phaseSpinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes phaseSpinRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes phaseWave { 0%, 100% { stroke-dashoffset: 0; } 50% { stroke-dashoffset: 18; } }
+    @keyframes phaseLaunch { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3.5px); } }
     .icon-spin-slow { transform-origin: center; animation: phaseSpinSlow 10s linear infinite; }
     .icon-spin-rev { transform-origin: center; animation: phaseSpinRev 8s linear infinite; }
     .icon-wave { stroke-dasharray: 6 3; animation: phaseWave 2.4s ease-in-out infinite; }
     .icon-launch { animation: phaseLaunch 2.2s ease-in-out infinite; }
 
     @keyframes railComet {
-      0%   { left: -12%; opacity: 0; }
-      12%  { opacity: 1; }
-      88%  { opacity: 1; }
+      0% { left: -12%; opacity: 0; }
+      12% { opacity: 1; }
+      88% { opacity: 1; }
       100% { left: 100%; opacity: 0; }
     }
-    .approach-rail-comet {
-      animation: railComet 4.8s ease-in-out infinite;
-    }
-    @keyframes altTickScroll {
-      from { transform: translateY(-16px); }
-      to   { transform: translateY(16px); }
-    }
-    .alt-ticks-scroll {
-      animation: altTickScroll 2.2s linear infinite;
-    }
+    .approach-rail-comet { animation: railComet 4.8s ease-in-out infinite; }
+    @keyframes altTickScroll { from { transform: translateY(-16px); } to { transform: translateY(16px); } }
+    .alt-ticks-scroll { animation: altTickScroll 2.2s linear infinite; }
 
-    /* Engagement & AI/ML Animated Stages */
     .eng-video-stage {
       background:
         radial-gradient(circle at 50% 50%, rgba(30, 115, 255, 0.12), transparent 68%),
@@ -344,76 +241,37 @@
         rgba(6, 10, 16, 0.72);
       background-size: 100% 100%, 20px 20px, 20px 20px, 100% 100%;
     }
-    @keyframes engFlowDash {
-      from { stroke-dashoffset: 48; }
-      to { stroke-dashoffset: 0; }
-    }
-    .eng-flow-line {
-      stroke-dasharray: 6 6;
-      animation: engFlowDash 1.8s linear infinite;
-    }
+    @keyframes engFlowDash { from { stroke-dashoffset: 48; } to { stroke-dashoffset: 0; } }
+    .eng-flow-line { stroke-dasharray: 6 6; animation: engFlowDash 1.8s linear infinite; }
     @keyframes engProgressSweep {
       0% { transform: scaleX(0); opacity: 1; }
       72% { transform: scaleX(1); opacity: 1; }
       90% { transform: scaleX(1); opacity: 0.4; }
       100% { transform: scaleX(0); opacity: 0; }
     }
-    .eng-pipeline-fill {
-      transform-box: fill-box;
-      transform-origin: left center;
-      animation: engProgressSweep 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-    }
-    @keyframes engCubeFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
-    }
-    .eng-cube-float {
-      animation: engCubeFloat 3s ease-in-out infinite;
-    }
-    @keyframes engNodePulse {
-      0%, 100% { opacity: 0.55; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.12); }
-    }
-    .eng-node-pulse {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: engNodePulse 2.4s ease-in-out infinite;
-    }
-    @keyframes saasWaveBar {
-      0%, 100% { transform: scaleY(0.45); opacity: 0.55; }
-      50% { transform: scaleY(1); opacity: 1; }
-    }
-    .saas-bar {
-      transform-box: fill-box;
-      transform-origin: bottom;
-      animation: saasWaveBar 1.8s ease-in-out infinite;
-    }
+    .eng-pipeline-fill { transform-box: fill-box; transform-origin: left center; animation: engProgressSweep 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    @keyframes engCubeFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+    .eng-cube-float { animation: engCubeFloat 3s ease-in-out infinite; }
+    @keyframes engNodePulse { 0%, 100% { opacity: 0.55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.12); } }
+    .eng-node-pulse { transform-box: fill-box; transform-origin: center; animation: engNodePulse 2.4s ease-in-out infinite; }
+    @keyframes saasWaveBar { 0%, 100% { transform: scaleY(0.45); opacity: 0.55; } 50% { transform: scaleY(1); opacity: 1; } }
+    .saas-bar { transform-box: fill-box; transform-origin: bottom; animation: saasWaveBar 1.8s ease-in-out infinite; }
 
-    /* Autonomous 3D Flying Drones */
+    /* Autonomous 3D Flying Drones + HP Bar */
     .flying-drone {
       position: fixed;
+      top: 0;
+      left: 0;
       z-index: 40;
       width: 66px;
       height: 44px;
       pointer-events: none;
       filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.55));
-      will-change: transform;
+      will-change: transform, opacity;
     }
-    .drone-svg-inner {
-      width: 100%;
-      height: 100%;
-      transform-origin: center;
-      transition: transform 0.08s linear;
-    }
-    @keyframes rotorBlur {
-      0%, 100% { transform: scaleX(1); opacity: 0.9; }
-      50% { transform: scaleX(0.25); opacity: 0.45; }
-    }
-    .drone-rotor {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: rotorBlur 0.14s linear infinite;
-    }
+    .drone-svg-inner { width: 100%; height: 100%; transform-origin: center; }
+    @keyframes rotorBlur { 0%, 100% { transform: scaleX(1); opacity: 0.9; } 50% { transform: scaleX(0.25); opacity: 0.45; } }
+    .drone-rotor { transform-box: fill-box; transform-origin: center; animation: rotorBlur 0.14s linear infinite; }
     @keyframes dronePatrolA {
       0%   { transform: translate(12vw, 18vh) rotate(6deg); }
       25%  { transform: translate(76vw, 24vh) rotate(-4deg); }
@@ -430,28 +288,15 @@
     }
     .drone-a { animation: dronePatrolA 18s ease-in-out infinite; }
     .drone-b { animation: dronePatrolB 21s ease-in-out infinite; }
-    .flying-drone.is-stunned {
-      animation-play-state: paused;
-    }
+    .flying-drone.is-stunned { animation-play-state: paused; }
 
-    /* Seated 3D Robot on Card 07 */
-    @keyframes robotBob {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-3px); }
-    }
-    @keyframes robotWave {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-18deg); }
-    }
-    .seated-robot {
-      animation: robotBob 3.2s ease-in-out infinite;
-    }
-    .robot-wave-arm {
-      transform-origin: 48px 34px;
-      animation: robotWave 2.4s ease-in-out infinite;
-    }
+    /* Seated 3D Robot */
+    @keyframes robotBob { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-3px); } }
+    @keyframes robotWave { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-18deg); } }
+    .seated-robot { animation: robotBob 3.2s ease-in-out infinite; }
+    .robot-wave-arm { transform-origin: 48px 34px; animation: robotWave 2.4s ease-in-out infinite; }
 
-    /* Header Logo Stumble Animation */
+    /* Header Logo Stumble */
     @keyframes logoStumble {
       0%   { transform: translateY(0) rotate(0deg); }
       18%  { transform: translateY(9px) rotate(140deg); }
@@ -461,19 +306,11 @@
       90%  { transform: translateY(2px) rotate(365deg); }
       100% { transform: translateY(0) rotate(360deg); }
     }
-    .logo-stumble {
-      animation: logoStumble 1s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .logo-stumble { animation: logoStumble 1s cubic-bezier(0.22, 1, 0.36, 1); }
 
     /* Orbiting Full-Spectrum Discipline Hub */
-    @keyframes hubSpinCW {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    @keyframes hubSpinCCW {
-      from { transform: rotate(360deg); }
-      to { transform: rotate(0deg); }
-    }
+    @keyframes hubSpinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes hubSpinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
     .hub-ring-outer { animation: hubSpinCW 28s linear infinite; }
     .hub-ring-mid   { animation: hubSpinCCW 22s linear infinite; }
     .hub-ring-inner { animation: hubSpinCW 16s linear infinite; }
@@ -490,15 +327,46 @@
       background: radial-gradient(circle at 32% 30%, #38BDF8, #1E73FF 60%, #1D4ED8);
       box-shadow: 0 0 32px rgba(30, 115, 255, 0.55), inset 0 0 12px rgba(255, 255, 255, 0.35);
     }
-    html.light .hub-pill {
-      background: #FFFFFF;
-      border-color: rgba(30, 115, 255, 0.45);
-      color: #0F172A;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
+
+    /* Height-aware responsive scaling for ALL sections on laptop screens (1280x832 & 1024x666) */
+    @media (min-width: 1024px) and (max-height: 860px) {
+      section.lg\:h-screen { height: auto !important; min-height: 100vh !important; padding-top: 4.5rem !important; padding-bottom: 1rem !important; }
+      section h1 { font-size: 2.95rem !important; line-height: 1.07 !important; }
+      section#top > div { gap: 1.75rem !important; }
+      #about > div > div { gap: 2rem !important; }
+      #about .aspect-square { max-width: 245px !important; }
+      #quark-info-card { height: auto !important; min-height: 118px !important; overflow: visible !important; padding: 0.85rem 1rem !important; margin-top: 0.75rem !important; }
+      #about .mt-7 { margin-top: 1rem !important; gap: 0.75rem !important; }
+      #capabilities > div > .mt-7 { margin-top: 1rem !important; gap: 0.75rem !important; }
+      #capabilities .spotlight-card { padding: 0.85rem 1rem !important; }
+      #capabilities .spotlight-card h3 { margin-top: 0.35rem !important; font-size: 0.925rem !important; }
+      #capabilities .spotlight-card p { margin-top: 0.25rem !important; line-height: 1.4 !important; }
+      #capabilities .seated-robot { width: 2.75rem !important; height: 2.75rem !important; }
+      #platforms .mb-5, #platforms .sm\:mb-6 { margin-bottom: 0.85rem !important; }
+      #platforms .grid.grid-cols-3 > div { padding: 0.85rem !important; }
+      #ai-ml .mb-5, #ai-ml .sm\:mb-6 { margin-bottom: 0.85rem !important; }
+      #ai-ml .eng-video-stage { height: auto !important; padding: 0.65rem 0.75rem !important; }
+      #ai-ml .spotlight-card { padding: 0.9rem 1rem !important; }
+      #approach .mt-6, #approach .sm\:mt-9, #engagement .mt-6, #engagement .sm\:mt-9 { margin-top: 1.15rem !important; gap: 0.85rem !important; }
+      #approach .eng-video-stage, #engagement .eng-video-stage { height: 106px !important; margin-bottom: 0.75rem !important; }
+      #approach .spotlight-card, #engagement .spotlight-card { min-height: auto !important; padding: 1rem !important; padding-bottom: 1.25rem !important; }
+      #contact .email-console { padding: 1.35rem 1.75rem !important; gap: 1.15rem !important; }
+      #contact > div { padding-bottom: 0.75rem !important; }
+      #contact footer { padding-top: 0.6rem !important; padding-bottom: 0.6rem !important; }
     }
-    html.light .hub-core {
-      background: radial-gradient(circle at 32% 30%, #60A5FA, #1E73FF 65%, #1D4ED8);
-      box-shadow: 0 10px 26px rgba(30, 115, 255, 0.35);
+    @media (min-width: 1024px) and (max-height: 720px) {
+      header { top: 0.5rem !important; }
+      header nav { padding-top: 0.45rem !important; padding-bottom: 0.45rem !important; }
+      section.lg\:h-screen { height: auto !important; min-height: 100vh !important; padding-top: 3.9rem !important; padding-bottom: 0.75rem !important; }
+      section h1 { font-size: 2.35rem !important; line-height: 1.06 !important; }
+      section h2 { font-size: 1.65rem !important; }
+      section .hero-reveal.mt-5 { margin-top: 0.75rem !important; font-size: 0.925rem !important; }
+      section .hero-reveal.mt-8 { margin-top: 1rem !important; }
+      #about .aspect-square { max-width: 210px !important; }
+      #quark-info-card { height: auto !important; min-height: 106px !important; overflow: visible !important; }
+      #capabilities .spotlight-card { padding: 0.65rem 0.85rem !important; }
+      #approach .eng-video-stage, #engagement .eng-video-stage { height: 86px !important; margin-bottom: 0.5rem !important; }
+      #approach .spotlight-card, #engagement .spotlight-card { min-height: auto !important; padding: 0.85rem !important; }
     }
 
     /* ==================== LIGHT MODE THEME ==================== */
@@ -513,6 +381,8 @@
         linear-gradient(to right, rgba(30, 115, 255, 0.07) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(30, 115, 255, 0.07) 1px, transparent 1px);
     }
+    html.light .hub-pill { background: #FFFFFF; border-color: rgba(30, 115, 255, 0.45); color: #0F172A; box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1); }
+    html.light .hub-core { background: radial-gradient(circle at 32% 30%, #60A5FA, #1E73FF 65%, #1D4ED8); box-shadow: 0 10px 26px rgba(30, 115, 255, 0.35); }
     html.light .text-white { color: #0F172A !important; }
     html.light .hover\:text-white:hover { color: #1E73FF !important; }
     html.light .bg-electric.text-white,
@@ -555,30 +425,18 @@
     html.light #platforms svg line[stroke^="rgba(147,197,253"] { stroke: #64748B !important; }
     html.light #engagement svg text[fill="#86EFAC"],
     html.light #ai-ml svg text[fill="#86EFAC"] { fill: #047857 !important; }
-    /* Light Mode: make dark SVG cards, pills, nodes & clouds light with readable dark text */
     html.light #ai-ml svg rect[fill="#0B111A"],
     html.light #engagement svg rect[fill="#0B111A"],
     html.light #engagement svg circle[fill="#0B111A"],
     html.light #engagement svg path[fill="#0F172A"],
-    html.light #approach svg rect[fill="#0F172A"] {
-      fill: #FFFFFF !important;
-    }
-    html.light #ai-ml .ai-mobile-card {
-      background-color: #FFFFFF !important;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
-    }
+    html.light #approach svg rect[fill="#0F172A"] { fill: #FFFFFF !important; }
+    html.light #ai-ml .ai-mobile-card { background-color: #FFFFFF !important; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06); }
     html.light #ai-ml svg text[fill="#E6ECF5"],
-    html.light #engagement svg text[fill="#E6ECF5"] {
-      fill: #0F172A !important;
-    }
+    html.light #engagement svg text[fill="#E6ECF5"] { fill: #0F172A !important; }
     html.light #ai-ml svg text[fill="#93C5FD"],
-    html.light #engagement svg text[fill="#93C5FD"] {
-      fill: #1D4ED8 !important;
-    }
+    html.light #engagement svg text[fill="#93C5FD"] { fill: #1D4ED8 !important; }
     html.light #ai-ml svg text[fill="#94A3B8"],
-    html.light #engagement svg text[fill="#94A3B8"] {
-      fill: #475569 !important;
-    }
+    html.light #engagement svg text[fill="#94A3B8"] { fill: #475569 !important; }
     html.light #engagement .text-blue-300\/80 { color: #1D4ED8 !important; }
     html.light .text-emerald-300,
     html.light .text-emerald-300\/90,
@@ -588,7 +446,6 @@
     html.light .bg-emerald-500\/15,
     html.light .bg-emerald-500\/20 { background-color: rgba(16, 185, 129, 0.14) !important; }
 
-    /* Standardized Font Utility Consistency */
     h1, h2, h3, h4, p, a, button, li { font-family: 'Montserrat', system-ui, sans-serif; }
     .font-mono, code { font-family: 'JetBrains Mono', monospace; }
 
@@ -600,13 +457,8 @@
   </style>
 </head>
 <body class="antialiased selection:bg-electric/30 selection:text-white">
-  <!-- Top Scroll Progress Line -->
   <div id="scroll-progress" aria-hidden="true"></div>
-
-  <!-- Ambient Constellation Canvas -->
   <canvas id="bg-canvas" aria-hidden="true"></canvas>
-
-  <!-- Slingshot / Projectile / MiG-29 Airstrike Canvas -->
   <canvas id="sling-canvas" aria-hidden="true"></canvas>
 
   <!-- Autonomous 3D Flying Drones -->
@@ -654,8 +506,11 @@
     </svg>
   </div>
 
-  <!-- Floating Compact Bold "Sling" Toggle Switch -->
-  <div class="fixed bottom-4 right-4 z-[80]">
+  <!-- Floating Compact Bold "Sling" Toggle Switch + Live Score -->
+  <div class="fixed bottom-4 right-4 z-[80] flex items-center gap-2">
+    <div id="sling-score-badge" class="hidden glass-hud border border-electric/40 rounded-full px-3 py-1.5 font-mono text-[10px] font-bold tracking-[0.12em] text-blue-300 shadow-xl shadow-black/50 uppercase">
+      Score <span id="sling-score-val" class="text-white ml-1">0</span>
+    </div>
     <label for="sling-toggle" class="glass-hud border border-white/15 rounded-full px-3 py-1.5 flex items-center gap-2 shadow-xl shadow-black/50 cursor-pointer hover:border-electric/50 transition-colors select-none">
       <span class="font-mono text-[10px] font-bold tracking-[0.14em] text-white uppercase">Sling</span>
       <input id="sling-toggle" type="checkbox" class="sr-only peer" />
@@ -694,7 +549,6 @@
         </div>
       </a>
 
-      <!-- Tablet-friendly: inline links appear at lg: (1024px+) -->
       <div class="hidden lg:flex items-center gap-6 font-mono text-[11px] tracking-[0.18em] text-ice/75 uppercase">
         <a href="#about" class="hover:text-white transition-colors">About</a>
         <a href="#capabilities" class="hover:text-white transition-colors">Capabilities</a>
@@ -713,9 +567,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
           </svg>
         </button>
-        <a href="#contact" class="px-5 py-2 rounded-xl bg-electric text-white font-semibold text-xs tracking-wider uppercase hover:bg-blue-500 transition-all shadow-lg shadow-electric/25">
-          Contact
-        </a>
+        <a href="#contact" class="px-5 py-2 rounded-xl bg-electric text-white font-semibold text-xs tracking-wider uppercase hover:bg-blue-500 transition-all shadow-lg shadow-electric/25">Contact</a>
       </div>
 
       <div class="lg:hidden flex items-center gap-2">
@@ -785,7 +637,6 @@
             <!-- 7-Node Orbiting Full-Spectrum Discipline Hub -->
             <div class="relative z-10 flex flex-col items-center justify-center py-2 sm:py-3">
               <div class="relative w-[248px] h-[248px] sm:w-[294px] sm:h-[294px] flex items-center justify-center select-none">
-
                 <svg viewBox="0 0 240 240" class="absolute inset-0 w-full h-full pointer-events-none" fill="none" aria-hidden="true">
                   <circle cx="120" cy="120" r="108" stroke="rgba(30,115,255,0.22)" stroke-width="1" stroke-dasharray="4 5" />
                   <circle cx="120" cy="120" r="82" stroke="rgba(96,165,250,0.24)" stroke-width="1" stroke-dasharray="3 4" />
@@ -829,7 +680,6 @@
                   </div>
                 </div>
 
-                <!-- Glowing Central 7Q Core -->
                 <div class="hub-core relative z-10 w-16 h-16 sm:w-20 sm:h-20 rounded-full flex flex-col items-center justify-center text-center">
                   <span class="font-mono text-[8px] sm:text-[9px] tracking-[0.2em] text-blue-100 uppercase">7Q</span>
                   <span class="text-sm sm:text-base font-black text-white leading-none mt-0.5">CORE</span>
@@ -837,13 +687,11 @@
                 </div>
               </div>
 
-              <!-- Ring Legend -->
               <p class="mt-2 font-mono text-[9px] sm:text-[10px] tracking-[0.1em] text-ice/60 text-center">
                 R1 Design &amp; Build &middot; R2 Validate &amp; Produce &middot; R3 Scale &amp; Connect
               </p>
             </div>
 
-            <!-- Bottom Trust Strip -->
             <div class="relative z-10 mt-3 pt-3.5 border-t border-white/10 grid grid-cols-3 gap-2.5 sm:gap-3 text-center">
               <div class="p-2.5 rounded-2xl bg-white/[0.02] border border-white/5">
                 <p class="font-mono text-sm font-bold text-white">100%</p>
@@ -927,7 +775,7 @@
                 </svg>
               </div>
 
-              <div id="quark-info-card" class="mt-4 rounded-2xl bg-white/[0.03] border border-white/10 p-4 h-[142px] sm:h-[132px] overflow-hidden flex flex-col justify-center transition-colors duration-300">
+              <div id="quark-info-card" class="mt-4 rounded-2xl bg-white/[0.03] border border-white/10 p-4 min-h-[128px] h-auto overflow-visible flex flex-col justify-center transition-colors duration-300">
                 <div class="flex items-center justify-between gap-2 mb-1.5">
                   <span id="quark-info-tag" class="font-mono text-[10px] tracking-[0.2em] text-blue-300 uppercase">Interactive Emblem</span>
                   <span id="quark-info-symbol" class="font-mono text-xs font-semibold text-electric px-2 py-0.5 rounded bg-electric/15 border border-electric/30">6 + 1</span>
@@ -980,7 +828,6 @@
         </div>
 
         <div class="mt-7 lg:mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
-          <!-- Card 01 -->
           <div class="spotlight-card glass-hud border border-white/10 rounded-2xl p-5 reveal-on-scroll hover:border-electric/45 transition-colors">
             <svg class="card-bg-blueprint" viewBox="0 0 120 120" fill="none" stroke="#60A5FA" stroke-width="1.5">
               <rect x="34" y="34" width="52" height="52" rx="6" />
@@ -994,7 +841,6 @@
             </div>
           </div>
 
-          <!-- Card 02 -->
           <div class="spotlight-card glass-hud border border-white/10 rounded-2xl p-5 reveal-on-scroll hover:border-electric/45 transition-colors">
             <svg class="card-bg-blueprint" viewBox="0 0 120 120" fill="none" stroke="#60A5FA" stroke-width="1.5">
               <circle cx="48" cy="52" r="22" />
@@ -1010,7 +856,6 @@
             </div>
           </div>
 
-          <!-- Card 03 -->
           <div class="spotlight-card glass-hud border border-white/10 rounded-2xl p-5 reveal-on-scroll hover:border-electric/45 transition-colors">
             <svg class="card-bg-blueprint" viewBox="0 0 120 120" fill="none" stroke="#60A5FA" stroke-width="1.6">
               <rect x="14" y="26" width="92" height="68" rx="6" />
@@ -1025,7 +870,6 @@
             </div>
           </div>
 
-          <!-- Card 04 -->
           <div class="spotlight-card glass-hud border border-white/10 rounded-2xl p-5 reveal-on-scroll hover:border-electric/45 transition-colors">
             <svg class="card-bg-blueprint" viewBox="0 0 120 120" fill="none" stroke="#60A5FA" stroke-width="1.5">
               <circle cx="60" cy="60" r="38" />
@@ -1040,8 +884,7 @@
             </div>
           </div>
 
-          <!-- Card 05 -->
-          <div class="spotlight-card glass-hud border border-electric/35 rounded-2xl p-5 reveal-on-scroll hover:border-electric/65 transition-colors">
+          <div class="spotlight-card glass-hud border border-white/10 rounded-2xl p-5 reveal-on-scroll hover:border-electric/45 transition-colors">
             <svg class="card-bg-blueprint" viewBox="0 0 120 120" fill="none" stroke="#60A5FA" stroke-width="1.5">
               <rect x="48" y="48" width="24" height="24" rx="4" transform="rotate(-35 60 60)" />
               <rect x="16" y="64" width="26" height="14" rx="2" transform="rotate(-35 29 71)" />
@@ -1055,7 +898,6 @@
             </div>
           </div>
 
-          <!-- Card 06 -->
           <div class="spotlight-card glass-hud border border-white/10 rounded-2xl p-5 reveal-on-scroll hover:border-electric/45 transition-colors">
             <svg class="card-bg-blueprint" viewBox="0 0 120 120" fill="none" stroke="#60A5FA" stroke-width="1.6">
               <path d="M26 98h42M47 98V74l24-28 22 14" stroke-linecap="round" stroke-linejoin="round" />
@@ -1070,7 +912,6 @@
             </div>
           </div>
 
-          <!-- Card 07 (Centered + Seated 3D Robot) -->
           <div class="relative md:col-span-2 md:w-[calc(50%-0.5rem)] md:mx-auto lg:col-span-1 lg:col-start-2 lg:w-full lg:mx-0">
             <div class="seated-robot block absolute -bottom-2.5 sm:-bottom-3.5 right-3 sm:right-4 z-20 w-11 h-11 sm:w-14 sm:h-14 pointer-events-none select-none" aria-hidden="true">
               <svg viewBox="0 0 64 64" fill="none">
@@ -1090,14 +931,11 @@
                 <rect x="21" y="34" width="22" height="16" rx="5" fill="url(#robHead)" stroke="#94A3B8" stroke-width="0.8"/>
                 <circle cx="32" cy="42" r="3.2" fill="#1E73FF"/>
                 <rect x="12" y="35" width="7" height="13" rx="3.5" fill="#64748B"/>
-                <g class="robot-wave-arm">
-                  <rect x="45" y="25" width="7" height="14" rx="3.5" fill="#94A3B8"/>
-                </g>
+                <g class="robot-wave-arm"><rect x="45" y="25" width="7" height="14" rx="3.5" fill="#94A3B8"/></g>
                 <rect x="23" y="49" width="6" height="11" rx="3" fill="#475569"/>
                 <rect x="35" y="49" width="6" height="11" rx="3" fill="#475569"/>
               </svg>
             </div>
-
             <div class="spotlight-card glass-hud border border-white/10 rounded-2xl p-5 reveal-on-scroll hover:border-electric/45 transition-colors h-full">
               <svg class="card-bg-blueprint" viewBox="0 0 120 120" fill="none" stroke="#60A5FA" stroke-width="1.5">
                 <rect x="26" y="46" width="68" height="34" rx="8" />
@@ -1149,7 +987,7 @@
             <p class="hidden sm:block text-xs text-ice/60 mt-1">iOS &amp; Android Companion Apps</p>
           </div>
 
-          <div class="spotlight-card glass-hud tech-grid-panel border border-electric/35 rounded-2xl sm:rounded-3xl p-3 sm:p-5 lg:p-6 flex flex-col items-center justify-center text-center shadow-lg shadow-electric/10 hover:border-electric/65 transition-colors">
+          <div class="spotlight-card glass-hud tech-grid-panel border border-white/10 rounded-2xl sm:rounded-3xl p-3 sm:p-5 lg:p-6 flex flex-col items-center justify-center text-center hover:border-electric/50 transition-colors">
             <div class="w-14 h-14 sm:w-28 sm:h-28 lg:w-32 lg:h-32 flex items-center justify-center">
               <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-[0_0_26px_rgba(30,115,255,0.45)]" fill="none" aria-hidden="true">
                 <rect x="10" y="18" width="100" height="68" rx="7" fill="rgba(15,23,42,0.88)" stroke="#60A5FA" stroke-width="2.5" />
@@ -1163,7 +1001,7 @@
                 <line x1="36" y1="100" x2="84" y2="100" stroke="#93C5FD" stroke-width="2.5" stroke-linecap="round" />
               </svg>
             </div>
-            <p class="font-mono text-[9px] sm:text-[10px] tracking-[0.14em] sm:tracking-[0.2em] text-electric uppercase mt-1.5 sm:mt-2">Desktop</p>
+            <p class="font-mono text-[9px] sm:text-[10px] tracking-[0.14em] sm:tracking-[0.2em] text-blue-300 uppercase mt-1.5 sm:mt-2">Desktop</p>
             <p class="hidden sm:block text-xs text-ice/60 mt-1">Unified Enterprise Control Console</p>
           </div>
 
@@ -1205,8 +1043,8 @@
             <h3 class="text-sm sm:text-base font-bold text-white mt-1.5">Core Resource Planning (CRP)</h3>
             <p class="text-xs text-ice/65 mt-1 leading-relaxed">Integrated capacity allocation, project tracking, and performance alignment built to scale.</p>
           </div>
-          <div class="spotlight-card glass-hud border border-electric/35 rounded-2xl p-4 hover:border-electric/65 transition-colors">
-            <span class="font-mono text-[10px] tracking-[0.18em] text-electric uppercase">Cloud Lifecycle</span>
+          <div class="spotlight-card glass-hud border border-white/10 rounded-2xl p-4 hover:border-electric/50 transition-colors">
+            <span class="font-mono text-[10px] tracking-[0.18em] text-blue-300 uppercase">Cloud Lifecycle</span>
             <h3 class="text-sm sm:text-base font-bold text-white mt-1.5">Managed SaaS &amp; Support</h3>
             <p class="text-xs text-ice/65 mt-1 leading-relaxed">Private-label cloud hosting, security patching, monitoring, and dedicated support for non-domain teams.</p>
           </div>
@@ -1227,12 +1065,11 @@
           </p>
         </div>
 
-        <!-- Animated Live Neural Pipeline -->
-        <div class="glass-hud tech-grid-panel border border-electric/30 rounded-2xl sm:rounded-3xl p-4 sm:p-5 mb-5 sm:mb-6 shadow-xl shadow-electric/10">
+        <div class="glass-hud tech-grid-panel border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-5 mb-5 sm:mb-6 shadow-xl shadow-black/20">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <span class="inline-flex items-center gap-2 font-mono text-[9px] sm:text-[10px] tracking-[0.18em] text-blue-300 uppercase">
               <span class="w-1.5 h-1.5 rounded-full bg-electric sys-dot"></span>
-              Live Neural Pipeline &middot; Sensor &rarr; Inference &rarr; Cloud
+              Live Neural Pipeline
             </span>
             <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 font-mono text-[9px] tracking-[0.16em] text-emerald-300 uppercase">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 sys-dot"></span>
@@ -1241,7 +1078,6 @@
           </div>
 
           <div class="eng-video-stage rounded-xl sm:rounded-2xl border border-white/10 p-3 sm:p-4 overflow-hidden">
-            <!-- Mobile Single-Row Compact Pipeline -->
             <div class="md:hidden grid grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-1.5">
               <div class="ai-mobile-card rounded-lg bg-white/[0.04] border border-blue-400/50 px-2 py-2.5 text-center">
                 <div class="inline-flex items-center justify-center gap-1">
@@ -1271,11 +1107,9 @@
               </div>
             </div>
 
-            <!-- Tablet & Desktop Horizontal Animated SVG Pipeline -->
             <svg viewBox="0 0 720 120" preserveAspectRatio="xMidYMid meet" class="hidden md:block w-full h-auto max-h-[120px]" fill="none" aria-hidden="true">
               <line x1="175" y1="60" x2="275" y2="60" stroke="#3B82F6" stroke-width="2" class="eng-flow-line" />
               <line x1="445" y1="60" x2="545" y2="60" stroke="#38BDF8" stroke-width="2" class="eng-flow-line" />
-
               <g transform="translate(20, 18)">
                 <rect width="155" height="84" rx="14" fill="#0B111A" stroke="#60A5FA" stroke-width="1.6" />
                 <circle cx="24" cy="24" r="5" fill="#38BDF8" class="eng-node-pulse" />
@@ -1283,7 +1117,6 @@
                 <text x="18" y="52" fill="#E6ECF5" font-family="Montserrat, sans-serif" font-size="13" font-weight="700">On-Device ML</text>
                 <text x="18" y="70" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">Sensors &middot; MCUs</text>
               </g>
-
               <g transform="translate(275, 18)">
                 <rect width="170" height="84" rx="14" fill="#0B111A" stroke="#1E73FF" stroke-width="1.8" />
                 <circle cx="24" cy="24" r="5" fill="#60A5FA" class="eng-node-pulse" style="animation-delay:0.4s" />
@@ -1291,7 +1124,6 @@
                 <text x="18" y="52" fill="#E6ECF5" font-family="Montserrat, sans-serif" font-size="13" font-weight="700">Neural Models</text>
                 <text x="18" y="70" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">Inspection &middot; QA</text>
               </g>
-
               <g transform="translate(545, 18)">
                 <rect width="155" height="84" rx="14" fill="#0B111A" stroke="#22C55E" stroke-width="1.6" />
                 <circle cx="24" cy="24" r="5" fill="#22C55E" class="eng-node-pulse" style="animation-delay:0.8s" />
@@ -1303,7 +1135,6 @@
           </div>
         </div>
 
-        <!-- 3 Responsive AI & ML Capability Cards -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 lg:gap-5">
           <div class="spotlight-card glass-hud border border-white/10 rounded-2xl p-5 hover:border-electric/50 transition-colors">
             <span class="font-mono text-[10px] tracking-[0.18em] text-blue-300 uppercase">01 / Edge AI</span>
@@ -1325,8 +1156,8 @@
             </div>
           </div>
 
-          <div class="spotlight-card glass-hud border border-electric/35 rounded-2xl p-5 md:col-span-2 lg:col-span-1 hover:border-electric/65 transition-colors">
-            <span class="font-mono text-[10px] tracking-[0.18em] text-electric uppercase">03 / Cloud AI</span>
+          <div class="spotlight-card glass-hud border border-white/10 rounded-2xl p-5 md:col-span-2 lg:col-span-1 hover:border-electric/50 transition-colors">
+            <span class="font-mono text-[10px] tracking-[0.18em] text-blue-300 uppercase">03 / Cloud AI</span>
             <h3 class="text-base font-bold text-white mt-2">Predictive Analytics &amp; MLOps</h3>
             <p class="text-xs sm:text-[13px] text-ice/65 mt-1.5 leading-relaxed">End-to-end model training, automated pipelines, forecasting, and AI-assisted workflow intelligence integrated into enterprise SaaS.</p>
             <div class="mt-3.5 flex flex-wrap gap-2 font-mono text-[9px] text-blue-300">
@@ -1353,7 +1184,7 @@
           </div>
 
           <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
-            <div class="spotlight-card glass-hud border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-5 sm:pb-12 min-h-0 sm:min-h-[340px] flex flex-col reveal-on-scroll hover:border-electric/50 transition-colors group">
+            <div class="spotlight-card glass-hud border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-5 sm:pb-10 flex flex-col reveal-on-scroll hover:border-electric/50 transition-colors group">
               <div class="eng-video-stage relative h-24 sm:h-32 rounded-xl sm:rounded-2xl border border-white/10 overflow-hidden flex items-center justify-center mb-3 sm:mb-5">
                 <svg viewBox="0 0 180 96" class="w-full h-full" fill="none" aria-hidden="true">
                   <circle cx="90" cy="48" r="36" stroke="rgba(96,165,250,0.22)" stroke-width="1" />
@@ -1370,10 +1201,9 @@
               <p class="font-mono text-[10px] sm:text-[11px] text-electric font-semibold tracking-widest">PHASE 01</p>
               <h3 class="text-base sm:text-lg font-bold text-white mt-1 sm:mt-1.5">Discovery &amp; Feasibility</h3>
               <p class="text-xs sm:text-[13px] text-ice/65 mt-1 sm:mt-2 leading-relaxed">Requirements capture, system architecture, risk assessment, and technology selection.</p>
-              <span class="hidden sm:block pointer-events-none select-none absolute bottom-2 right-4 font-mono text-5xl font-black text-white/[0.04] group-hover:text-electric/15 transition-colors">01</span>
             </div>
 
-            <div class="spotlight-card glass-hud border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-5 sm:pb-12 min-h-0 sm:min-h-[340px] flex flex-col reveal-on-scroll hover:border-electric/50 transition-colors group">
+            <div class="spotlight-card glass-hud border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-5 sm:pb-10 flex flex-col reveal-on-scroll hover:border-electric/50 transition-colors group">
               <div class="eng-video-stage relative h-24 sm:h-32 rounded-xl sm:rounded-2xl border border-white/10 overflow-hidden flex items-center justify-center mb-3 sm:mb-5">
                 <svg viewBox="0 0 180 96" class="w-full h-full" fill="none" aria-hidden="true">
                   <line x1="16" y1="48" x2="164" y2="48" stroke="rgba(148,163,184,0.2)" stroke-width="1" stroke-dasharray="3 3" />
@@ -1385,10 +1215,9 @@
               <p class="font-mono text-[10px] sm:text-[11px] text-electric font-semibold tracking-widest">PHASE 02</p>
               <h3 class="text-base sm:text-lg font-bold text-white mt-1 sm:mt-1.5">Prototyping &amp; Testing</h3>
               <p class="text-xs sm:text-[13px] text-ice/65 mt-1 sm:mt-2 leading-relaxed">Iterative hardware/software builds, bench verification, and rapid design validation.</p>
-              <span class="hidden sm:block pointer-events-none select-none absolute bottom-2 right-4 font-mono text-5xl font-black text-white/[0.04] group-hover:text-electric/15 transition-colors">02</span>
             </div>
 
-            <div class="spotlight-card glass-hud border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-5 sm:pb-12 min-h-0 sm:min-h-[340px] flex flex-col reveal-on-scroll hover:border-electric/50 transition-colors group">
+            <div class="spotlight-card glass-hud border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-5 sm:pb-10 flex flex-col reveal-on-scroll hover:border-electric/50 transition-colors group">
               <div class="eng-video-stage relative h-24 sm:h-32 rounded-xl sm:rounded-2xl border border-white/10 overflow-hidden flex items-center justify-center mb-3 sm:mb-5">
                 <svg viewBox="0 0 180 96" class="w-full h-full" fill="none" aria-hidden="true">
                   <g class="icon-spin-slow" style="transform-origin:72px 44px;">
@@ -1406,21 +1235,16 @@
               <p class="font-mono text-[10px] sm:text-[11px] text-electric font-semibold tracking-widest">PHASE 03</p>
               <h3 class="text-base sm:text-lg font-bold text-white mt-1 sm:mt-1.5">Systems Integration</h3>
               <p class="text-xs sm:text-[13px] text-ice/65 mt-1 sm:mt-2 leading-relaxed">Full cross-disciplinary assembly, compliance pre-testing, and end-to-end QA.</p>
-              <span class="hidden sm:block pointer-events-none select-none absolute bottom-2 right-4 font-mono text-5xl font-black text-white/[0.04] group-hover:text-electric/15 transition-colors">03</span>
             </div>
 
-            <div class="spotlight-card glass-hud border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-5 sm:pb-12 min-h-0 sm:min-h-[340px] flex flex-col reveal-on-scroll hover:border-electric/50 transition-colors group">
+            <div class="spotlight-card glass-hud border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-5 sm:pb-10 flex flex-col reveal-on-scroll hover:border-electric/50 transition-colors group">
               <div class="eng-video-stage relative h-24 sm:h-32 rounded-xl sm:rounded-2xl border border-white/10 overflow-hidden flex items-center justify-center mb-3 sm:mb-5">
                 <svg viewBox="0 0 180 96" class="w-full h-full" fill="none" aria-hidden="true">
                   <g class="alt-ticks-scroll" stroke="rgba(148,163,184,0.32)" stroke-width="1">
-                    <line x1="48" y1="16" x2="62" y2="16" />
-                    <line x1="48" y1="36" x2="62" y2="36" />
-                    <line x1="48" y1="56" x2="62" y2="56" />
-                    <line x1="48" y1="76" x2="62" y2="76" />
-                    <line x1="118" y1="16" x2="132" y2="16" />
-                    <line x1="118" y1="36" x2="132" y2="36" />
-                    <line x1="118" y1="56" x2="132" y2="56" />
-                    <line x1="118" y1="76" x2="132" y2="76" />
+                    <line x1="48" y1="16" x2="62" y2="16" /><line x1="48" y1="36" x2="62" y2="36" />
+                    <line x1="48" y1="56" x2="62" y2="56" /><line x1="48" y1="76" x2="62" y2="76" />
+                    <line x1="118" y1="16" x2="132" y2="16" /><line x1="118" y1="36" x2="132" y2="36" />
+                    <line x1="118" y1="56" x2="132" y2="56" /><line x1="118" y1="76" x2="132" y2="76" />
                   </g>
                   <g class="icon-launch">
                     <path d="M90 18 L100 44 H80 Z" fill="rgba(30,115,255,0.35)" stroke="#60A5FA" stroke-width="1.8" stroke-linejoin="round" />
@@ -1432,7 +1256,6 @@
               <p class="font-mono text-[10px] sm:text-[11px] text-electric font-semibold tracking-widest">PHASE 04</p>
               <h3 class="text-base sm:text-lg font-bold text-white mt-1 sm:mt-1.5">Commercial Deployment</h3>
               <p class="text-xs sm:text-[13px] text-ice/65 mt-1 sm:mt-2 leading-relaxed">Production transfer, documentation handover, field rollout, and sustaining support.</p>
-              <span class="hidden sm:block pointer-events-none select-none absolute bottom-2 right-4 font-mono text-5xl font-black text-white/[0.04] group-hover:text-electric/15 transition-colors">04</span>
             </div>
           </div>
         </div>
@@ -1440,105 +1263,77 @@
     </section>
 
     <!-- ==================== ENGAGEMENT MODELS ==================== -->
-    <section id="engagement" class="lg:h-screen flex items-center py-16 lg:pt-20 lg:pb-6 px-4 sm:px-6 lg:px-8 border-t border-white/5">
+    <section id="engagement" class="lg:h-screen flex items-center py-12 sm:py-16 lg:pt-20 lg:pb-6 px-4 sm:px-6 lg:px-8 border-t border-white/5">
       <div class="max-w-7xl mx-auto w-full">
         <div class="max-w-2xl reveal-on-scroll">
-          <p class="font-mono text-[11px] tracking-[0.24em] text-electric uppercase mb-1.5">Engagement Models</p>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Flexible structures built for enterprise speed.</h2>
+          <p class="font-mono text-[11px] tracking-[0.24em] text-electric uppercase mb-2">Engagement Models</p>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">Flexible structures built for enterprise speed.</h2>
         </div>
 
-        <div class="mt-5 lg:mt-6 flex flex-col gap-3.5 lg:gap-4">
-          <div class="spotlight-card glass-hud border border-white/10 rounded-2xl p-4 sm:p-5 reveal-on-scroll hover:border-electric/45 transition-colors grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-            <div class="md:col-span-5 relative z-10">
-              <span class="font-mono text-[10px] tracking-[0.2em] text-blue-300 uppercase">01 / Turnkey</span>
-              <h3 class="text-lg sm:text-xl font-bold text-white mt-1">Fixed-Scope Programs</h3>
-              <p class="text-xs sm:text-[13px] text-ice/65 mt-1.5 leading-relaxed">Clear milestones, defined deliverables, and predictable budgets from specification through final sign-off.</p>
-            </div>
-            <div class="md:col-span-7 relative z-10 eng-video-stage rounded-xl border border-white/10 h-[136px] sm:h-[146px] lg:h-[152px] overflow-hidden flex items-center justify-center px-3 pt-6 pb-2">
-              <div class="absolute top-2.5 left-3 flex items-center gap-1.5 font-mono text-[9px] tracking-[0.18em] text-blue-300/80 uppercase">
-                <span class="w-1.5 h-1.5 rounded-full bg-electric sys-dot"></span>
-                Live Pipeline
-              </div>
-              <svg viewBox="0 0 360 110" class="w-full h-full max-w-[440px]" fill="none" aria-hidden="true">
-                <defs>
-                  <linearGradient id="pipelineGrad" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="#1E73FF" />
-                    <stop offset="55%" stop-color="#60A5FA" />
-                    <stop offset="100%" stop-color="#FFFFFF" />
-                  </linearGradient>
-                </defs>
-                <line x1="48" y1="62" x2="312" y2="62" stroke="rgba(148,163,184,0.28)" stroke-width="3" stroke-linecap="round" />
-                <rect class="eng-pipeline-fill" x="48" y="60.5" width="264" height="3" rx="1.5" fill="url(#pipelineGrad)" />
-                <g><circle cx="48" cy="62" r="10" fill="#0B111A" stroke="#60A5FA" stroke-width="2" /><circle cx="48" cy="62" r="4" fill="#38BDF8" class="eng-node-pulse" /><text x="48" y="88" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9">SPEC</text></g>
-                <g><circle cx="136" cy="62" r="10" fill="#0B111A" stroke="#60A5FA" stroke-width="2" /><circle cx="136" cy="62" r="4" fill="#38BDF8" class="eng-node-pulse" style="animation-delay:0.4s" /><text x="136" y="88" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9">BUILD</text></g>
-                <g><circle cx="224" cy="62" r="10" fill="#0B111A" stroke="#60A5FA" stroke-width="2" /><circle cx="224" cy="62" r="4" fill="#38BDF8" class="eng-node-pulse" style="animation-delay:0.8s" /><text x="224" y="88" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9">TEST</text></g>
-                <g><circle cx="312" cy="62" r="12" fill="#1E73FF" stroke="#FFFFFF" stroke-width="2" /><path d="M307 62l3.5 3.5 6.5-7" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><text x="312" y="88" text-anchor="middle" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">SHIP</text></g>
-                <g transform="translate(312, 26)"><g class="eng-cube-float"><polygon points="0,-11 11,-5 0,1 -11,-5" fill="rgba(56,189,248,0.28)" stroke="#60A5FA" stroke-width="1.2" /><polygon points="-11,-5 0,1 0,12 -11,6" fill="rgba(30,115,255,0.25)" stroke="#60A5FA" stroke-width="1.2" /><polygon points="11,-5 0,1 0,12 11,6" fill="rgba(15,23,42,0.75)" stroke="#60A5FA" stroke-width="1.2" /></g></g>
-              </svg>
-            </div>
-          </div>
-
-          <div class="spotlight-card glass-hud border border-electric/40 rounded-2xl p-4 sm:p-5 reveal-on-scroll shadow-lg shadow-electric/10 hover:border-electric/70 transition-colors grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-            <div class="md:col-span-5 relative z-10">
-              <span class="font-mono text-[10px] tracking-[0.2em] text-electric uppercase">02 / Scalable</span>
-              <h3 class="text-lg sm:text-xl font-bold text-white mt-1">Dedicated Engineering Centre</h3>
-              <p class="text-xs sm:text-[13px] text-ice/65 mt-1.5 leading-relaxed">A multi-disciplinary offshore or hybrid R&amp;D pod aligned strictly to your roadmap, tools, and IP governance.</p>
-            </div>
-            <div class="md:col-span-7 relative z-10 eng-video-stage rounded-xl border border-electric/25 h-[136px] sm:h-[146px] lg:h-[152px] overflow-hidden flex items-center justify-center px-3 pt-6 pb-2">
-              <div class="absolute top-2.5 left-3 flex items-center gap-1.5 font-mono text-[9px] tracking-[0.18em] text-blue-300/80 uppercase">
-                <span class="w-1.5 h-1.5 rounded-full bg-electric sys-dot"></span>
-                Synced Pod Network
-              </div>
-              <svg viewBox="0 0 360 116" class="w-full h-full max-w-[440px]" fill="none" aria-hidden="true">
-                <circle cx="180" cy="58" r="46" stroke="rgba(96,165,250,0.22)" stroke-width="1" stroke-dasharray="4 5" class="icon-spin-slow" style="transform-origin:180px 58px;" />
-                <line x1="180" y1="58" x2="96" y2="28" stroke="#3B82F6" stroke-width="1.5" class="eng-flow-line" />
-                <line x1="180" y1="58" x2="96" y2="88" stroke="#3B82F6" stroke-width="1.5" class="eng-flow-line" />
-                <line x1="180" y1="58" x2="264" y2="28" stroke="#3B82F6" stroke-width="1.5" class="eng-flow-line" />
-                <line x1="180" y1="58" x2="264" y2="88" stroke="#3B82F6" stroke-width="1.5" class="eng-flow-line" />
-                <line x1="180" y1="58" x2="180" y2="16" stroke="#60A5FA" stroke-width="1.2" class="eng-flow-line" />
-                <line x1="180" y1="58" x2="180" y2="100" stroke="#60A5FA" stroke-width="1.2" class="eng-flow-line" />
-                <g><rect x="74" y="16" width="44" height="22" rx="11" fill="#0B111A" stroke="#60A5FA" stroke-width="1.3" /><text x="96" y="30" text-anchor="middle" fill="#E6ECF5" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">HW</text></g>
-                <g><rect x="74" y="76" width="44" height="22" rx="11" fill="#0B111A" stroke="#60A5FA" stroke-width="1.3" /><text x="96" y="90" text-anchor="middle" fill="#E6ECF5" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">FW</text></g>
-                <g><rect x="242" y="16" width="44" height="22" rx="11" fill="#0B111A" stroke="#60A5FA" stroke-width="1.3" /><text x="264" y="30" text-anchor="middle" fill="#E6ECF5" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">MECH</text></g>
-                <g><rect x="242" y="76" width="44" height="22" rx="11" fill="#0B111A" stroke="#60A5FA" stroke-width="1.3" /><text x="264" y="90" text-anchor="middle" fill="#E6ECF5" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">CLOUD</text></g>
-                <circle cx="180" cy="16" r="10" fill="#0B111A" stroke="#38BDF8" stroke-width="1.2" /><text x="180" y="19" text-anchor="middle" fill="#93C5FD" font-family="JetBrains Mono, monospace" font-size="7.5">QA</text>
-                <circle cx="180" cy="100" r="10" fill="#0B111A" stroke="#38BDF8" stroke-width="1.2" /><text x="180" y="103" text-anchor="middle" fill="#93C5FD" font-family="JetBrains Mono, monospace" font-size="7.5">AI</text>
-                <circle cx="180" cy="58" r="22" fill="rgba(30,115,255,0.22)" stroke="#60A5FA" stroke-width="1.8" class="eng-node-pulse" />
-                <circle cx="180" cy="58" r="15" fill="#1E73FF" /><text x="180" y="61" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">CORE</text>
-              </svg>
-            </div>
-          </div>
-
-          <div class="spotlight-card glass-hud border border-white/10 rounded-2xl p-4 sm:p-5 reveal-on-scroll hover:border-electric/45 transition-colors grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-            <div class="md:col-span-5 relative z-10">
-              <span class="font-mono text-[10px] tracking-[0.2em] text-blue-300 uppercase">03 / Managed SaaS</span>
-              <h3 class="text-lg sm:text-xl font-bold text-white mt-1">Managed SaaS &amp; Support</h3>
-              <p class="text-xs sm:text-[13px] text-ice/65 mt-1.5 leading-relaxed">Custom-branded cloud deployment, continuous monitoring, security patching, and lifecycle support for Enterprise Operations, Automation, and CRP platforms.</p>
-            </div>
-            <div class="md:col-span-7 relative z-10 eng-video-stage rounded-xl border border-white/10 h-[136px] sm:h-[146px] lg:h-[152px] overflow-hidden flex items-center justify-center px-3 pt-6 pb-2">
-              <div class="absolute top-2.5 left-3 flex items-center gap-1.5 font-mono text-[9px] tracking-[0.18em] text-emerald-300/90 uppercase">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 sys-dot"></span>
-                Managed Cloud &middot; 99.9% SLA
-              </div>
-              <svg viewBox="0 0 360 116" class="w-full h-full max-w-[440px]" fill="none" aria-hidden="true">
-                <line x1="180" y1="60" x2="86" y2="38" stroke="#3B82F6" stroke-width="1.6" class="eng-flow-line" />
-                <line x1="180" y1="60" x2="86" y2="84" stroke="#3B82F6" stroke-width="1.6" class="eng-flow-line" />
-                <line x1="180" y1="60" x2="274" y2="38" stroke="#38BDF8" stroke-width="1.6" class="eng-flow-line" />
-                <line x1="180" y1="60" x2="274" y2="84" stroke="#38BDF8" stroke-width="1.6" class="eng-flow-line" />
-                <g><rect x="34" y="24" width="66" height="26" rx="8" fill="#0B111A" stroke="#60A5FA" stroke-width="1.3" /><text x="67" y="40" text-anchor="middle" fill="#E6ECF5" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">HOSTING</text></g>
-                <g><rect x="34" y="70" width="66" height="26" rx="8" fill="#0B111A" stroke="#60A5FA" stroke-width="1.3" /><text x="67" y="86" text-anchor="middle" fill="#E6ECF5" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">UPDATES</text></g>
-                <g><rect x="260" y="24" width="66" height="26" rx="8" fill="#0B111A" stroke="#38BDF8" stroke-width="1.3" /><text x="293" y="40" text-anchor="middle" fill="#E6ECF5" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">SECURITY</text></g>
-                <g><rect x="260" y="70" width="66" height="26" rx="8" fill="#0B111A" stroke="#22C55E" stroke-width="1.3" /><text x="293" y="86" text-anchor="middle" fill="#86EFAC" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">SUPPORT</text></g>
-                <g transform="translate(180, 56)">
-                  <circle cx="0" cy="0" r="32" fill="rgba(30,115,255,0.12)" stroke="rgba(96,165,250,0.35)" stroke-width="1.2" class="eng-node-pulse" />
-                  <path d="M-22 10 H20 C26 10 30 6 30 0 C30 -5 26 -9 21 -9 C19 -17 12 -22 3 -22 C-6 -22 -14 -16 -16 -7 C-22 -7 -26 -2 -26 3 C-26 7 -24 10 -22 10 Z" fill="#0F172A" stroke="#60A5FA" stroke-width="2" />
-                  <rect x="-11" y="-5" width="4" height="10" rx="1.5" fill="#38BDF8" class="saas-bar" />
-                  <rect x="-4" y="-9" width="4" height="14" rx="1.5" fill="#1E73FF" class="saas-bar" style="animation-delay:0.25s" />
-                  <rect x="3" y="-7" width="4" height="12" rx="1.5" fill="#60A5FA" class="saas-bar" style="animation-delay:0.5s" />
-                  <rect x="10" y="-11" width="4" height="16" rx="1.5" fill="#22C55E" class="saas-bar" style="animation-delay:0.75s" />
+        <div class="mt-6 sm:mt-9 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+          <!-- Model 01 -->
+          <div class="spotlight-card glass-hud border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-5 sm:pb-10 flex flex-col reveal-on-scroll hover:border-electric/50 transition-colors">
+            <div class="eng-video-stage relative h-24 sm:h-32 rounded-xl sm:rounded-2xl border border-white/10 overflow-hidden flex items-center justify-center mb-3 sm:mb-5">
+              <svg viewBox="0 0 180 96" class="w-full h-full" fill="none" aria-hidden="true">
+                <rect x="64" y="18" width="52" height="62" rx="8" fill="#0B111A" stroke="#60A5FA" stroke-width="1.8" />
+                <rect x="78" y="12" width="24" height="10" rx="4" fill="#1E73FF" stroke="#FFFFFF" stroke-width="1.2" />
+                <circle cx="77" cy="37" r="3" fill="#38BDF8" class="eng-node-pulse" />
+                <rect x="85" y="34.5" width="21" height="5" rx="2.5" fill="rgba(96,165,250,0.4)" />
+                <rect class="eng-pipeline-fill" x="85" y="34.5" width="21" height="5" rx="2.5" fill="#60A5FA" />
+                <circle cx="77" cy="51" r="3" fill="#38BDF8" class="eng-node-pulse" style="animation-delay:0.4s" />
+                <rect x="85" y="48.5" width="21" height="5" rx="2.5" fill="rgba(96,165,250,0.35)" />
+                <rect class="eng-pipeline-fill" x="85" y="48.5" width="21" height="5" rx="2.5" fill="#38BDF8" style="animation-delay:0.4s" />
+                <circle cx="77" cy="65" r="3" fill="#22C55E" class="eng-node-pulse" style="animation-delay:0.8s" />
+                <rect x="85" y="62.5" width="15" height="5" rx="2.5" fill="rgba(34,197,94,0.35)" />
+                <g transform="translate(116, 68)">
+                  <g class="eng-cube-float">
+                    <circle cx="0" cy="0" r="10" fill="#1E73FF" stroke="#FFFFFF" stroke-width="1.6" />
+                    <path d="M-4 0l2.8 2.8 5.2-5.6" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </g>
                 </g>
               </svg>
             </div>
+            <p class="font-mono text-[10px] sm:text-[11px] text-electric font-semibold tracking-widest uppercase">01 / Turnkey</p>
+            <h3 class="text-base sm:text-lg font-bold text-white mt-1 sm:mt-1.5">Fixed-Scope Programs</h3>
+            <p class="text-xs sm:text-[13px] text-ice/65 mt-1 sm:mt-2 leading-relaxed">Clear milestones, defined deliverables, and predictable budgets from specification through final sign-off.</p>
+          </div>
+
+          <!-- Model 02 -->
+          <div class="spotlight-card glass-hud border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-5 sm:pb-10 flex flex-col reveal-on-scroll hover:border-electric/50 transition-colors">
+            <div class="eng-video-stage relative h-24 sm:h-32 rounded-xl sm:rounded-2xl border border-white/10 overflow-hidden flex items-center justify-center mb-3 sm:mb-5">
+              <svg viewBox="0 0 180 96" class="w-full h-full" fill="none" aria-hidden="true">
+                <circle cx="90" cy="48" r="31" stroke="rgba(96,165,250,0.28)" stroke-width="1.2" stroke-dasharray="4 4" class="icon-spin-slow" style="transform-origin:90px 48px;" />
+                <circle cx="90" cy="48" r="18" stroke="rgba(56,189,248,0.4)" stroke-width="1.2" class="icon-spin-rev" style="transform-origin:90px 48px;" />
+                <g class="icon-spin-slow" style="transform-origin:90px 48px;">
+                  <circle cx="90" cy="17" r="5" fill="#0B111A" stroke="#60A5FA" stroke-width="1.8" />
+                  <circle cx="117" cy="63" r="5" fill="#0B111A" stroke="#38BDF8" stroke-width="1.8" />
+                  <circle cx="63" cy="63" r="5" fill="#0B111A" stroke="#22C55E" stroke-width="1.8" />
+                </g>
+                <circle cx="90" cy="48" r="10" fill="#1E73FF" stroke="#FFFFFF" stroke-width="1.5" class="eng-node-pulse" />
+                <circle cx="90" cy="48" r="3.5" fill="#FFFFFF" />
+              </svg>
+            </div>
+            <p class="font-mono text-[10px] sm:text-[11px] text-electric font-semibold tracking-widest uppercase">02 / Scalable</p>
+            <h3 class="text-base sm:text-lg font-bold text-white mt-1 sm:mt-1.5">Dedicated Engineering Centre</h3>
+            <p class="text-xs sm:text-[13px] text-ice/65 mt-1 sm:mt-2 leading-relaxed">A multi-disciplinary offshore or hybrid R&amp;D pod aligned strictly to your roadmap, tools, and IP governance.</p>
+          </div>
+
+          <!-- Model 03 -->
+          <div class="spotlight-card glass-hud border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-5 sm:pb-10 flex flex-col reveal-on-scroll hover:border-electric/50 transition-colors">
+            <div class="eng-video-stage relative h-24 sm:h-32 rounded-xl sm:rounded-2xl border border-white/10 overflow-hidden flex items-center justify-center mb-3 sm:mb-5">
+              <svg viewBox="0 0 180 96" class="w-full h-full" fill="none" aria-hidden="true">
+                <g transform="translate(90, 48)">
+                  <path d="M-24 12 H22 C28 12 33 7 33 1 C33 -5 28 -10 22 -10 C20 -19 12 -25 2 -25 C-8 -25 -17 -18 -19 -8 C-26 -8 -31 -2 -31 4 C-31 9 -28 12 -24 12 Z" fill="#0F172A" stroke="#60A5FA" stroke-width="2" />
+                  <rect x="-14" y="-4" width="5" height="10" rx="2" fill="#38BDF8" class="saas-bar" />
+                  <rect x="-5" y="-9" width="5" height="15" rx="2" fill="#1E73FF" class="saas-bar" style="animation-delay:0.25s" />
+                  <rect x="4" y="-6" width="5" height="12" rx="2" fill="#60A5FA" class="saas-bar" style="animation-delay:0.5s" />
+                  <rect x="13" y="-12" width="5" height="18" rx="2" fill="#22C55E" class="saas-bar" style="animation-delay:0.75s" />
+                </g>
+              </svg>
+            </div>
+            <p class="font-mono text-[10px] sm:text-[11px] text-electric font-semibold tracking-widest uppercase">03 / Managed SaaS</p>
+            <h3 class="text-base sm:text-lg font-bold text-white mt-1 sm:mt-1.5">Managed SaaS &amp; Support</h3>
+            <p class="text-xs sm:text-[13px] text-ice/65 mt-1 sm:mt-2 leading-relaxed">Custom-branded cloud deployment, continuous monitoring, security patching, and lifecycle support.</p>
           </div>
         </div>
       </div>
@@ -1594,8 +1389,11 @@
                 </a>
                 <div class="mt-4 flex flex-wrap items-center gap-3">
                   <a href="mailto:contact@sevenquark.in" class="px-5 py-2.5 rounded-xl bg-electric text-white font-semibold text-xs sm:text-sm hover:bg-blue-500 transition-all shadow-lg shadow-electric/30">Open Mail App</a>
-                  <button id="copy-email-btn" type="button" data-email="contact@sevenquark.in" class="px-5 py-2.5 rounded-xl glass-hud border border-white/15 text-ice font-semibold text-xs sm:text-sm hover:border-electric/60 hover:text-white transition-all inline-flex items-center gap-2">
-                    <span id="copy-email-label">Copy Email</span>
+                  <button id="copy-email-btn" type="button" data-email="contact@sevenquark.in" aria-label="Copy Email" title="Copy Email" class="p-2.5 rounded-xl glass-hud border border-white/15 text-ice hover:border-electric/60 hover:text-white transition-all inline-flex items-center justify-center">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5 text-electric" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                    <span id="copy-email-label" class="sr-only">Copy Email</span>
                   </button>
                 </div>
                 <p id="copy-email-status" class="mt-2.5 font-mono text-[11px] text-blue-300 opacity-0 transition-opacity duration-300">[COPIED] contact@sevenquark.in is ready to paste.</p>
@@ -1612,8 +1410,11 @@
                 <div class="mt-4 flex flex-wrap items-center gap-3">
                   <a href="tel:+919562123200" class="px-5 py-2.5 rounded-xl bg-electric text-white font-semibold text-xs sm:text-sm hover:bg-blue-500 transition-all shadow-lg shadow-electric/30">Call Now</a>
                   <a href="https://wa.me/919562123200" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-semibold text-xs sm:text-sm hover:bg-emerald-500/30 hover:text-white transition-all">WhatsApp</a>
-                  <button id="copy-phone-btn" type="button" data-phone="+919562123200" class="px-5 py-2.5 rounded-xl glass-hud border border-white/15 text-ice font-semibold text-xs sm:text-sm hover:border-electric/60 hover:text-white transition-all">
-                    <span id="copy-phone-label">Copy Number</span>
+                  <button id="copy-phone-btn" type="button" data-phone="+919562123200" aria-label="Copy Number" title="Copy Number" class="p-2.5 rounded-xl glass-hud border border-white/15 text-ice hover:border-electric/60 hover:text-white transition-all inline-flex items-center justify-center">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5 text-electric" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                    <span id="copy-phone-label" class="sr-only">Copy Number</span>
                   </button>
                 </div>
                 <p id="copy-phone-status" class="mt-2.5 font-mono text-[11px] text-blue-300 opacity-0 transition-opacity duration-300">[COPIED] +91 95621 23200 is ready to paste.</p>
@@ -1627,23 +1428,14 @@
         <div class="max-w-7xl mx-auto flex flex-col gap-2.5 text-[11px] sm:text-xs font-mono text-ice/60">
           <div class="flex flex-col sm:flex-row items-center justify-between gap-2.5">
             <div class="inline-flex items-center gap-3">
-              <!-- LinkedIn Icon -->
               <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" class="w-8 h-8 rounded-lg border border-white/10 bg-white/[0.03] flex items-center justify-center text-ice/75 hover:border-electric/60 hover:text-white transition-colors">
-                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
-                </svg>
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
               </a>
-              <!-- Email Icon -->
               <a href="mailto:contact@sevenquark.in" aria-label="Email" title="Email" class="w-8 h-8 rounded-lg border border-white/10 bg-white/[0.03] flex items-center justify-center text-ice/75 hover:border-electric/60 hover:text-white transition-colors">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
-                </svg>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" /></svg>
               </a>
-              <!-- WhatsApp Icon -->
               <a href="https://wa.me/919562123200" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp" class="w-8 h-8 rounded-lg border border-white/10 bg-white/[0.03] flex items-center justify-center text-emerald-300/85 hover:border-emerald-400/60 hover:text-white transition-colors">
-                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M20.52 3.48A11.86 11.86 0 0012.05 0C5.49 0 .15 5.34.15 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.31-1.65a11.87 11.87 0 005.74 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.43-8.43zM12.06 21.8h-.01a9.86 9.86 0 01-5.02-1.37l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 01-1.51-5.27c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 012.89 6.99c0 5.45-4.44 9.88-9.89 9.88zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
-                </svg>
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0012.05 0C5.49 0 .15 5.34.15 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.31-1.65a11.87 11.87 0 005.74 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.43-8.43zM12.06 21.8h-.01a9.86 9.86 0 01-5.02-1.37l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 01-1.51-5.27c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 012.89 6.99c0 5.45-4.44 9.88-9.89 9.88zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
               </a>
             </div>
             <div class="inline-flex items-center gap-2 text-ice/55">
@@ -1704,20 +1496,10 @@
         menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
       };
       if (menuBtn && mobileMenu) {
-        menuBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          setMenuOpen(mobileMenu.classList.contains('hidden'));
-        });
+        menuBtn.addEventListener('click', (e) => { e.stopPropagation(); setMenuOpen(mobileMenu.classList.contains('hidden')); });
         document.querySelectorAll('.mobile-link').forEach((link) => link.addEventListener('click', () => setMenuOpen(false)));
-        document.addEventListener('click', (e) => {
-          if (!mobileMenu.classList.contains('hidden') && headerEl && !headerEl.contains(e.target)) setMenuOpen(false);
-        });
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape') {
-            if (!mobileMenu.classList.contains('hidden')) setMenuOpen(false);
-            closePolicyModal();
-          }
-        });
+        document.addEventListener('click', (e) => { if (!mobileMenu.classList.contains('hidden') && headerEl && !headerEl.contains(e.target)) setMenuOpen(false); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (!mobileMenu.classList.contains('hidden')) setMenuOpen(false); closePolicyModal(); } });
       }
 
       const progressBar = document.getElementById('scroll-progress');
@@ -1731,10 +1513,7 @@
       if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver((entries, obs) => {
           entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              obs.unobserve(entry.target);
-            }
+            if (entry.isIntersecting) { entry.target.classList.add('is-visible'); obs.unobserve(entry.target); }
           });
         }, { threshold: 0.04, rootMargin: '0px 0px 40px 0px' });
         revealEls.forEach((el) => observer.observe(el));
@@ -1757,12 +1536,7 @@
       const infoTitle = document.getElementById('quark-info-title');
       const infoDesc = document.getElementById('quark-info-desc');
       const infoCard = document.getElementById('quark-info-card');
-      const defaultInfo = {
-        tag: 'Interactive Emblem',
-        symbol: '6 + 1',
-        title: 'Hover over any quark or the center star',
-        desc: 'Explore the six fundamental quarks of particle physics, and discover why our emblem places a seventh star at the center.'
-      };
+      const defaultInfo = { tag: 'Interactive Emblem', symbol: '6 + 1', title: 'Hover over any quark or the center star', desc: 'Explore the six fundamental quarks of particle physics, and discover why our emblem places a seventh star at the center.' };
       const quarkData = {
         '0': { tag: 'First Generation Quark', symbol: 'u', title: 'Up Quark', desc: 'The lightest of all quarks with an electric charge of +2/3. Together with down quarks, it builds the protons and neutrons inside every atom.', edges: ['edge-5-0', 'edge-0-1'], spokes: ['spoke-0'] },
         '1': { tag: 'Second Generation Quark', symbol: 'c', title: 'Charm Quark', desc: 'Heavier than the up quark and carrying a +2/3 charge. Its discovery confirmed the symmetrical pairing of quark generations.', edges: ['edge-0-1', 'edge-1-2'], spokes: ['spoke-1'] },
@@ -1808,7 +1582,7 @@
         document.addEventListener('click', (e) => { if (selectedKey && !quarkSvg.contains(e.target)) { selectedKey = null; clearQuarkState(); } });
       }
 
-      // Copy buttons (modern Clipboard API with fallback)
+      // Copy Buttons (Icon-only, modern Clipboard API + fallback)
       const wireCopy = (btnId, labelId, statusId, attr, defaultText) => {
         const btn = document.getElementById(btnId);
         const label = document.getElementById(labelId);
@@ -1818,10 +1592,7 @@
           const showSuccess = () => {
             if (label) label.textContent = 'Copied!';
             if (status) status.style.opacity = '1';
-            setTimeout(() => {
-              if (label) label.textContent = defaultText;
-              if (status) status.style.opacity = '0';
-            }, 2400);
+            setTimeout(() => { if (label) label.textContent = defaultText; if (status) status.style.opacity = '0'; }, 2400);
           };
           const fallbackCopy = () => {
             const temp = document.createElement('input');
@@ -1832,17 +1603,14 @@
             document.body.removeChild(temp);
             showSuccess();
           };
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(val).then(showSuccess).catch(fallbackCopy);
-          } else {
-            fallbackCopy();
-          }
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(val).then(showSuccess).catch(fallbackCopy);
+          else fallbackCopy();
         });
       };
       wireCopy('copy-email-btn', 'copy-email-label', 'copy-email-status', 'data-email', 'Copy Email');
       wireCopy('copy-phone-btn', 'copy-phone-label', 'copy-phone-status', 'data-phone', 'Copy Number');
 
-      // Legal Modal (DPDP Act 2023 aligned, no em dashes)
+      // Legal Modal (DPDP Act 2023 aligned, zero em dashes)
       const policyTexts = {
         privacy: `
           <p class="text-[11px] font-mono text-blue-300 uppercase tracking-wider">Effective Date: December 2026</p>
@@ -1901,9 +1669,7 @@
           vy: (Math.random() - 0.5) * 0.32,
           r: Math.random() * 1.6 + 0.8
         }));
-        const mouse = { x: width / 2, y: height / 2 };
         window.addEventListener('resize', () => { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; });
-        window.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
         const animateBg = () => {
           ctx.clearRect(0, 0, width, height);
           for (let i = 0; i < particles.length; i++) {
@@ -1923,16 +1689,16 @@
         animateBg();
       }
 
-      // Slingshot + Projectile
+      // ==================== SLINGSHOT GAME ENGINE ====================
       const slingCanvas = document.getElementById('sling-canvas');
       const slingToggle = document.getElementById('sling-toggle');
+      const scoreBadge = document.getElementById('sling-score-badge');
+      const scoreValEl = document.getElementById('sling-score-val');
       const headerLogo = document.getElementById('header-logo');
       const droneEls = [document.getElementById('drone-1'), document.getElementById('drone-2')].filter(Boolean);
 
       if (headerLogo) {
-        headerLogo.addEventListener('animationend', () => {
-          headerLogo.classList.remove('logo-stumble');
-        });
+        headerLogo.addEventListener('animationend', () => headerLogo.classList.remove('logo-stumble'));
       }
 
       if (slingCanvas && slingToggle) {
@@ -1943,6 +1709,7 @@
         let slingEnabled = false;
         let idleTimer = null;
         let missStreak = 0;
+        let totalScore = 0;
 
         const slingScale = 0.84;
         let anchorX = sw - 140;
@@ -1954,47 +1721,78 @@
         let moveOffsetX = 0;
         let pullX = 0;
         let pullY = 0;
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let touchStartedNearSling = false;
+        let scrollUnlockTriggered = false;
         const maxPull = 58;
         const launchPower = 0.86;
         const gravity = 0.42;
 
         const rocks = [];
         const sparks = [];
-        const bombs = [];
+        const missiles = [];
+        const popups = [];
         let jet = null;
 
         const droneStates = droneEls.map((el) => ({
           el,
           svg: el.querySelector('.drone-svg-inner'),
-          stunned: false,
+          mode: 'patrol', // 'patrol' | 'stunned' | 'falling' | 'respawning'
+          hp: 100,
+          maxHp: 100,
           timer: 0,
           dropY: 0,
           vy: 0,
-          rot: 0
+          rot: 0,
+          lastX: 0,
+          lastY: 0,
+          speed: 0
         }));
+
+        const updateScoreUI = () => {
+          if (scoreValEl) scoreValEl.textContent = String(totalScore);
+        };
+
+        const resetGameState = () => {
+          totalScore = 0;
+          missStreak = 0;
+          rocks.length = 0;
+          sparks.length = 0;
+          missiles.length = 0;
+          popups.length = 0;
+          jet = null;
+          updateScoreUI();
+          droneStates.forEach((ds) => {
+            ds.mode = 'patrol';
+            ds.hp = ds.maxHp;
+            ds.timer = 0;
+            ds.dropY = 0;
+            ds.vy = 0;
+            ds.rot = 0;
+            ds.el.classList.remove('is-stunned');
+            ds.el.style.opacity = '1';
+            ds.el.style.visibility = 'visible';
+            if (ds.svg) ds.svg.style.transform = '';
+          });
+        };
 
         const resetIdleTimer = () => {
           clearTimeout(idleTimer);
-          if (slingEnabled) {
-            idleTimer = setTimeout(() => setSlingEnabled(false), 15000);
-          }
+          if (slingEnabled) idleTimer = setTimeout(() => setSlingEnabled(false), 20000);
         };
 
         const setSlingEnabled = (val) => {
           slingEnabled = val;
           slingToggle.checked = val;
+          scoreBadge?.classList.toggle('hidden', !val);
           document.body.classList.toggle('select-none', val);
-          // Lock page scrolling only on mobile view (< 1024px) while Sling is active
-          const lockScroll = val && window.innerWidth < 1024;
-          document.documentElement.style.overflow = lockScroll ? 'hidden' : '';
-          document.body.style.overflow = lockScroll ? 'hidden' : '';
-          document.body.style.touchAction = lockScroll ? 'none' : '';
           isPulling = false;
           isMovingStem = false;
           pullX = 0;
           pullY = 0;
           if (val) {
-            missStreak = 0;
+            resetGameState();
             anchorX = Math.max(60, Math.min(sw - 80, sw - 140));
             targetAnchorX = anchorX;
             resetIdleTimer();
@@ -2003,9 +1801,7 @@
           }
         };
 
-        slingToggle.addEventListener('change', (e) => {
-          setSlingEnabled(e.target.checked);
-        });
+        slingToggle.addEventListener('change', (e) => setSlingEnabled(e.target.checked));
 
         window.addEventListener('resize', () => {
           sw = slingCanvas.width = window.innerWidth;
@@ -2020,10 +1816,23 @@
           return { x: e.clientX, y: e.clientY };
         };
 
+        const isNearSlingZone = (x, y) => {
+          const ay = getAnchorY();
+          // Keep a generous buffer around the slingshot stem, pouch, and bottom-right toggle
+          const nearSlingshot = Math.abs(x - anchorX) < 56 && y > ay - 56 && y < ay + 96;
+          const nearToggle = x > sw - 190 && y > sh - 92;
+          return nearSlingshot || nearToggle;
+        };
+
         const onDown = (e) => {
           if (!slingEnabled) return;
           const p = getPointer(e);
           const ay = getAnchorY();
+          touchStartX = p.x;
+          touchStartY = p.y;
+          scrollUnlockTriggered = false;
+          touchStartedNearSling = isNearSlingZone(p.x, p.y);
+
           if (Math.abs(p.x - anchorX) < 18 && p.y > ay + 10 && p.y < ay + 66) {
             isMovingStem = true;
             moveOffsetX = p.x - targetAnchorX;
@@ -2041,6 +1850,26 @@
         const onMove = (e) => {
           if (!slingEnabled) return;
           const p = getPointer(e);
+
+          // On mobile, if the user deliberately swipes vertically outside the sling zone, disable Sling and scroll
+          if (
+            e.touches &&
+            e.touches.length &&
+            window.innerWidth < 1024 &&
+            !isPulling &&
+            !isMovingStem &&
+            !touchStartedNearSling &&
+            !scrollUnlockTriggered
+          ) {
+            const dx = p.x - touchStartX;
+            const dy = p.y - touchStartY;
+            if (Math.abs(dy) > 26 && Math.abs(dy) > Math.abs(dx) * 1.45) {
+              scrollUnlockTriggered = true;
+              setSlingEnabled(false);
+              return;
+            }
+          }
+
           if (isMovingStem) {
             targetAnchorX = Math.max(55, Math.min(sw - 65, p.x - moveOffsetX));
             resetIdleTimer();
@@ -2051,43 +1880,27 @@
             let dx = p.x - anchorX;
             let dy = p.y - ay;
             const dist = Math.hypot(dx, dy);
-            if (dist > maxPull) {
-              dx = (dx / dist) * maxPull;
-              dy = (dy / dist) * maxPull;
-            }
+            if (dist > maxPull) { dx = (dx / dist) * maxPull; dy = (dy / dist) * maxPull; }
             pullX = dx;
             pullY = dy;
             resetIdleTimer();
             return;
           }
           const ay = getAnchorY();
-          if (Math.abs(p.x - anchorX) < 18 && p.y > ay + 10 && p.y < ay + 66) {
-            document.body.style.cursor = 'ew-resize';
-          } else if (Math.hypot(p.x - anchorX, p.y - ay) < 34) {
-            document.body.style.cursor = 'grab';
-          } else {
-            document.body.style.cursor = '';
-          }
+          if (Math.abs(p.x - anchorX) < 18 && p.y > ay + 10 && p.y < ay + 66) document.body.style.cursor = 'ew-resize';
+          else if (Math.hypot(p.x - anchorX, p.y - ay) < 34) document.body.style.cursor = 'grab';
+          else document.body.style.cursor = '';
         };
 
         const onUp = () => {
-          if (isMovingStem) {
-            isMovingStem = false;
-            return;
-          }
+          touchStartedNearSling = false;
+          scrollUnlockTriggered = false;
+          if (isMovingStem) { isMovingStem = false; return; }
           if (!isPulling) return;
           isPulling = false;
-          const pullDist = Math.hypot(pullX, pullY);
-          if (pullDist > 8) {
+          if (Math.hypot(pullX, pullY) > 8) {
             const ay = getAnchorY();
-            rocks.push({
-              x: anchorX + pullX,
-              y: ay + pullY,
-              vx: -pullX * launchPower,
-              vy: -pullY * launchPower,
-              r: 4.8,
-              hitAny: false
-            });
+            rocks.push({ x: anchorX + pullX, y: ay + pullY, vx: -pullX * launchPower, vy: -pullY * launchPower, r: 4.8, hitAny: false });
             resetIdleTimer();
           }
           pullX = 0;
@@ -2105,27 +1918,15 @@
           for (let i = 0; i < count; i++) {
             const a = Math.random() * Math.PI * 2;
             const spd = Math.random() * 4.5 + 1.5;
-            sparks.push({
-              x, y,
-              vx: Math.cos(a) * spd,
-              vy: Math.sin(a) * spd,
-              life: 1,
-              color,
-              r: Math.random() * 2.5 + 1.2
-            });
+            sparks.push({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, life: 1, color, r: Math.random() * 2.5 + 1.2 });
           }
         };
 
         const triggerAirstrike = () => {
           if (jet) return;
           const fromLeft = anchorX > sw / 2;
-          jet = {
-            x: fromLeft ? -90 : sw + 90,
-            y: Math.max(90, sh * 0.2),
-            dir: fromLeft ? 1 : -1,
-            vx: fromLeft ? 11.5 : -11.5,
-            dropped: false
-          };
+          const jetSpeed = sw < 640 ? 5.8 : 11.5;
+          jet = { x: fromLeft ? -90 : sw + 90, y: Math.max(90, sh * 0.2), dir: fromLeft ? 1 : -1, vx: fromLeft ? jetSpeed : -jetSpeed, dropped: false };
         };
 
         const drawSlingshot = () => {
@@ -2135,19 +1936,13 @@
           const pouchY = ay + pullY;
 
           if (isPulling && Math.hypot(pullX, pullY) > 6) {
-            let tx = pouchX;
-            let ty = pouchY;
-            let tvx = -pullX * launchPower;
-            let tvy = -pullY * launchPower;
+            let tx = pouchX, ty = pouchY, tvx = -pullX * launchPower, tvy = -pullY * launchPower;
+            const guideSteps = sw < 640 ? 7 : 16;
             sctx.save();
-            for (let step = 0; step < 16; step++) {
-              tx += tvx;
-              ty += tvy;
-              tvy += gravity;
-              sctx.beginPath();
-              sctx.arc(tx, ty, 2.2, 0, Math.PI * 2);
-              sctx.fillStyle = `rgba(96, 165, 250, ${0.82 * (1 - step / 16)})`;
-              sctx.fill();
+            for (let step = 0; step < guideSteps; step++) {
+              tx += tvx; ty += tvy; tvy += gravity;
+              sctx.beginPath(); sctx.arc(tx, ty, 2.2, 0, Math.PI * 2);
+              sctx.fillStyle = `rgba(96, 165, 250, ${0.82 * (1 - step / guideSteps)})`; sctx.fill();
             }
             sctx.restore();
           }
@@ -2155,89 +1950,33 @@
           sctx.save();
           sctx.translate(anchorX, ay);
           sctx.scale(slingScale, slingScale);
+          const lpX = pullX / slingScale, lpY = pullY / slingScale;
+          const leftForkX = -18, rightForkX = 18, forkY = -4;
 
-          const lpX = pullX / slingScale;
-          const lpY = pullY / slingScale;
-          const leftForkX = -18;
-          const rightForkX = 18;
-          const forkY = -4;
-
-          sctx.fillStyle = 'rgba(0,0,0,0.45)';
-          sctx.beginPath();
-          sctx.ellipse(0, 66, 22, 5, 0, 0, Math.PI * 2);
-          sctx.fill();
-
-          sctx.strokeStyle = '#1E73FF';
-          sctx.lineWidth = 2.6;
-          sctx.beginPath();
-          sctx.moveTo(leftForkX, forkY);
-          sctx.lineTo(lpX, lpY);
-          sctx.stroke();
+          sctx.fillStyle = 'rgba(0,0,0,0.45)'; sctx.beginPath(); sctx.ellipse(0, 66, 22, 5, 0, 0, Math.PI * 2); sctx.fill();
+          sctx.strokeStyle = '#1E73FF'; sctx.lineWidth = 2.6; sctx.beginPath(); sctx.moveTo(leftForkX, forkY); sctx.lineTo(lpX, lpY); sctx.stroke();
 
           const stemGrad = sctx.createLinearGradient(-8, 16, 8, 16);
-          stemGrad.addColorStop(0, '#1E293B');
-          stemGrad.addColorStop(0.38, '#64748B');
-          stemGrad.addColorStop(0.75, '#334155');
-          stemGrad.addColorStop(1, '#0F172A');
-          sctx.fillStyle = stemGrad;
-          sctx.beginPath();
-          sctx.roundRect(-7.5, 16, 15, 48, 6);
-          sctx.fill();
+          stemGrad.addColorStop(0, '#1E293B'); stemGrad.addColorStop(0.38, '#64748B'); stemGrad.addColorStop(0.75, '#334155'); stemGrad.addColorStop(1, '#0F172A');
+          sctx.fillStyle = stemGrad; sctx.beginPath(); sctx.roundRect(-7.5, 16, 15, 48, 6); sctx.fill();
 
-          sctx.strokeStyle = '#38BDF8';
-          sctx.lineWidth = 2.2;
-          for (let y = 24; y <= 54; y += 7.5) {
-            sctx.beginPath();
-            sctx.moveTo(-7.5, y);
-            sctx.lineTo(7.5, y + 3);
-            sctx.stroke();
-          }
+          sctx.strokeStyle = '#38BDF8'; sctx.lineWidth = 2.2;
+          for (let y = 24; y <= 54; y += 7.5) { sctx.beginPath(); sctx.moveTo(-7.5, y); sctx.lineTo(7.5, y + 3); sctx.stroke(); }
 
           const forkGrad = sctx.createLinearGradient(leftForkX, 0, rightForkX, 0);
-          forkGrad.addColorStop(0, '#94A3B8');
-          forkGrad.addColorStop(0.5, '#E2E8F0');
-          forkGrad.addColorStop(1, '#475569');
-          sctx.strokeStyle = forkGrad;
-          sctx.lineWidth = 7.5;
-          sctx.lineCap = 'round';
-          sctx.lineJoin = 'round';
-          sctx.beginPath();
-          sctx.moveTo(0, 20);
-          sctx.quadraticCurveTo(-18, 14, leftForkX, forkY);
-          sctx.moveTo(0, 20);
-          sctx.quadraticCurveTo(18, 14, rightForkX, forkY);
-          sctx.stroke();
+          forkGrad.addColorStop(0, '#94A3B8'); forkGrad.addColorStop(0.5, '#E2E8F0'); forkGrad.addColorStop(1, '#475569');
+          sctx.strokeStyle = forkGrad; sctx.lineWidth = 7.5; sctx.lineCap = 'round'; sctx.lineJoin = 'round';
+          sctx.beginPath(); sctx.moveTo(0, 20); sctx.quadraticCurveTo(-18, 14, leftForkX, forkY); sctx.moveTo(0, 20); sctx.quadraticCurveTo(18, 14, rightForkX, forkY); sctx.stroke();
 
-          sctx.fillStyle = '#0F172A';
-          sctx.beginPath();
-          sctx.arc(leftForkX, forkY, 3.6, 0, Math.PI * 2);
-          sctx.arc(rightForkX, forkY, 3.6, 0, Math.PI * 2);
-          sctx.fill();
+          sctx.fillStyle = '#0F172A'; sctx.beginPath(); sctx.arc(leftForkX, forkY, 3.6, 0, Math.PI * 2); sctx.arc(rightForkX, forkY, 3.6, 0, Math.PI * 2); sctx.fill();
+          sctx.strokeStyle = '#60A5FA'; sctx.lineWidth = 2.6; sctx.beginPath(); sctx.moveTo(rightForkX, forkY); sctx.lineTo(lpX, lpY); sctx.stroke();
 
-          sctx.strokeStyle = '#60A5FA';
-          sctx.lineWidth = 2.6;
-          sctx.beginPath();
-          sctx.moveTo(rightForkX, forkY);
-          sctx.lineTo(lpX, lpY);
-          sctx.stroke();
-
-          sctx.fillStyle = '#78350F';
-          sctx.strokeStyle = '#B45309';
-          sctx.lineWidth = 1;
-          sctx.beginPath();
-          sctx.ellipse(lpX, lpY, 8.5, 6.5, 0, 0, Math.PI * 2);
-          sctx.fill();
-          sctx.stroke();
+          sctx.fillStyle = '#78350F'; sctx.strokeStyle = '#B45309'; sctx.lineWidth = 1;
+          sctx.beginPath(); sctx.ellipse(lpX, lpY, 8.5, 6.5, 0, 0, Math.PI * 2); sctx.fill(); sctx.stroke();
 
           const stoneGrad = sctx.createRadialGradient(lpX - 2, lpY - 2, 1, lpX, lpY, 5.5);
-          stoneGrad.addColorStop(0, '#F1F5F9');
-          stoneGrad.addColorStop(0.6, '#64748B');
-          stoneGrad.addColorStop(1, '#1E293B');
-          sctx.fillStyle = stoneGrad;
-          sctx.beginPath();
-          sctx.arc(lpX, lpY, 5.2, 0, Math.PI * 2);
-          sctx.fill();
-
+          stoneGrad.addColorStop(0, '#F1F5F9'); stoneGrad.addColorStop(0.6, '#64748B'); stoneGrad.addColorStop(1, '#1E293B');
+          sctx.fillStyle = stoneGrad; sctx.beginPath(); sctx.arc(lpX, lpY, 5.2, 0, Math.PI * 2); sctx.fill();
           sctx.restore();
         };
 
@@ -2245,295 +1984,219 @@
           sctx.save();
           sctx.translate(j.x, j.y);
           sctx.scale(j.dir * 0.72, 0.72);
-
-          sctx.shadowColor = 'rgba(0, 0, 0, 0.72)';
-          sctx.shadowBlur = 22;
-          sctx.shadowOffsetY = 14;
-
+          sctx.shadowColor = 'rgba(0, 0, 0, 0.72)'; sctx.shadowBlur = 22; sctx.shadowOffsetY = 14;
           const abGrad = sctx.createLinearGradient(-46, 0, -92, 0);
-          abGrad.addColorStop(0, '#FFFFFF');
-          abGrad.addColorStop(0.28, '#60A5FA');
-          abGrad.addColorStop(0.65, '#F97316');
-          abGrad.addColorStop(1, 'rgba(249, 115, 22, 0)');
+          abGrad.addColorStop(0, '#FFFFFF'); abGrad.addColorStop(0.28, '#60A5FA'); abGrad.addColorStop(0.65, '#F97316'); abGrad.addColorStop(1, 'rgba(249, 115, 22, 0)');
           sctx.fillStyle = abGrad;
-          sctx.beginPath();
-          sctx.moveTo(-44, -9);
-          sctx.lineTo(-88 - Math.random() * 14, -5.5);
-          sctx.lineTo(-44, -2);
-          sctx.closePath();
-          sctx.fill();
-          sctx.beginPath();
-          sctx.moveTo(-44, 2);
-          sctx.lineTo(-88 - Math.random() * 14, 5.5);
-          sctx.lineTo(-44, 9);
-          sctx.closePath();
-          sctx.fill();
-
+          sctx.beginPath(); sctx.moveTo(-44, -9); sctx.lineTo(-88 - Math.random() * 14, -5.5); sctx.lineTo(-44, -2); sctx.closePath(); sctx.fill();
+          sctx.beginPath(); sctx.moveTo(-44, 2); sctx.lineTo(-88 - Math.random() * 14, 5.5); sctx.lineTo(-44, 9); sctx.closePath(); sctx.fill();
           const migGrad = sctx.createLinearGradient(-44, -46, 56, 46);
-          migGrad.addColorStop(0, '#CBD5E1');
-          migGrad.addColorStop(0.38, '#64748B');
-          migGrad.addColorStop(0.75, '#334155');
-          migGrad.addColorStop(1, '#0F172A');
-
-          sctx.fillStyle = migGrad;
-          sctx.strokeStyle = 'rgba(226, 232, 240, 0.32)';
-          sctx.lineWidth = 1;
+          migGrad.addColorStop(0, '#CBD5E1'); migGrad.addColorStop(0.38, '#64748B'); migGrad.addColorStop(0.75, '#334155'); migGrad.addColorStop(1, '#0F172A');
+          sctx.fillStyle = migGrad; sctx.strokeStyle = 'rgba(226, 232, 240, 0.32)'; sctx.lineWidth = 1;
           sctx.beginPath();
-          sctx.moveTo(58, 0);
-          sctx.lineTo(34, -5);
-          sctx.lineTo(18, -11);
-          sctx.lineTo(-14, -44);
-          sctx.lineTo(-28, -42);
-          sctx.lineTo(-22, -16);
-          sctx.lineTo(-34, -18);
-          sctx.lineTo(-46, -24);
-          sctx.lineTo(-49, -18);
-          sctx.lineTo(-42, -9);
-          sctx.lineTo(-46, -9);
-          sctx.lineTo(-46, 9);
-          sctx.lineTo(-42, 9);
-          sctx.lineTo(-49, 18);
-          sctx.lineTo(-46, 24);
-          sctx.lineTo(-34, 18);
-          sctx.lineTo(-22, 16);
-          sctx.lineTo(-28, 42);
-          sctx.lineTo(-14, 44);
-          sctx.lineTo(18, 11);
-          sctx.lineTo(34, 5);
-          sctx.closePath();
-          sctx.fill();
-          sctx.stroke();
-
-          sctx.shadowBlur = 0;
-          sctx.shadowOffsetY = 0;
-          sctx.strokeStyle = '#E2E8F0';
-          sctx.lineWidth = 1.4;
-          sctx.beginPath();
-          sctx.moveTo(58, 0);
-          sctx.lineTo(70, 0);
-          sctx.stroke();
-
-          sctx.fillStyle = '#1E293B';
-          sctx.beginPath();
-          sctx.moveTo(58, 0);
-          sctx.lineTo(40, -4.2);
-          sctx.lineTo(40, 4.2);
-          sctx.closePath();
-          sctx.fill();
-
-          const spineGrad = sctx.createLinearGradient(-44, -10, 38, 10);
-          spineGrad.addColorStop(0, '#1E293B');
-          spineGrad.addColorStop(0.5, '#94A3B8');
-          spineGrad.addColorStop(1, '#334155');
-          sctx.fillStyle = spineGrad;
-          sctx.beginPath();
-          sctx.roundRect(-42, -9, 52, 6, 3);
-          sctx.roundRect(-42, 3, 52, 6, 3);
-          sctx.fill();
-
-          sctx.fillStyle = '#475569';
-          sctx.strokeStyle = '#CBD5E1';
-          sctx.lineWidth = 0.8;
-          sctx.beginPath();
-          sctx.moveTo(-22, -7);
-          sctx.lineTo(-42, -14);
-          sctx.lineTo(-44, -10);
-          sctx.lineTo(-26, -5);
-          sctx.closePath();
-          sctx.fill();
-          sctx.stroke();
-          sctx.beginPath();
-          sctx.moveTo(-22, 7);
-          sctx.lineTo(-42, 14);
-          sctx.lineTo(-44, 10);
-          sctx.lineTo(-26, 5);
-          sctx.closePath();
-          sctx.fill();
-          sctx.stroke();
-
-          sctx.fillStyle = '#EF4444';
-          sctx.beginPath();
-          sctx.arc(-19, -32, 2.2, 0, Math.PI * 2);
-          sctx.arc(-19, 32, 2.2, 0, Math.PI * 2);
-          sctx.fill();
-
+          sctx.moveTo(58, 0); sctx.lineTo(34, -5); sctx.lineTo(18, -11); sctx.lineTo(-14, -44); sctx.lineTo(-28, -42);
+          sctx.lineTo(-22, -16); sctx.lineTo(-34, -18); sctx.lineTo(-46, -24); sctx.lineTo(-49, -18); sctx.lineTo(-42, -9);
+          sctx.lineTo(-46, -9); sctx.lineTo(-46, 9); sctx.lineTo(-42, 9); sctx.lineTo(-49, 18); sctx.lineTo(-46, 24);
+          sctx.lineTo(-34, 18); sctx.lineTo(-22, 16); sctx.lineTo(-28, 42); sctx.lineTo(-14, 44); sctx.lineTo(18, 11); sctx.lineTo(34, 5);
+          sctx.closePath(); sctx.fill(); sctx.stroke();
+          sctx.shadowBlur = 0; sctx.shadowOffsetY = 0;
+          sctx.strokeStyle = '#E2E8F0'; sctx.lineWidth = 1.4; sctx.beginPath(); sctx.moveTo(58, 0); sctx.lineTo(70, 0); sctx.stroke();
           const glassGrad = sctx.createLinearGradient(12, -4, 34, 4);
-          glassGrad.addColorStop(0, '#0C4A6E');
-          glassGrad.addColorStop(0.45, '#38BDF8');
-          glassGrad.addColorStop(1, '#E0F2FE');
-          sctx.fillStyle = glassGrad;
-          sctx.beginPath();
-          sctx.ellipse(23, 0, 11.5, 3.8, 0, 0, Math.PI * 2);
-          sctx.fill();
-          sctx.strokeStyle = '#0F172A';
-          sctx.lineWidth = 0.9;
-          sctx.stroke();
-
+          glassGrad.addColorStop(0, '#0C4A6E'); glassGrad.addColorStop(0.45, '#38BDF8'); glassGrad.addColorStop(1, '#E0F2FE');
+          sctx.fillStyle = glassGrad; sctx.beginPath(); sctx.ellipse(23, 0, 11.5, 3.8, 0, 0, Math.PI * 2); sctx.fill();
           sctx.restore();
         };
 
         const loopSling = () => {
           sctx.clearRect(0, 0, sw, sh);
-
           anchorX += (targetAnchorX - anchorX) * 0.2;
 
           droneStates.forEach((ds) => {
-            if (!ds.stunned || !ds.svg) return;
-            ds.timer += 1;
-            if (ds.timer < 38) {
-              ds.vy += 0.36;
-              ds.dropY += ds.vy;
-              ds.rot += Math.sin(ds.timer * 0.65) * 4.5;
-            } else if (ds.timer < 82) {
-              ds.dropY *= 0.88;
-              ds.rot *= 0.86;
-            } else {
-              ds.stunned = false;
-              ds.dropY = 0;
-              ds.vy = 0;
-              ds.rot = 0;
-              ds.el.classList.remove('is-stunned');
-              ds.svg.style.transform = '';
-              return;
+            const rect = ds.el.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            if (ds.mode === 'patrol' && (ds.lastX || ds.lastY)) {
+              ds.speed = Math.hypot(cx - ds.lastX, cy - ds.lastY);
             }
-            ds.svg.style.transform = `translateY(${ds.dropY.toFixed(1)}px) rotate(${ds.rot.toFixed(1)}deg)`;
+            ds.lastX = cx; ds.lastY = cy;
+
+            if (slingEnabled && ds.mode !== 'falling' && ds.mode !== 'respawning') {
+              const barW = 42, barH = 4, bx = cx - barW / 2, by = rect.top - 10;
+              const pct = Math.max(0, ds.hp / ds.maxHp);
+              sctx.save();
+              sctx.fillStyle = 'rgba(15, 23, 42, 0.78)'; sctx.beginPath(); sctx.roundRect(bx, by, barW, barH, 2); sctx.fill();
+              sctx.fillStyle = pct > 0.5 ? '#22C55E' : pct > 0.25 ? '#F59E0B' : '#EF4444';
+              sctx.beginPath(); sctx.roundRect(bx, by, barW * pct, barH, 2); sctx.fill();
+              sctx.restore();
+            }
+
+            if (!ds.svg) return;
+            if (ds.mode === 'stunned') {
+              ds.timer += 1;
+              if (ds.timer < 30) { ds.vy += 0.3; ds.dropY += ds.vy; ds.rot += Math.sin(ds.timer * 0.65) * 4; }
+              else if (ds.timer < 64) { ds.dropY *= 0.88; ds.rot *= 0.86; }
+              else { ds.mode = 'patrol'; ds.dropY = 0; ds.vy = 0; ds.rot = 0; ds.el.classList.remove('is-stunned'); ds.svg.style.transform = ''; return; }
+              ds.svg.style.transform = `translateY(${ds.dropY.toFixed(1)}px) rotate(${ds.rot.toFixed(1)}deg)`;
+            } else if (ds.mode === 'falling') {
+              ds.vy = Math.min(11, ds.vy + 0.24);
+              ds.dropY += ds.vy;
+              ds.rot += 3.2;
+              const fade = Math.max(0, 1 - Math.max(0, (rect.top + ds.dropY - (sh - 140)) / 180));
+              ds.el.style.opacity = fade.toFixed(2);
+              ds.svg.style.transform = `translateY(${ds.dropY.toFixed(1)}px) rotate(${ds.rot.toFixed(1)}deg)`;
+              if (rect.top + ds.dropY > sh + 70) {
+                ds.el.style.visibility = 'hidden';
+                ds.el.style.opacity = '0';
+                ds.svg.style.transform = '';
+                const baseTop = ds.el.getBoundingClientRect().top;
+                ds.mode = 'respawning';
+                ds.hp = ds.maxHp;
+                ds.dropY = -(baseTop + 90);
+                ds.vy = 0;
+                ds.rot = -6;
+                ds.svg.style.transform = `translateY(${ds.dropY.toFixed(1)}px) rotate(${ds.rot.toFixed(1)}deg)`;
+                ds.el.style.visibility = 'visible';
+              }
+            } else if (ds.mode === 'respawning') {
+              ds.dropY += (0 - ds.dropY) * 0.055;
+              ds.rot *= 0.9;
+              const appear = Math.min(1, 1 - Math.abs(ds.dropY) / (sh * 0.6));
+              ds.el.style.opacity = Math.max(0.15, appear).toFixed(2);
+              ds.svg.style.transform = `translateY(${ds.dropY.toFixed(1)}px) rotate(${ds.rot.toFixed(1)}deg)`;
+              if (Math.abs(ds.dropY) < 1.5) {
+                ds.dropY = 0; ds.rot = 0; ds.mode = 'patrol';
+                ds.el.style.opacity = '1'; ds.el.classList.remove('is-stunned'); ds.svg.style.transform = '';
+              }
+            }
           });
 
           drawSlingshot();
 
           for (let i = rocks.length - 1; i >= 0; i--) {
             const r = rocks[i];
-            r.x += r.vx;
-            r.y += r.vy;
-            r.vy += gravity;
+            r.x += r.vx; r.y += r.vy; r.vy += gravity;
 
-            if (!r.hitAny && jet) {
-              if (Math.hypot(r.x - jet.x, r.y - jet.y) < 38) {
-                r.hitAny = true;
-                missStreak = 0;
-                spawnSparks(jet.x, jet.y, '#F97316', 28);
-                spawnSparks(jet.x, jet.y, '#FDE047', 16);
-                jet = null;
-                rocks.splice(i, 1);
-                continue;
-              }
+            if (!r.hitAny && jet && Math.hypot(r.x - jet.x, r.y - jet.y) < 38) {
+              r.hitAny = true; missStreak = 0; totalScore += 250; updateScoreUI();
+              popups.push({ x: jet.x, y: jet.y - 16, text: '+250 JET KO!', color: '#FDE047', life: 1 });
+              spawnSparks(jet.x, jet.y, '#F97316', 28); spawnSparks(jet.x, jet.y, '#FDE047', 16);
+              jet = null; rocks.splice(i, 1); continue;
             }
 
             if (!r.hitAny && headerLogo) {
               const lrect = headerLogo.getBoundingClientRect();
-              const lx = lrect.left + lrect.width / 2;
-              const ly = lrect.top + lrect.height / 2;
+              const lx = lrect.left + lrect.width / 2, ly = lrect.top + lrect.height / 2;
               if (Math.hypot(r.x - lx, r.y - ly) < lrect.width * 0.65) {
-                r.hitAny = true;
-                missStreak = 0;
-                spawnSparks(lx, ly, '#60A5FA', 18);
+                r.hitAny = true; missStreak = 0; spawnSparks(lx, ly, '#60A5FA', 18);
                 headerLogo.classList.remove('logo-stumble');
-                requestAnimationFrame(() => {
-                  headerLogo.classList.add('logo-stumble');
-                });
-                rocks.splice(i, 1);
-                continue;
+                requestAnimationFrame(() => headerLogo.classList.add('logo-stumble'));
+                rocks.splice(i, 1); continue;
               }
             }
 
             if (!r.hitAny) {
               for (let d = 0; d < droneStates.length; d++) {
                 const ds = droneStates[d];
+                if (ds.mode === 'falling' || ds.mode === 'respawning') continue;
                 const rect = ds.el.getBoundingClientRect();
-                const cx = rect.left + rect.width / 2;
-                const cy = rect.top + rect.height / 2;
+                const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
                 if (Math.hypot(r.x - cx, r.y - cy) < rect.width * 0.36) {
-                  r.hitAny = true;
-                  missStreak = 0;
-                  spawnSparks(cx, cy, '#60A5FA', 18);
-                  ds.stunned = true;
-                  ds.timer = 0;
-                  ds.vy = -1.5;
-                  ds.rot = 18;
+                  r.hitAny = true; missStreak = 0;
+                  const ay = getAnchorY();
+                  const maxDist = Math.max(
+                    Math.hypot(0 - anchorX, 0 - ay), Math.hypot(sw - anchorX, 0 - ay),
+                    Math.hypot(0 - anchorX, sh - ay), Math.hypot(sw - anchorX, sh - ay)
+                  );
+                  const hitDist = Math.hypot(cx - anchorX, cy - ay);
+                  const distRatio = Math.min(1, Math.max(0, hitDist / Math.max(1, maxDist)));
+                  const maxPatrolSpeed = Math.max(1.2, sw / 340);
+                  const speedBonus = Math.min(1, ds.speed / maxPatrolSpeed);
+                  const isFarKO = distRatio >= 0.65;
+                  const dmg = isFarKO ? ds.maxHp : Math.round(12 + distRatio * 23);
+                  ds.hp = Math.max(0, ds.hp - dmg);
+                  const isNormalKO = !isFarKO && ds.hp === 0;
+                  const pts = Math.round(
+                    25 +
+                    distRatio * 140 +
+                    speedBonus * 90 +
+                    (isFarKO ? 100 : isNormalKO ? 50 : 0)
+                  );
+                  totalScore += pts; updateScoreUI();
+                  spawnSparks(cx, cy, ds.hp === 0 ? '#F97316' : '#60A5FA', ds.hp === 0 ? 28 : 16);
+                  popups.push({ x: cx, y: rect.top - 14, text: isFarKO ? `+${pts} LONG KO!` : ds.hp === 0 ? `+${pts} KO!` : `+${pts}`, color: ds.hp === 0 ? '#FDE047' : '#60A5FA', life: 1 });
                   ds.el.classList.add('is-stunned');
-                  rocks.splice(i, 1);
-                  break;
+                  if (ds.hp === 0) { ds.mode = 'falling'; ds.vy = -2.2; ds.rot = 12; }
+                  else { ds.mode = 'stunned'; ds.timer = 0; ds.vy = -1.4; ds.rot = 16; }
+                  rocks.splice(i, 1); break;
                 }
               }
             }
             if (!rocks[i]) continue;
 
             if (r.x < -30 || r.x > sw + 30 || r.y > sh + 40) {
-              if (!r.hitAny) {
-                missStreak += 1;
-                if (missStreak >= 3) {
-                  missStreak = 0;
-                  triggerAirstrike();
-                }
-              }
-              rocks.splice(i, 1);
-              continue;
+              if (!r.hitAny) { missStreak += 1; if (missStreak >= 3) { missStreak = 0; triggerAirstrike(); } }
+              rocks.splice(i, 1); continue;
             }
 
             sctx.save();
             const g = sctx.createRadialGradient(r.x - 1.5, r.y - 1.5, 1, r.x, r.y, r.r);
-            g.addColorStop(0, '#F1F5F9');
-            g.addColorStop(0.6, '#64748B');
-            g.addColorStop(1, '#1E293B');
-            sctx.fillStyle = g;
-            sctx.beginPath();
-            sctx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
-            sctx.fill();
+            g.addColorStop(0, '#F1F5F9'); g.addColorStop(0.6, '#64748B'); g.addColorStop(1, '#1E293B');
+            sctx.fillStyle = g; sctx.beginPath(); sctx.arc(r.x, r.y, r.r, 0, Math.PI * 2); sctx.fill();
             sctx.restore();
           }
 
           if (jet) {
             jet.x += jet.vx;
-            if (!jet.dropped && Math.abs(jet.x - anchorX) < 20) {
+            if (!jet.dropped && Math.abs(jet.x - anchorX) < sw * 0.25) {
               jet.dropped = true;
-              bombs.push({ x: jet.x, y: jet.y + 10, vx: jet.vx * 0.06, vy: 2.5 });
+              const initSpeed = sw < 640 ? 4.4 : 6.4;
+              missiles.push({ x: jet.x, y: jet.y + 10, vx: jet.dir * 2.5, vy: 2.2, speed: initSpeed });
             }
             drawJet(jet);
-            if ((jet.dir === 1 && jet.x > sw + 130) || (jet.dir === -1 && jet.x < -130)) {
-              jet = null;
+            if ((jet.dir === 1 && jet.x > sw + 130) || (jet.dir === -1 && jet.x < -130)) jet = null;
+          }
+
+          for (let i = missiles.length - 1; i >= 0; i--) {
+            const m = missiles[i];
+            const tx = anchorX, ty = getAnchorY() + 18;
+            const dx = tx - m.x, dy = ty - m.y, dist = Math.hypot(dx, dy);
+            if (dist > 1) {
+              const steer = 0.22;
+              const nvx = (dx / dist) * m.speed, nvy = (dy / dist) * m.speed;
+              m.vx += (nvx - m.vx) * steer; m.vy += (nvy - m.vy) * steer;
+            }
+            m.x += m.vx; m.y += m.vy;
+            sparks.push({ x: m.x - m.vx * 1.4, y: m.y - m.vy * 1.4, vx: (Math.random() - 0.5) * 0.6, vy: (Math.random() - 0.5) * 0.6, life: 0.48, color: '#94A3B8', r: 2.4 });
+            const angle = Math.atan2(m.vy, m.vx);
+            sctx.save(); sctx.translate(m.x, m.y); sctx.rotate(angle);
+            sctx.fillStyle = '#E2E8F0'; sctx.strokeStyle = '#EF4444'; sctx.lineWidth = 1;
+            sctx.beginPath(); sctx.roundRect(-10, -2.5, 16, 5, 2); sctx.fill(); sctx.stroke();
+            sctx.fillStyle = '#EF4444'; sctx.beginPath(); sctx.moveTo(6, -2.5); sctx.lineTo(12, 0); sctx.lineTo(6, 2.5); sctx.closePath(); sctx.fill();
+            sctx.fillStyle = '#F97316'; sctx.beginPath(); sctx.moveTo(-10, -2); sctx.lineTo(-16 - Math.random() * 5, 0); sctx.lineTo(-10, 2); sctx.closePath(); sctx.fill();
+            sctx.restore();
+
+            if (dist < 26) {
+              spawnSparks(tx, ty, '#F97316', 34); spawnSparks(tx, ty, '#FDE047', 20);
+              missiles.splice(i, 1); setSlingEnabled(false);
             }
           }
 
-          for (let i = bombs.length - 1; i >= 0; i--) {
-            const b = bombs[i];
-            b.x += b.vx;
-            b.y += b.vy;
-            b.vy += 0.44;
-
-            sctx.save();
-            sctx.fillStyle = '#0F172A';
-            sctx.strokeStyle = '#EF4444';
-            sctx.lineWidth = 1.2;
-            sctx.beginPath();
-            sctx.ellipse(b.x, b.y, 4, 8, 0, 0, Math.PI * 2);
-            sctx.fill();
-            sctx.stroke();
+          for (let i = popups.length - 1; i >= 0; i--) {
+            const pp = popups[i];
+            pp.y -= 0.9; pp.life -= 0.022;
+            if (pp.life <= 0) { popups.splice(i, 1); continue; }
+            sctx.save(); sctx.globalAlpha = pp.life;
+            sctx.font = '700 12px "JetBrains Mono", monospace'; sctx.textAlign = 'center';
+            sctx.fillStyle = pp.color; sctx.fillText(pp.text, pp.x, pp.y);
             sctx.restore();
-
-            if (b.y >= getAnchorY()) {
-              spawnSparks(b.x, getAnchorY(), '#F97316', 32);
-              spawnSparks(b.x, getAnchorY(), '#FDE047', 18);
-              bombs.splice(i, 1);
-              setSlingEnabled(false);
-            }
           }
 
           for (let i = sparks.length - 1; i >= 0; i--) {
             const sp = sparks[i];
-            sp.x += sp.vx;
-            sp.y += sp.vy;
-            sp.vy += 0.14;
-            sp.life -= 0.03;
-            if (sp.life <= 0) {
-              sparks.splice(i, 1);
-              continue;
-            }
-            sctx.save();
-            sctx.globalAlpha = sp.life;
-            sctx.fillStyle = sp.color;
-            sctx.beginPath();
-            sctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
-            sctx.fill();
+            sp.x += sp.vx; sp.y += sp.vy; sp.vy += 0.14; sp.life -= 0.03;
+            if (sp.life <= 0) { sparks.splice(i, 1); continue; }
+            sctx.save(); sctx.globalAlpha = sp.life; sctx.fillStyle = sp.color;
+            sctx.beginPath(); sctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2); sctx.fill();
             sctx.restore();
           }
 
