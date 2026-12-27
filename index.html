@@ -1726,17 +1726,19 @@
         }));
         window.addEventListener('resize', () => { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; });
         const animateBg = () => {
-          ctx.clearRect(0, 0, width, height);
-          for (let i = 0; i < particles.length; i++) {
-            const p = particles[i];
-            p.x += p.vx; p.y += p.vy;
-            if (p.x < 0 || p.x > width) p.vx *= -1;
-            if (p.y < 0 || p.y > height) p.vy *= -1;
-            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fillStyle = 'rgba(30, 115, 255, 0.45)'; ctx.fill();
-            for (let j = i + 1; j < particles.length; j++) {
-              const q = particles[j];
-              const d = Math.hypot(p.x - q.x, p.y - q.y);
-              if (d < 130) { ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.strokeStyle = `rgba(30, 115, 255, ${0.12 * (1 - d / 130)})`; ctx.lineWidth = 0.8; ctx.stroke(); }
+          if (!document.hidden) {
+            ctx.clearRect(0, 0, width, height);
+            for (let i = 0; i < particles.length; i++) {
+              const p = particles[i];
+              p.x += p.vx; p.y += p.vy;
+              if (p.x < 0 || p.x > width) p.vx *= -1;
+              if (p.y < 0 || p.y > height) p.vy *= -1;
+              ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fillStyle = 'rgba(30, 115, 255, 0.45)'; ctx.fill();
+              for (let j = i + 1; j < particles.length; j++) {
+                const q = particles[j];
+                const d = Math.hypot(p.x - q.x, p.y - q.y);
+                if (d < 130) { ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.strokeStyle = `rgba(30, 115, 255, ${0.12 * (1 - d / 130)})`; ctx.lineWidth = 0.8; ctx.stroke(); }
+              }
             }
           }
           requestAnimationFrame(animateBg);
@@ -1766,6 +1768,7 @@
         let sh = (slingCanvas.height = window.innerHeight);
 
         let slingEnabled = false;
+        let slingRafId = null;
         let idleTimer = null;
         let missStreak = 0;
         let totalScore = 0;
@@ -1933,10 +1936,10 @@
           sfxOnIcon?.classList.toggle('hidden', !sfxEnabled);
           sfxOffIcon?.classList.toggle('hidden', sfxEnabled);
         });
-
-        const triggerShake = (intensity = 6, frames = 8) => {
-          shakeIntensity = Math.max(shakeIntensity, intensity);
-          shakeTimer = Math.max(shakeTimer, frames);
+        const triggerShake = () => {
+          shakeIntensity = 0;
+          shakeTimer = 0;
+          document.body.style.transform = '';
         };
 
         const slingScale = 0.84;
@@ -2072,8 +2075,17 @@
             targetAnchorX = anchorX;
             if (!hasDraggedOnce) hintTimer = 190;
             resetIdleTimer();
+            if (!slingRafId) {
+              lastFrameTime = performance.now();
+              slingRafId = requestAnimationFrame(loopSling);
+            }
           } else {
             clearTimeout(idleTimer);
+            if (slingRafId) {
+              cancelAnimationFrame(slingRafId);
+              slingRafId = null;
+            }
+            sctx.clearRect(0, 0, sw, sh);
           }
         };
 
@@ -2309,8 +2321,10 @@
               sctx.fillStyle = isLightMode
                 ? `rgba(217, 119, 6, ${alpha.toFixed(2)})`
                 : `rgba(245, 158, 11, ${alpha.toFixed(2)})`;
-              sctx.shadowColor = isLightMode ? 'rgba(217, 119, 6, 0.45)' : 'rgba(245, 158, 11, 0.75)';
-              sctx.shadowBlur = 6;
+              if (sw >= 640) {
+                sctx.shadowColor = isLightMode ? 'rgba(217, 119, 6, 0.45)' : 'rgba(245, 158, 11, 0.75)';
+                sctx.shadowBlur = 6;
+              }
               sctx.fill();
               if (isLightMode) {
                 sctx.lineWidth = 1.2;
@@ -2429,21 +2443,15 @@
 
           if (hitStopTimer > 0) {
             hitStopTimer -= 1;
-            requestAnimationFrame(loopSling);
+            slingRafId = requestAnimationFrame(loopSling);
             return;
           }
           sctx.clearRect(0, 0, sw, sh);
           sctx.save();
           if (shakeTimer > 0) {
-            const dx = (Math.random() - 0.5) * shakeIntensity * 2;
-            const dy = (Math.random() - 0.5) * shakeIntensity * 2;
-            sctx.translate(dx, dy);
-            document.body.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
-            shakeTimer -= dt;
-            if (shakeTimer <= 0) {
-              shakeIntensity = 0;
-              document.body.style.transform = '';
-            }
+            shakeTimer = 0;
+            shakeIntensity = 0;
+            document.body.style.transform = '';
           }
           anchorX += (targetAnchorX - anchorX) * Math.min(1, 0.2 * dt);
 
@@ -2480,84 +2488,32 @@
                 sctx.restore();
               }
             }
-
-            if (!ds.svg) return;
-            if (ds.mode === 'stunned') {
-              ds.timer += dt;
-              if (ds.timer < 30) { ds.vy += 0.3 * dt; ds.dropY += ds.vy * dt; ds.rot += Math.sin(ds.timer * 0.65) * 4 * dt; }
-              else if (ds.timer < 64) { const damp = Math.pow(0.88, dt); ds.dropY *= damp; ds.rot *= Math.pow(0.86, dt); }
-              else { ds.mode = 'patrol'; ds.dropY = 0; ds.vy = 0; ds.rot = 0; ds.el.classList.remove('is-stunned'); ds.svg.style.transform = ''; return; }
-              ds.svg.style.transform = `translateY(${ds.dropY.toFixed(1)}px) rotate(${ds.rot.toFixed(1)}deg)`;
-            } else if (ds.mode === 'falling') {
-              ds.vy = Math.min(11, ds.vy + 0.24 * dt);
-              ds.dropY += ds.vy * dt;
-              ds.rot += 3.2 * dt;
-              const fade = Math.max(0, 1 - Math.max(0, (rect.top + ds.dropY - (sh - 140)) / 180));
-              ds.el.style.opacity = fade.toFixed(2);
-              ds.svg.style.transform = `translateY(${ds.dropY.toFixed(1)}px) rotate(${ds.rot.toFixed(1)}deg)`;
-              if (rect.top + ds.dropY > sh + 80) {
-                ds.el.style.visibility = 'hidden';
-                ds.el.style.opacity = '0';
-                ds.svg.style.transform = 'none';
-                void ds.svg.offsetWidth; // Flush old GPU composite layer so 1st KO never flashes at bottom
-                ds.mode = 'cooldown';
-                ds.timer = 36; // ~0.6s clean pause before descending from top
-                ds.hp = ds.maxHp;
-                ds.dropY = 0;
-                ds.vy = 0;
-                ds.rot = 0;
-                ds.isGold = koCount > 0 && koCount % 3 === 0;
-                ds.el.style.filter = ds.isGold
-                  ? 'drop-shadow(0 0 14px rgba(250, 204, 21, 0.95)) sepia(1) saturate(4) hue-rotate(-5deg)'
-                  : '';
-                ds.el.style.animationDuration = ds.isGold ? '12s' : '';
-              }
-            } else if (ds.mode === 'cooldown') {
-              ds.el.style.visibility = 'hidden';
-              ds.el.style.opacity = '0';
-              ds.timer -= 1;
-              if (ds.timer <= 0) {
-                ds.mode = 'respawning';
-                ds.dropY = -(Math.max(140, rect.top + 130));
-                ds.vy = 0;
-                ds.rot = -6;
-                ds.el.style.opacity = '0';
-                ds.el.style.visibility = 'hidden';
-                ds.svg.style.transform = `translateY(${ds.dropY.toFixed(1)}px) rotate(${ds.rot.toFixed(1)}deg)`;
-                void ds.svg.offsetWidth; // Commit top-edge offset before any visible frame
-                ds.revealNext = 2;
-              }
-            } else if (ds.mode === 'respawning') {
-              if (ds.revealNext > 0) {
-                ds.revealNext -= 1;
-                if (ds.revealNext === 0) ds.el.style.visibility = 'visible';
-              }
-              ds.dropY += (0 - ds.dropY) * 0.06;
-              ds.rot *= 0.9;
-              const appear = Math.min(1, 1 - Math.abs(ds.dropY) / (Math.max(160, sh * 0.45)));
-              ds.el.style.opacity = ds.revealNext > 0 ? '0' : Math.max(0.05, appear).toFixed(2);
-              ds.svg.style.transform = `translateY(${ds.dropY.toFixed(1)}px) rotate(${ds.rot.toFixed(1)}deg)`;
-              if (Math.abs(ds.dropY) < 1.5) {
-                ds.dropY = 0; ds.rot = 0; ds.mode = 'patrol';
-                ds.el.style.opacity = '1'; ds.el.style.visibility = 'visible';
-                ds.el.classList.remove('is-stunned'); ds.svg.style.transform = '';
-              }
-            }
           });
 
-          drawSlingshot();
+          const hitSegment = (x1, y1, x2, y2, cx, cy, rad) => {
+            const dx = x2 - x1;
+            const dy = y2 - y1;
+            const lenSq = dx * dx + dy * dy;
+            if (lenSq === 0) return Math.hypot(cx - x1, cy - y1) < rad;
+            let t = ((cx - x1) * dx + (cy - y1) * dy) / lenSq;
+            t = Math.max(0, Math.min(1, t));
+            return Math.hypot(cx - (x1 + t * dx), cy - (y1 + t * dy)) < rad;
+          };
 
           for (let i = rocks.length - 1; i >= 0; i--) {
             const r = rocks[i];
+            const prevX = r.x;
+            const prevY = r.y;
             r.x += r.vx * dt; r.y += r.vy * dt; r.vy += gravity * dt;
 
-            if (!r.hitAny && jet && Math.hypot(r.x - jet.x, r.y - jet.y) < 22) {
+            if (!r.hitAny && jet && hitSegment(prevX, prevY, r.x, r.y, jet.x, jet.y, 28)) {
               r.hitAny = true; missStreak = 0;
               const pts = 250 * combo;
+              const multTag = combo > 1 ? ` x${combo}` : '';
               combo = Math.min(4, combo + 1);
               addScore(pts, jet.x, jet.y - 16);
               playSfx('ko'); triggerShake(8, 10); hitStopTimer = 3;
-              popups.push({ x: Math.min(sw - 64, Math.max(64, jet.x)), y: jet.y - 16, text: `+${pts} JET KO!`, color: '#FDE047', life: 1 });
+              popups.push({ x: Math.min(sw - 64, Math.max(64, jet.x)), y: jet.y - 16, text: `+${pts}${multTag} JET KO!`, color: '#FDE047', life: 1 });
               spawnSparks(jet.x, jet.y, '#F97316', 28); spawnSparks(jet.x, jet.y, '#FDE047', 16);
               // Clear any lingering gray exhaust smoke so nothing hangs on the edge after KO
               for (let s = sparks.length - 1; s >= 0; s--) {
@@ -2570,13 +2526,14 @@
               let intercepted = false;
               for (let mIdx = missiles.length - 1; mIdx >= 0; mIdx--) {
                 const m = missiles[mIdx];
-                if (Math.hypot(r.x - m.x, r.y - m.y) < 22) {
+                if (hitSegment(prevX, prevY, r.x, r.y, m.x, m.y, 26)) {
                   r.hitAny = true; missStreak = 0; intercepted = true;
                   const pts = 150 * combo;
+                  const multTag = combo > 1 ? ` x${combo}` : '';
                   combo = Math.min(4, combo + 1);
                   addScore(pts, m.x, m.y - 14);
                   playSfx('ko'); triggerShake(7, 9); hitStopTimer = 3;
-                  popups.push({ x: m.x, y: m.y - 14, text: `+${pts} INTERCEPT!`, color: '#38BDF8', life: 1 });
+                  popups.push({ x: m.x, y: m.y - 14, text: `+${pts}${multTag} INTERCEPT!`, color: '#38BDF8', life: 1 });
                   spawnSparks(m.x, m.y, '#38BDF8', 22); spawnSparks(m.x, m.y, '#FDE047', 14);
                   missiles.splice(mIdx, 1);
                   rocks.splice(i, 1);
@@ -2589,7 +2546,7 @@
             if (!r.hitAny && headerLogo) {
               const lrect = headerLogo.getBoundingClientRect();
               const lx = lrect.left + lrect.width / 2, ly = lrect.top + lrect.height / 2;
-              if (Math.hypot(r.x - lx, r.y - ly) < lrect.width * 0.65) {
+              if (hitSegment(prevX, prevY, r.x, r.y, lx, ly, lrect.width * 0.65)) {
                 r.hitAny = true; missStreak = 0; spawnSparks(lx, ly, '#60A5FA', 18);
                 headerLogo.classList.remove('logo-stumble');
                 requestAnimationFrame(() => headerLogo.classList.add('logo-stumble'));
@@ -2603,148 +2560,178 @@
                 if (ds.mode === 'falling' || ds.mode === 'respawning') continue;
                 const rect = ds.el.getBoundingClientRect();
                 const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
-                if (Math.hypot(r.x - cx, r.y - cy) < rect.width * 0.36) {
+                if (hitSegment(prevX, prevY, r.x, r.y, cx, cy, rect.width * 0.44)) {
                   r.hitAny = true; missStreak = 0;
                   const ay = getAnchorY();
-                  const maxDist = Math.max(
-                    Math.hypot(0 - anchorX, 0 - ay), Math.hypot(sw - anchorX, 0 - ay),
-                    Math.hypot(0 - anchorX, sh - ay), Math.hypot(sw - anchorX, sh - ay)
-                  );
-                  const hitDist = Math.hypot(cx - anchorX, cy - ay);
-                  const distRatio = Math.min(1, Math.max(0, hitDist / Math.max(1, maxDist)));
-                  const maxPatrolSpeed = Math.max(1.2, sw / 340);
-                  const speedBonus = Math.min(1, ds.speed / maxPatrolSpeed);
-                  const isFarKO = distRatio >= 0.65;
-                  const dmg = ds.isGold || isFarKO ? ds.maxHp : Math.round(12 + distRatio * 23);
+                  const dist = Math.hypot(cx - anchorX, cy - ay);
+                  const isLongShot = dist > Math.max(260, sh * 0.5) && (ay - cy) > sh * 0.28;
+                  const dmg = (ds.isGold ? 25 : 34) + (isLongShot ? 10 : 0);
                   ds.hp = Math.max(0, ds.hp - dmg);
-                  const isNormalKO = !isFarKO && ds.hp === 0;
-                  const basePts = Math.round(
-                    25 +
-                    distRatio * 140 +
-                    speedBonus * 90 +
-                    (isFarKO ? 100 : isNormalKO ? 50 : 0)
-                  );
-                  const pts = basePts * combo * (ds.isGold ? 2 : 1);
-                  const comboTag = combo > 1 ? ` x${combo}` : '';
-                  combo = Math.min(4, combo + 1);
-                  if (ds.hp === 0) {
+                  spawnSparks(r.x, r.y, ds.isGold ? '#FDE047' : '#60A5FA', 14);
+                  if (ds.hp <= 0) {
+                    const basePts = (ds.isGold ? 220 : 120) + (isLongShot ? 60 : 0);
+                    const pts = basePts * combo;
+                    const multTag = combo > 1 ? ` x${combo}` : '';
+                    combo = Math.min(4, combo + 1);
                     koCount += 1;
-                    playSfx('ko');
-                    triggerShake(isFarKO || ds.isGold ? 7 : 4, isFarKO ? 9 : 6);
-                    hitStopTimer = 3;
+                    addScore(pts, cx, cy - 16);
+                    playSfx('ko'); triggerShake(7, 8); hitStopTimer = 3;
+                    popups.push({
+                      x: Math.min(sw - 64, Math.max(64, cx)),
+                      y: cy - 16,
+                      text: `+${pts}${multTag} ${isLongShot ? 'LONG KO!' : 'KO!'}`,
+                      color: ds.isGold ? '#FDE047' : '#34D399',
+                      life: 1.15
+                    });
+                    ds.mode = 'falling';
+                    ds.vy = -2.2;
+                    ds.rot = ds.facing * 22;
+                    ds.el.classList.add('is-stunned');
+                    spawnSparks(cx, cy, ds.isGold ? '#FDE047' : '#F97316', 24);
                   } else {
-                    playSfx('hit');
+                    const pts = (ds.isGold ? 40 : 25) * combo;
+                    const multTag = combo > 1 ? ` x${combo}` : '';
+                    combo = Math.min(4, combo + 1);
+                    addScore(pts, cx, cy - 14);
+                    playSfx('hit'); triggerShake(3.5, 4);
+                    popups.push({
+                      x: Math.min(sw - 54, Math.max(54, cx)),
+                      y: cy - 14,
+                      text: `+${pts}${multTag}`,
+                      color: ds.isGold ? '#FDE047' : '#93C5FD',
+                      life: 0.9
+                    });
+                    ds.mode = 'stunned';
+                    ds.timer = 16;
+                    ds.dropY = 0;
+                    ds.vy = 2.6;
+                    ds.rot = (Math.random() < 0.5 ? -1 : 1) * 18;
+                    ds.el.classList.add('is-stunned');
                   }
-                  addScore(pts, cx, rect.top - 14);
-                  spawnSparks(cx, cy, ds.isGold ? '#FACC15' : ds.hp === 0 ? '#F97316' : '#60A5FA', ds.hp === 0 ? 28 : 16);
-                  popups.push({
-                    x: cx,
-                    y: rect.top - 14,
-                    text: ds.isGold ? `+${pts}${comboTag} GOLD 2X!` : isFarKO ? `+${pts}${comboTag} LONG KO!` : ds.hp === 0 ? `+${pts}${comboTag} KO!` : `+${pts}${comboTag}`,
-                    color: ds.isGold ? '#FACC15' : ds.hp === 0 ? '#FDE047' : '#60A5FA',
-                    life: 1
-                  });
-                  ds.el.classList.add('is-stunned');
-                  if (ds.hp === 0) { ds.mode = 'falling'; ds.vy = -2.2; ds.rot = 12; }
-                  else { ds.mode = 'stunned'; ds.timer = 0; ds.vy = -1.4; ds.rot = 16; }
-                  rocks.splice(i, 1); break;
+                  rocks.splice(i, 1);
+                  break;
                 }
               }
+              if (r.hitAny) continue;
             }
-            if (!rocks[i]) continue;
 
-            if (r.x < -30 || r.x > sw + 30 || r.y > sh + 40) {
+            // Draw stone projectile
+            sctx.save();
+            const g = sctx.createRadialGradient(r.x - 1.5, r.y - 1.5, 0.8, r.x, r.y, r.r);
+            g.addColorStop(0, '#F1F5F9'); g.addColorStop(0.65, '#64748B'); g.addColorStop(1, '#1E293B');
+            sctx.fillStyle = g;
+            sctx.beginPath(); sctx.arc(r.x, r.y, r.r, 0, Math.PI * 2); sctx.fill();
+            sctx.restore();
+
+            if (r.y > sh + 40 || r.x < -60 || r.x > sw + 60) {
               if (!r.hitAny) {
-                combo = 1; updateScoreUI();
+                combo = 1;
                 missStreak += 1;
                 if (missStreak === 2) {
-                  popups.push({ x: anchorX, y: getAnchorY() - 56, text: 'JET IN 1!', color: '#EF4444', life: 1 });
+                  popups.push({ x: Math.min(sw - 64, Math.max(64, anchorX)), y: getAnchorY() - 56, text: 'JET IN 1!', color: '#F87171', life: 1.1 });
                 } else if (missStreak >= 3) {
                   missStreak = 0;
                   triggerAirstrike();
                 } else {
-                  popups.push({ x: anchorX, y: getAnchorY() - 50, text: 'MISS', color: '#94A3B8', life: 0.72 });
+                  popups.push({ x: Math.min(sw - 48, Math.max(48, anchorX)), y: getAnchorY() - 48, text: 'MISS', color: '#94A3B8', life: 0.7 });
                 }
               }
-              rocks.splice(i, 1); continue;
+              rocks.splice(i, 1);
             }
-
-            sctx.save();
-            const g = sctx.createRadialGradient(r.x - 1.5, r.y - 1.5, 1, r.x, r.y, r.r);
-            g.addColorStop(0, '#F1F5F9'); g.addColorStop(0.6, '#64748B'); g.addColorStop(1, '#1E293B');
-            sctx.fillStyle = g; sctx.beginPath(); sctx.arc(r.x, r.y, r.r, 0, Math.PI * 2); sctx.fill();
-            sctx.restore();
           }
 
+          // Drone Stun / Fall / Cooldown / Respawn state machine
+          droneStates.forEach((ds) => {
+            if (ds.mode === 'stunned') {
+              ds.timer -= dt;
+              ds.dropY += ds.vy * dt;
+              ds.vy *= Math.pow(0.84, dt);
+              ds.rot *= Math.pow(0.9, dt);
+              if (ds.svg) ds.svg.style.transform = `translateY(${ds.dropY.toFixed(1)}px) rotate(${ds.rot.toFixed(1)}deg)`;
+              if (ds.timer <= 0) {
+                ds.mode = 'patrol';
+                ds.dropY = 0;
+                ds.rot = 0;
+                ds.el.classList.remove('is-stunned');
+                if (ds.svg) ds.svg.style.transform = ds.facing === -1 ? 'scaleX(-1)' : '';
+              }
+            } else if (ds.mode === 'falling') {
+              ds.vy += 0.38 * dt;
+              ds.dropY += ds.vy * dt;
+              ds.rot += ds.facing * 2.4 * dt;
+              if (ds.svg) ds.svg.style.transform = `translateY(${ds.dropY.toFixed(1)}px) rotate(${ds.rot.toFixed(1)}deg)`;
+              const rect = ds.el.getBoundingClientRect();
+              if (rect.top + ds.dropY > sh + 80) {
+                ds.mode = 'cooldown';
+                ds.timer = 36;
+                ds.el.style.visibility = 'hidden';
+                ds.el.style.opacity = '0';
+                if (ds.svg) {
+                  ds.svg.style.transform = 'none';
+                  void ds.svg.offsetWidth;
+                }
+                ds.dropY = 0;
+                ds.rot = 0;
+                ds.vy = 0;
+              }
+            } else if (ds.mode === 'cooldown') {
+              ds.timer -= dt;
+              if (ds.timer <= 0) {
+                const rect = ds.el.getBoundingClientRect();
+                ds.isGold = Math.random() < 0.25;
+                ds.maxHp = ds.isGold ? 100 : 100;
+                ds.hp = ds.maxHp;
+                ds.el.style.filter = ds.isGold ? 'sepia(1) saturate(4) hue-rotate(6deg) brightness(1.15) drop-shadow(0 0 12px rgba(250,204,21,0.75))' : '';
+                ds.el.style.animationDuration = ds.isGold ? '13s' : '';
+                ds.dropY = -(Math.max(120, rect.top + 110));
+                ds.el.style.opacity = '0';
+                ds.el.style.visibility = 'hidden';
+                if (ds.svg) ds.svg.style.transform = `translateY(${ds.dropY.toFixed(1)}px)`;
+                ds.revealNext = 2;
+                ds.mode = 'respawning';
+              }
+            } else if (ds.mode === 'respawning') {
+              if (ds.revealNext > 0) {
+                ds.revealNext -= 1;
+                if (ds.revealNext === 0) ds.el.style.visibility = 'visible';
+              } else {
+                ds.dropY *= Math.pow(0.84, dt);
+                const op = Math.min(1, (parseFloat(ds.el.style.opacity) || 0) + 0.08 * dt);
+                ds.el.style.opacity = op.toFixed(2);
+                if (ds.svg) ds.svg.style.transform = `translateY(${ds.dropY.toFixed(1)}px)`;
+                if (Math.abs(ds.dropY) < 1.5) {
+                  ds.dropY = 0;
+                  ds.el.style.opacity = '1';
+                  ds.el.classList.remove('is-stunned');
+                  if (ds.svg) ds.svg.style.transform = ds.facing === -1 ? 'scaleX(-1)' : '';
+                  ds.mode = 'patrol';
+                }
+              }
+            }
+          });
+
+          // MiG-29 Airstrike update & draw
           if (jet) {
-            const rightTurnX = sw - 54;
-            const leftTurnX = 54;
-            const launchMissile = (j) => {
-              j.dropped = true;
-              j.preDropTimer = 0;
-              const initSpeed = sw < 640 ? 5.2 : 7.4;
-              const sideKick = (Math.random() < 0.5 ? -1 : 1) * (2.6 + Math.random() * 2.8);
-              missiles.push({
-                x: j.x,
-                y: j.y + 12,
-                vx: j.dir * 1.6 + sideKick,
-                vy: 1.4 + Math.random() * 1.8,
-                speed: initSpeed,
-                wobble: Math.random() * Math.PI * 2,
-                life: 300 // ~5s fuel timeout
-              });
-            };
-
-            if (jet.turning) {
-              // Smooth banking turnaround arc inside the screen
-              jet.turnTimer += 1;
-              const progress = Math.min(1, jet.turnTimer / 22);
-              jet.y += Math.sin(progress * Math.PI) * 1.1;
-              jet.y = Math.max(46, Math.min(sh * 0.52, jet.y));
-              jet.rollScale = Math.max(0.22, Math.abs(Math.cos(progress * Math.PI)));
-              if (progress >= 0.5 && jet.dir === jet.turnFromDir) {
-                jet.dir = -jet.turnFromDir;
-              }
-              if (jet.turnTimer >= 22) {
-                jet.turning = false;
-                jet.rollScale = 1;
+            jet.x += jet.vx * dt;
+            jet.y += jet.vy * dt * 0.25;
+            if (Math.random() < 0.45) {
+              sparks.push({ x: jet.x - jet.dir * 32, y: jet.y, vx: -jet.dir * (0.8 + Math.random()), vy: (Math.random() - 0.5) * 0.6, life: 0.7, color: '#94A3B8', r: 2.2 });
+            }
+            if (jet.preDropTimer > 0) jet.preDropTimer -= dt;
+            if (!jet.dropped && jet.pass === jet.dropPass && Math.abs(jet.x - jet.dropTargetX) < 60 && jet.preDropTimer <= 0) {
+              jet.preDropTimer = 18;
+            }
+            if (!jet.dropped && jet.pass === jet.dropPass && Math.abs(jet.x - jet.dropTargetX) < 14) {
+              jet.dropped = true;
+              missiles.push({ x: jet.x, y: jet.y + 10, vx: jet.dir * 2.2, vy: 2.4, speed: sw < 640 ? 4.3 : 5.4 });
+            }
+            if ((jet.dir === 1 && jet.x > sw + 110) || (jet.dir === -1 && jet.x < -110)) {
+              if (jet.pass < jet.maxPasses) {
                 jet.pass += 1;
-                jet.vx = jet.dir * jet.speed * 1.12;
-                jet.vy = jet.y > sh * 0.28 ? -(sw < 640 ? 0.55 : 0.75) : (sw < 640 ? 0.55 : 0.75);
-              }
-            } else {
-              const prevX = jet.x;
-              jet.x += jet.vx;
-              jet.y += jet.vy;
-              const targetBank = Math.max(-0.28, Math.min(0.28, (jet.vy / jet.speed) * 0.95));
-              jet.bank += (targetBank - jet.bank) * 0.12;
-              jet.y = Math.max(46, Math.min(sh * 0.52, jet.y));
-
-              // Telegraph flash right before missile release
-              if (!jet.dropped && jet.pass === jet.dropPass) {
-                const distToDrop = Math.abs(jet.x - jet.dropTargetX);
-                if (distToDrop < 110 && jet.preDropTimer === 0) {
-                  jet.preDropTimer = 18;
-                }
-                if (jet.preDropTimer > 0) jet.preDropTimer -= 1;
-
-                // Crossing check ensures the missile drop is never skipped
-                const crossedDrop = (jet.dir === 1 && prevX <= jet.dropTargetX && jet.x >= jet.dropTargetX) ||
-                                    (jet.dir === -1 && prevX >= jet.dropTargetX && jet.x <= jet.dropTargetX);
-                if (crossedDrop || distToDrop < 24) {
-                  launchMissile(jet);
-                }
-              }
-
-              if (jet.pass < jet.maxPasses && ((jet.dir === 1 && jet.x >= rightTurnX) || (jet.dir === -1 && jet.x <= leftTurnX))) {
-                // Guarantee drop before turning if this was the designated drop pass
-                if (!jet.dropped && jet.pass === jet.dropPass) launchMissile(jet);
-                jet.x = jet.dir === 1 ? rightTurnX : leftTurnX;
-                jet.turning = true;
-                jet.turnTimer = 0;
-                jet.turnFromDir = jet.dir;
-              } else if ((jet.dir === 1 && jet.x > sw + 110) || (jet.dir === -1 && jet.x < -110)) {
-                if (!jet.dropped) launchMissile(jet);
+                jet.dir *= -1;
+                jet.vx = jet.dir * jet.speed;
+                jet.y = Math.max(58, Math.min(sh * 0.26, jet.y + 38));
+              } else {
                 for (let s = sparks.length - 1; s >= 0; s--) {
                   if (sparks[s].color === '#94A3B8') sparks.splice(s, 1);
                 }
@@ -2752,118 +2739,119 @@
                 stopJetSound();
               }
             }
-
             if (jet) {
-              // Edge warning arrow when jet is just entering off-screen
-              if (jet.x < 10 || jet.x > sw - 10) {
-                const fromLeft = jet.x < 10;
-                const ax = fromLeft ? 18 : sw - 18;
-                const ayJet = Math.max(48, Math.min(sh * 0.45, jet.y));
+              drawJet(jet);
+              // Brief spawn edge warning arrow
+              if ((jet.dir === 1 && jet.x < 30) || (jet.dir === -1 && jet.x > sw - 30)) {
+                const ex = jet.dir === 1 ? 18 : sw - 18;
+                const pulse = 0.5 + 0.5 * Math.sin(performance.now() * 0.02);
                 sctx.save();
-                sctx.fillStyle = '#EF4444';
+                sctx.fillStyle = `rgba(239, 68, 68, ${(0.55 + pulse * 0.45).toFixed(2)})`;
                 sctx.beginPath();
-                if (fromLeft) {
-                  sctx.moveTo(ax + 8, ayJet);
-                  sctx.lineTo(ax - 6, ayJet - 7);
-                  sctx.lineTo(ax - 6, ayJet + 7);
-                } else {
-                  sctx.moveTo(ax - 8, ayJet);
-                  sctx.lineTo(ax + 6, ayJet - 7);
-                  sctx.lineTo(ax + 6, ayJet + 7);
-                }
+                sctx.moveTo(ex + jet.dir * 10, jet.y);
+                sctx.lineTo(ex - jet.dir * 6, jet.y - 8);
+                sctx.lineTo(ex - jet.dir * 6, jet.y + 8);
                 sctx.closePath();
                 sctx.fill();
                 sctx.restore();
               }
-              // Subtle jet exhaust smoke trail
-              sparks.push({
-                x: jet.x - jet.dir * 28,
-                y: jet.y + (Math.random() - 0.5) * 4,
-                vx: -jet.dir * 0.8 + (Math.random() - 0.5) * 0.5,
-                vy: (Math.random() - 0.5) * 0.5,
-                life: 0.42,
-                color: '#94A3B8',
-                r: 2.2 + Math.random() * 1.2
-              });
-              drawJet(jet);
             }
           }
 
+          // Homing missiles update & draw
           for (let i = missiles.length - 1; i >= 0; i--) {
             const m = missiles[i];
-            m.life = (m.life !== undefined ? m.life : 300) - 1;
-            if (m.life <= 0) {
-              spawnSparks(m.x, m.y, '#F97316', 16);
-              missiles.splice(i, 1);
-              continue;
+            const ay = getAnchorY();
+            const dx = anchorX - m.x;
+            const dy = ay - m.y;
+            const dist = Math.hypot(dx, dy) || 1;
+            const desiredVx = (dx / dist) * m.speed;
+            const desiredVy = (dy / dist) * m.speed;
+            m.vx += (desiredVx - m.vx) * Math.min(1, 0.08 * dt);
+            m.vy += (desiredVy - m.vy) * Math.min(1, 0.08 * dt);
+            m.x += m.vx * dt;
+            m.y += m.vy * dt;
+
+            if (Math.random() < 0.7) {
+              sparks.push({ x: m.x, y: m.y, vx: (Math.random() - 0.5) * 0.8, vy: (Math.random() - 0.5) * 0.8, life: 0.55, color: '#F97316', r: 2.0 });
             }
-            const tx = anchorX, ty = getAnchorY() + 18;
-            const dx = tx - m.x, dy = ty - m.y, dist = Math.hypot(dx, dy);
-            if (dist > 1) {
-              m.wobble = (m.wobble || 0) + 0.14;
-              const steer = dist < 160 ? 0.24 : 0.11;
-              const perpX = -dy / dist;
-              const perpY = dx / dist;
-              const weave = dist > 110 ? Math.sin(m.wobble) * 1.6 : 0;
-              const nvx = (dx / dist) * m.speed + perpX * weave;
-              const nvy = (dy / dist) * m.speed + perpY * weave;
-              m.vx += (nvx - m.vx) * steer; m.vy += (nvy - m.vy) * steer;
-            }
-            m.x += m.vx; m.y += m.vy;
-            sparks.push({ x: m.x - m.vx * 1.4, y: m.y - m.vy * 1.4, vx: (Math.random() - 0.5) * 0.6, vy: (Math.random() - 0.5) * 0.6, life: 0.48, color: '#94A3B8', r: 2.4 });
-            const angle = Math.atan2(m.vy, m.vx);
-            sctx.save(); sctx.translate(m.x, m.y); sctx.rotate(angle);
-            sctx.fillStyle = '#E2E8F0'; sctx.strokeStyle = '#EF4444'; sctx.lineWidth = 1;
-            sctx.beginPath(); sctx.roundRect(-10, -2.5, 16, 5, 2); sctx.fill(); sctx.stroke();
-            sctx.fillStyle = '#EF4444'; sctx.beginPath(); sctx.moveTo(6, -2.5); sctx.lineTo(12, 0); sctx.lineTo(6, 2.5); sctx.closePath(); sctx.fill();
-            sctx.fillStyle = '#F97316'; sctx.beginPath(); sctx.moveTo(-10, -2); sctx.lineTo(-16 - Math.random() * 5, 0); sctx.lineTo(-10, 2); sctx.closePath(); sctx.fill();
+            const ang = Math.atan2(m.vy, m.vx);
+            sctx.save();
+            sctx.translate(m.x, m.y);
+            sctx.rotate(ang);
+            sctx.fillStyle = '#E2E8F0';
+            sctx.beginPath(); sctx.roundRect(-10, -3, 18, 6, 3); sctx.fill();
+            sctx.fillStyle = '#EF4444';
+            sctx.beginPath(); sctx.moveTo(8, -3); sctx.lineTo(14, 0); sctx.lineTo(8, 3); sctx.closePath(); sctx.fill();
             sctx.restore();
 
-            if (dist < 26) {
-              playSfx('ko'); triggerShake(9, 12); hitStopTimer = 4;
-              spawnSparks(tx, ty, '#F97316', 34); spawnSparks(tx, ty, '#FDE047', 20);
-              endSummaryText = `HIT! Score: ${totalScore}  •  Best: ${bestScore}`;
-              endSummaryTimer = 140;
-              missiles.splice(i, 1); setSlingEnabled(false);
+            if (dist < 28) {
+              playSfx('ko'); triggerShake(12, 16);
+              spawnSparks(anchorX, ay, '#EF4444', 32);
+              spawnSparks(anchorX, ay, '#FDE047', 18);
+              endSummaryText = `HIT! Score: ${totalScore} • Best: ${bestScore}`;
+              endSummaryTimer = 110;
+              missiles.splice(i, 1);
+              setTimeout(() => setSlingEnabled(false), 1850);
+            } else if (m.y > sh + 60 || m.x < -80 || m.x > sw + 80) {
+              missiles.splice(i, 1);
             }
           }
 
+          // Sparks
+          for (let i = sparks.length - 1; i >= 0; i--) {
+            const p = sparks[i];
+            p.x += p.vx * dt; p.y += p.vy * dt; p.life -= 0.032 * dt;
+            if (p.life <= 0) { sparks.splice(i, 1); continue; }
+            sctx.save();
+            sctx.globalAlpha = Math.max(0, p.life);
+            sctx.fillStyle = p.color;
+            sctx.beginPath(); sctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); sctx.fill();
+            sctx.restore();
+          }
+
+          // Floating Popups
+          for (let i = popups.length - 1; i >= 0; i--) {
+            const pop = popups[i];
+            pop.y -= 0.85 * dt;
+            pop.life -= 0.018 * dt;
+            if (pop.life <= 0) { popups.splice(i, 1); continue; }
+            sctx.save();
+            sctx.globalAlpha = Math.min(1, pop.life * 1.4);
+            sctx.font = '800 12px "JetBrains Mono", monospace';
+            sctx.textAlign = 'center';
+            sctx.fillStyle = pop.color;
+            sctx.fillText(pop.text, pop.x, pop.y);
+            sctx.restore();
+          }
+
+          // End-of-Run Summary Toast
           if (endSummaryTimer > 0) {
-            endSummaryTimer -= 1;
-            const eAlpha = Math.min(1, endSummaryTimer / 30);
+            endSummaryTimer -= dt;
             const isLightMode = document.documentElement.classList.contains('light');
             sctx.save();
-            sctx.globalAlpha = eAlpha;
-            sctx.font = '700 13px "JetBrains Mono", monospace';
+            sctx.globalAlpha = Math.min(1, endSummaryTimer / 25);
+            sctx.font = '700 12px "JetBrains Mono", monospace';
             sctx.textAlign = 'center';
-            const tw = sctx.measureText(endSummaryText).width + 32;
-            const ex = sw / 2;
-            const ey = Math.max(96, sh * 0.2);
-            sctx.fillStyle = isLightMode ? 'rgba(255, 255, 255, 0.96)' : 'rgba(11, 17, 26, 0.94)';
-            sctx.strokeStyle = 'rgba(239, 68, 68, 0.75)';
-            sctx.lineWidth = 1.6;
-            sctx.beginPath();
-            sctx.roundRect(ex - tw / 2, ey - 20, tw, 36, 18);
-            sctx.fill();
-            sctx.stroke();
+            const tw = sctx.measureText(endSummaryText).width + 28;
+            sctx.fillStyle = isLightMode ? 'rgba(255,255,255,0.95)' : 'rgba(11,17,26,0.95)';
+            sctx.strokeStyle = '#EF4444';
+            sctx.lineWidth = 1.5;
+            sctx.beginPath(); sctx.roundRect(sw / 2 - tw / 2, sh / 2 - 22, tw, 36, 12); sctx.fill(); sctx.stroke();
             sctx.fillStyle = isLightMode ? '#0F172A' : '#FFFFFF';
-            sctx.fillText(endSummaryText, ex, ey + 2);
+            sctx.fillText(endSummaryText, sw / 2, sh / 2);
             sctx.restore();
           }
 
-          for (let i = sparks.length - 1; i >= 0; i--) {
-            const sp = sparks[i];
-            sp.x += sp.vx * dt; sp.y += sp.vy * dt; sp.vy += 0.14 * dt; sp.life -= 0.03 * dt;
-            if (sp.life <= 0) { sparks.splice(i, 1); continue; }
-            sctx.save(); sctx.globalAlpha = sp.life; sctx.fillStyle = sp.color;
-            sctx.beginPath(); sctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2); sctx.fill();
-            sctx.restore();
-          }
-
+          drawSlingshot();
           sctx.restore();
-          requestAnimationFrame(loopSling);
+
+          if (slingEnabled) {
+            slingRafId = requestAnimationFrame(loopSling);
+          } else {
+            slingRafId = null;
+          }
         };
-        requestAnimationFrame(loopSling);
       }
     });
   </script>
