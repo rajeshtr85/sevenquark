@@ -397,6 +397,7 @@
     html.light .text-ice\/55,
     html.light .text-ice\/50 { color: #334155 !important; }
     html.light .text-blue-300 { color: #1D4ED8 !important; }
+    html.light .text-amber-300 { color: #B45309 !important; }
     html.light .border-white\/15,
     html.light .border-white\/10,
     html.light .border-white\/5 { border-color: rgba(15, 23, 42, 0.12) !important; }
@@ -508,8 +509,24 @@
 
   <!-- Floating Compact Bold "Sling" Toggle Switch + Live Score -->
   <div class="fixed bottom-4 right-4 z-[80] flex items-center gap-2">
-    <div id="sling-score-badge" class="hidden glass-hud border border-electric/40 rounded-full px-3 py-1.5 font-mono text-[10px] font-bold tracking-[0.12em] text-blue-300 shadow-xl shadow-black/50 uppercase">
-      Score <span id="sling-score-val" class="text-white ml-1">0</span>
+    <div id="sling-hud" class="hidden items-center gap-1.5">
+      <div id="sling-score-badge" class="glass-hud border border-electric/40 rounded-full px-3 py-1.5 font-mono text-[10px] font-bold tracking-[0.12em] text-blue-300 shadow-xl shadow-black/50 uppercase">
+        Score <span id="sling-score-val" class="text-white ml-1">0</span>
+      </div>
+      <div id="sling-combo-badge" class="hidden glass-hud border border-amber-400/50 rounded-full px-2.5 py-1.5 font-mono text-[10px] font-bold tracking-[0.1em] text-amber-300 shadow-xl shadow-black/50 uppercase">
+        x<span id="sling-combo-val">2</span>
+      </div>
+      <div id="sling-best-badge" class="glass-hud border border-white/15 rounded-full px-2.5 py-1.5 font-mono text-[10px] font-bold tracking-[0.1em] text-ice/75 shadow-xl shadow-black/50 uppercase">
+        Best <span id="sling-best-val" class="text-white ml-1">0</span>
+      </div>
+      <button id="sling-sfx-btn" type="button" aria-label="Toggle Sound Effects" title="Toggle Sound" class="glass-hud border border-white/15 rounded-full p-1.5 text-ice/80 hover:border-electric/60 hover:text-white shadow-xl shadow-black/50 transition-colors">
+        <svg id="sling-sfx-on" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+        </svg>
+        <svg id="sling-sfx-off" class="w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" />
+        </svg>
+      </button>
     </div>
     <label for="sling-toggle" class="glass-hud border border-white/15 rounded-full px-3 py-1.5 flex items-center gap-2 shadow-xl shadow-black/50 cursor-pointer hover:border-electric/50 transition-colors select-none">
       <span class="font-mono text-[10px] font-bold tracking-[0.14em] text-white uppercase">Sling</span>
@@ -1495,9 +1512,29 @@
         mobileMenu.classList.toggle('hidden', !open);
         menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
       };
+      const disableSlingIfActive = () => {
+        const slingToggleEl = document.getElementById('sling-toggle');
+        if (slingToggleEl && slingToggleEl.checked) {
+          slingToggleEl.checked = false;
+          slingToggleEl.dispatchEvent(new Event('change'));
+        }
+      };
+      if (headerEl) {
+        headerEl.querySelectorAll('a[href^="#"]').forEach((link) => {
+          link.addEventListener('click', () => {
+            disableSlingIfActive();
+          });
+        });
+      }
       if (menuBtn && mobileMenu) {
-        menuBtn.addEventListener('click', (e) => { e.stopPropagation(); setMenuOpen(mobileMenu.classList.contains('hidden')); });
-        document.querySelectorAll('.mobile-link').forEach((link) => link.addEventListener('click', () => setMenuOpen(false)));
+        menuBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setMenuOpen(mobileMenu.classList.contains('hidden'));
+        });
+        document.querySelectorAll('.mobile-link').forEach((link) => link.addEventListener('click', () => {
+          setMenuOpen(false);
+          disableSlingIfActive();
+        }));
         document.addEventListener('click', (e) => { if (!mobileMenu.classList.contains('hidden') && headerEl && !headerEl.contains(e.target)) setMenuOpen(false); });
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (!mobileMenu.classList.contains('hidden')) setMenuOpen(false); closePolicyModal(); } });
       }
@@ -1692,8 +1729,14 @@
       // ==================== SLINGSHOT GAME ENGINE ====================
       const slingCanvas = document.getElementById('sling-canvas');
       const slingToggle = document.getElementById('sling-toggle');
-      const scoreBadge = document.getElementById('sling-score-badge');
+      const slingHud = document.getElementById('sling-hud');
       const scoreValEl = document.getElementById('sling-score-val');
+      const comboBadge = document.getElementById('sling-combo-badge');
+      const comboValEl = document.getElementById('sling-combo-val');
+      const bestValEl = document.getElementById('sling-best-val');
+      const sfxBtn = document.getElementById('sling-sfx-btn');
+      const sfxOnIcon = document.getElementById('sling-sfx-on');
+      const sfxOffIcon = document.getElementById('sling-sfx-off');
       const headerLogo = document.getElementById('header-logo');
       const droneEls = [document.getElementById('drone-1'), document.getElementById('drone-2')].filter(Boolean);
 
@@ -1710,6 +1753,76 @@
         let idleTimer = null;
         let missStreak = 0;
         let totalScore = 0;
+        let combo = 1;
+        let koCount = 0;
+        let bestScore = parseInt(localStorage.getItem('sq-sling-best') || '0', 10) || 0;
+        let newBestShown = false;
+        let shakeTimer = 0;
+        let shakeIntensity = 0;
+        let sfxEnabled = true;
+        let audioCtx = null;
+
+        const playSfx = (type) => {
+          if (!sfxEnabled) return;
+          try {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            if (type === 'shoot') {
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(220, now);
+              osc.frequency.exponentialRampToValueAtTime(90, now + 0.12);
+              gain.gain.setValueAtTime(0.08, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+              osc.start(now); osc.stop(now + 0.13);
+            } else if (type === 'hit') {
+              osc.type = 'square';
+              osc.frequency.setValueAtTime(520, now);
+              osc.frequency.exponentialRampToValueAtTime(760, now + 0.08);
+              gain.gain.setValueAtTime(0.06, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+              osc.start(now); osc.stop(now + 0.11);
+            } else if (type === 'ko') {
+              osc.type = 'sawtooth';
+              osc.frequency.setValueAtTime(340, now);
+              osc.frequency.exponentialRampToValueAtTime(110, now + 0.28);
+              gain.gain.setValueAtTime(0.09, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+              osc.start(now); osc.stop(now + 0.31);
+            } else if (type === 'jet') {
+              osc.type = 'sawtooth';
+              osc.frequency.setValueAtTime(140, now);
+              osc.frequency.linearRampToValueAtTime(85, now + 0.4);
+              gain.gain.setValueAtTime(0.07, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+              osc.start(now); osc.stop(now + 0.44);
+            } else if (type === 'best') {
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(523.25, now);
+              osc.frequency.setValueAtTime(659.25, now + 0.09);
+              osc.frequency.setValueAtTime(783.99, now + 0.18);
+              gain.gain.setValueAtTime(0.08, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+              osc.start(now); osc.stop(now + 0.36);
+            }
+          } catch (_) {}
+        };
+
+        sfxBtn?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          sfxEnabled = !sfxEnabled;
+          sfxOnIcon?.classList.toggle('hidden', !sfxEnabled);
+          sfxOffIcon?.classList.toggle('hidden', sfxEnabled);
+        });
+
+        const triggerShake = (intensity = 6, frames = 8) => {
+          shakeIntensity = Math.max(shakeIntensity, intensity);
+          shakeTimer = Math.max(shakeTimer, frames);
+        };
 
         const slingScale = 0.84;
         let anchorX = sw - 140;
@@ -1718,13 +1831,13 @@
 
         let isPulling = false;
         let isMovingStem = false;
+        let touchStartedNearSling = false;
+        let scrollUnlockTriggered = false;
+        let touchStartX = 0;
+        let touchStartY = 0;
         let moveOffsetX = 0;
         let pullX = 0;
         let pullY = 0;
-        let touchStartX = 0;
-        let touchStartY = 0;
-        let touchStartedNearSling = false;
-        let scrollUnlockTriggered = false;
         const maxPull = 58;
         const launchPower = 0.86;
         const gravity = 0.42;
@@ -1741,6 +1854,7 @@
           mode: 'patrol', // 'patrol' | 'stunned' | 'falling' | 'respawning'
           hp: 100,
           maxHp: 100,
+          isGold: false,
           timer: 0,
           dropY: 0,
           vy: 0,
@@ -1752,11 +1866,34 @@
 
         const updateScoreUI = () => {
           if (scoreValEl) scoreValEl.textContent = String(totalScore);
+          if (bestValEl) bestValEl.textContent = String(bestScore);
+          if (comboBadge && comboValEl) {
+            comboValEl.textContent = String(combo);
+            comboBadge.classList.toggle('hidden', combo < 2);
+          }
+        };
+
+        const addScore = (pts, popupX, popupY) => {
+          totalScore += pts;
+          if (totalScore > bestScore) {
+            bestScore = totalScore;
+            localStorage.setItem('sq-sling-best', String(bestScore));
+            if (!newBestShown && totalScore > 0) {
+              newBestShown = true;
+              playSfx('best');
+              popups.push({ x: popupX, y: popupY - 22, text: 'NEW BEST!', color: '#34D399', life: 1.25 });
+            }
+          }
+          updateScoreUI();
         };
 
         const resetGameState = () => {
           totalScore = 0;
           missStreak = 0;
+          combo = 1;
+          koCount = 0;
+          newBestShown = false;
+          shakeTimer = 0;
           rocks.length = 0;
           sparks.length = 0;
           missiles.length = 0;
@@ -1766,6 +1903,9 @@
           droneStates.forEach((ds) => {
             ds.mode = 'patrol';
             ds.hp = ds.maxHp;
+            ds.isGold = false;
+            ds.el.style.filter = '';
+            ds.el.style.animationDuration = '';
             ds.timer = 0;
             ds.dropY = 0;
             ds.vy = 0;
@@ -1785,8 +1925,16 @@
         const setSlingEnabled = (val) => {
           slingEnabled = val;
           slingToggle.checked = val;
-          scoreBadge?.classList.toggle('hidden', !val);
+          if (slingHud) {
+            slingHud.classList.toggle('hidden', !val);
+            slingHud.classList.toggle('flex', val);
+          }
           document.body.classList.toggle('select-none', val);
+          // Lock page scrolling on mobile view (< 1024px) while Sling is active
+          const lockScroll = val && window.innerWidth < 1024;
+          document.documentElement.style.overflow = lockScroll ? 'hidden' : '';
+          document.body.style.overflow = lockScroll ? 'hidden' : '';
+          document.body.style.touchAction = lockScroll ? 'none' : '';
           isPulling = false;
           isMovingStem = false;
           pullX = 0;
@@ -1808,6 +1956,12 @@
           sh = slingCanvas.height = window.innerHeight;
           targetAnchorX = Math.max(60, Math.min(sw - 80, targetAnchorX));
           anchorX = targetAnchorX;
+          if (slingEnabled) {
+            const lockScroll = window.innerWidth < 1024;
+            document.documentElement.style.overflow = lockScroll ? 'hidden' : '';
+            document.body.style.overflow = lockScroll ? 'hidden' : '';
+            document.body.style.touchAction = lockScroll ? 'none' : '';
+          }
         });
 
         const getPointer = (e) => {
@@ -1819,8 +1973,8 @@
         const isNearSlingZone = (x, y) => {
           const ay = getAnchorY();
           // Keep a generous buffer around the slingshot stem, pouch, and bottom-right toggle
-          const nearSlingshot = Math.abs(x - anchorX) < 56 && y > ay - 56 && y < ay + 96;
-          const nearToggle = x > sw - 190 && y > sh - 92;
+          const nearSlingshot = Math.abs(x - anchorX) < 88 && y > ay - 90 && y < ay + 120;
+          const nearToggle = x > sw - 200 && y > sh - 100;
           return nearSlingshot || nearToggle;
         };
 
@@ -1851,7 +2005,7 @@
           if (!slingEnabled) return;
           const p = getPointer(e);
 
-          // On mobile, if the user deliberately swipes vertically outside the sling zone, disable Sling and scroll
+          // On mobile, if the user deliberately swipes vertically far from the sling zone, disable Sling and restore scroll
           if (
             e.touches &&
             e.touches.length &&
@@ -1901,6 +2055,7 @@
           if (Math.hypot(pullX, pullY) > 8) {
             const ay = getAnchorY();
             rocks.push({ x: anchorX + pullX, y: ay + pullY, vx: -pullX * launchPower, vy: -pullY * launchPower, r: 4.8, hitAny: false });
+            playSfx('shoot');
             resetIdleTimer();
           }
           pullX = 0;
@@ -1925,8 +2080,16 @@
         const triggerAirstrike = () => {
           if (jet) return;
           const fromLeft = anchorX > sw / 2;
-          const jetSpeed = sw < 640 ? 5.8 : 11.5;
-          jet = { x: fromLeft ? -90 : sw + 90, y: Math.max(90, sh * 0.2), dir: fromLeft ? 1 : -1, vx: fromLeft ? jetSpeed : -jetSpeed, dropped: false };
+          const jetSpeed = sw < 640 ? 3.6 : 6.2;
+          jet = {
+            x: fromLeft ? -90 : sw + 90,
+            y: Math.max(48, sh * 0.08),
+            dir: fromLeft ? 1 : -1,
+            vx: fromLeft ? jetSpeed : -jetSpeed,
+            vy: sw < 640 ? 0.35 : 0.48,
+            dropped: false
+          };
+          playSfx('jet');
         };
 
         const drawSlingshot = () => {
@@ -1934,6 +2097,28 @@
           const ay = getAnchorY();
           const pouchX = anchorX + pullX;
           const pouchY = ay + pullY;
+
+          // Pulsing red lock-on warning reticle when a homing missile is incoming
+          if (missiles.length > 0) {
+            const pulse = 0.5 + 0.5 * Math.sin(performance.now() * 0.014);
+            sctx.save();
+            sctx.translate(anchorX, ay + 12);
+            sctx.strokeStyle = `rgba(239, 68, 68, ${(0.45 + pulse * 0.5).toFixed(2)})`;
+            sctx.lineWidth = 2;
+            sctx.setLineDash([6, 5]);
+            sctx.beginPath();
+            sctx.arc(0, 0, 36 + pulse * 6, 0, Math.PI * 2);
+            sctx.stroke();
+            sctx.setLineDash([]);
+            sctx.font = '700 9px "JetBrains Mono", monospace';
+            sctx.textAlign = 'center';
+            const isLightMode = document.documentElement.classList.contains('light');
+            sctx.fillStyle = isLightMode
+              ? `rgba(220, 38, 38, ${(0.75 + pulse * 0.25).toFixed(2)})`
+              : `rgba(248, 113, 113, ${(0.65 + pulse * 0.35).toFixed(2)})`;
+            sctx.fillText('LOCK', 0, -44);
+            sctx.restore();
+          }
 
           if (isPulling && Math.hypot(pullX, pullY) > 6) {
             let tx = pouchX, ty = pouchY, tvx = -pullX * launchPower, tvy = -pullY * launchPower;
@@ -1983,7 +2168,7 @@
         const drawJet = (j) => {
           sctx.save();
           sctx.translate(j.x, j.y);
-          sctx.scale(j.dir * 0.72, 0.72);
+          sctx.scale(j.dir * 0.54, 0.54);
           sctx.shadowColor = 'rgba(0, 0, 0, 0.72)'; sctx.shadowBlur = 22; sctx.shadowOffsetY = 14;
           const abGrad = sctx.createLinearGradient(-46, 0, -92, 0);
           abGrad.addColorStop(0, '#FFFFFF'); abGrad.addColorStop(0.28, '#60A5FA'); abGrad.addColorStop(0.65, '#F97316'); abGrad.addColorStop(1, 'rgba(249, 115, 22, 0)');
@@ -2009,6 +2194,18 @@
 
         const loopSling = () => {
           sctx.clearRect(0, 0, sw, sh);
+          sctx.save();
+          if (shakeTimer > 0) {
+            const dx = (Math.random() - 0.5) * shakeIntensity * 2;
+            const dy = (Math.random() - 0.5) * shakeIntensity * 2;
+            sctx.translate(dx, dy);
+            document.body.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+            shakeTimer -= 1;
+            if (shakeTimer <= 0) {
+              shakeIntensity = 0;
+              document.body.style.transform = '';
+            }
+          }
           anchorX += (targetAnchorX - anchorX) * 0.2;
 
           droneStates.forEach((ds) => {
@@ -2051,6 +2248,11 @@
                 const baseTop = ds.el.getBoundingClientRect().top;
                 ds.mode = 'respawning';
                 ds.hp = ds.maxHp;
+                ds.isGold = koCount > 0 && koCount % 3 === 0;
+                ds.el.style.filter = ds.isGold
+                  ? 'drop-shadow(0 0 14px rgba(250, 204, 21, 0.95)) sepia(1) saturate(4) hue-rotate(-5deg)'
+                  : '';
+                ds.el.style.animationDuration = ds.isGold ? '12s' : '';
                 ds.dropY = -(baseTop + 90);
                 ds.vy = 0;
                 ds.rot = -6;
@@ -2076,11 +2278,35 @@
             const r = rocks[i];
             r.x += r.vx; r.y += r.vy; r.vy += gravity;
 
-            if (!r.hitAny && jet && Math.hypot(r.x - jet.x, r.y - jet.y) < 38) {
-              r.hitAny = true; missStreak = 0; totalScore += 250; updateScoreUI();
-              popups.push({ x: jet.x, y: jet.y - 16, text: '+250 JET KO!', color: '#FDE047', life: 1 });
+            if (!r.hitAny && jet && Math.hypot(r.x - jet.x, r.y - jet.y) < 30) {
+              r.hitAny = true; missStreak = 0;
+              const pts = 250 * combo;
+              combo = Math.min(4, combo + 1);
+              addScore(pts, jet.x, jet.y - 16);
+              playSfx('ko'); triggerShake(8, 10);
+              popups.push({ x: jet.x, y: jet.y - 16, text: `+${pts} JET KO!`, color: '#FDE047', life: 1 });
               spawnSparks(jet.x, jet.y, '#F97316', 28); spawnSparks(jet.x, jet.y, '#FDE047', 16);
               jet = null; rocks.splice(i, 1); continue;
+            }
+
+            if (!r.hitAny) {
+              let intercepted = false;
+              for (let mIdx = missiles.length - 1; mIdx >= 0; mIdx--) {
+                const m = missiles[mIdx];
+                if (Math.hypot(r.x - m.x, r.y - m.y) < 22) {
+                  r.hitAny = true; missStreak = 0; intercepted = true;
+                  const pts = 150 * combo;
+                  combo = Math.min(4, combo + 1);
+                  addScore(pts, m.x, m.y - 14);
+                  playSfx('ko'); triggerShake(7, 9);
+                  popups.push({ x: m.x, y: m.y - 14, text: `+${pts} INTERCEPT!`, color: '#38BDF8', life: 1 });
+                  spawnSparks(m.x, m.y, '#38BDF8', 22); spawnSparks(m.x, m.y, '#FDE047', 14);
+                  missiles.splice(mIdx, 1);
+                  rocks.splice(i, 1);
+                  break;
+                }
+              }
+              if (intercepted) continue;
             }
 
             if (!r.hitAny && headerLogo) {
@@ -2112,18 +2338,33 @@
                   const maxPatrolSpeed = Math.max(1.2, sw / 340);
                   const speedBonus = Math.min(1, ds.speed / maxPatrolSpeed);
                   const isFarKO = distRatio >= 0.65;
-                  const dmg = isFarKO ? ds.maxHp : Math.round(12 + distRatio * 23);
+                  const dmg = ds.isGold || isFarKO ? ds.maxHp : Math.round(12 + distRatio * 23);
                   ds.hp = Math.max(0, ds.hp - dmg);
                   const isNormalKO = !isFarKO && ds.hp === 0;
-                  const pts = Math.round(
+                  const basePts = Math.round(
                     25 +
                     distRatio * 140 +
                     speedBonus * 90 +
                     (isFarKO ? 100 : isNormalKO ? 50 : 0)
                   );
-                  totalScore += pts; updateScoreUI();
-                  spawnSparks(cx, cy, ds.hp === 0 ? '#F97316' : '#60A5FA', ds.hp === 0 ? 28 : 16);
-                  popups.push({ x: cx, y: rect.top - 14, text: isFarKO ? `+${pts} LONG KO!` : ds.hp === 0 ? `+${pts} KO!` : `+${pts}`, color: ds.hp === 0 ? '#FDE047' : '#60A5FA', life: 1 });
+                  const pts = basePts * combo * (ds.isGold ? 2 : 1);
+                  combo = Math.min(4, combo + 1);
+                  if (ds.hp === 0) {
+                    koCount += 1;
+                    playSfx('ko');
+                    triggerShake(isFarKO || ds.isGold ? 7 : 4, isFarKO ? 9 : 6);
+                  } else {
+                    playSfx('hit');
+                  }
+                  addScore(pts, cx, rect.top - 14);
+                  spawnSparks(cx, cy, ds.isGold ? '#FACC15' : ds.hp === 0 ? '#F97316' : '#60A5FA', ds.hp === 0 ? 28 : 16);
+                  popups.push({
+                    x: cx,
+                    y: rect.top - 14,
+                    text: ds.isGold ? `+${pts} GOLD 2X!` : isFarKO ? `+${pts} LONG KO!` : ds.hp === 0 ? `+${pts} KO!` : `+${pts}`,
+                    color: ds.isGold ? '#FACC15' : ds.hp === 0 ? '#FDE047' : '#60A5FA',
+                    life: 1
+                  });
                   ds.el.classList.add('is-stunned');
                   if (ds.hp === 0) { ds.mode = 'falling'; ds.vy = -2.2; ds.rot = 12; }
                   else { ds.mode = 'stunned'; ds.timer = 0; ds.vy = -1.4; ds.rot = 16; }
@@ -2134,7 +2375,11 @@
             if (!rocks[i]) continue;
 
             if (r.x < -30 || r.x > sw + 30 || r.y > sh + 40) {
-              if (!r.hitAny) { missStreak += 1; if (missStreak >= 3) { missStreak = 0; triggerAirstrike(); } }
+              if (!r.hitAny) {
+                combo = 1; updateScoreUI();
+                missStreak += 1;
+                if (missStreak >= 3) { missStreak = 0; triggerAirstrike(); }
+              }
               rocks.splice(i, 1); continue;
             }
 
@@ -2147,10 +2392,25 @@
 
           if (jet) {
             jet.x += jet.vx;
-            if (!jet.dropped && Math.abs(jet.x - anchorX) < sw * 0.25) {
+            // Subtle dive from top toward mid-sky until it reaches the sling, then level out
+            if (!jet.dropped && jet.y < Math.max(120, sh * 0.28)) {
+              jet.y += jet.vy;
+            }
+            // Subtle jet exhaust smoke trail
+            sparks.push({
+              x: jet.x - jet.dir * 28,
+              y: jet.y + (Math.random() - 0.5) * 4,
+              vx: -jet.dir * 0.8 + (Math.random() - 0.5) * 0.5,
+              vy: (Math.random() - 0.5) * 0.5,
+              life: 0.42,
+              color: '#94A3B8',
+              r: 2.2 + Math.random() * 1.2
+            });
+            // Release homing missile right when flying over the sling
+            if (!jet.dropped && Math.abs(jet.x - anchorX) < 40) {
               jet.dropped = true;
               const initSpeed = sw < 640 ? 4.4 : 6.4;
-              missiles.push({ x: jet.x, y: jet.y + 10, vx: jet.dir * 2.5, vy: 2.2, speed: initSpeed });
+              missiles.push({ x: jet.x, y: jet.y + 12, vx: jet.dir * 1.8, vy: 2.6, speed: initSpeed });
             }
             drawJet(jet);
             if ((jet.dir === 1 && jet.x > sw + 130) || (jet.dir === -1 && jet.x < -130)) jet = null;
@@ -2176,6 +2436,7 @@
             sctx.restore();
 
             if (dist < 26) {
+              playSfx('ko'); triggerShake(9, 12);
               spawnSparks(tx, ty, '#F97316', 34); spawnSparks(tx, ty, '#FDE047', 20);
               missiles.splice(i, 1); setSlingEnabled(false);
             }
@@ -2185,9 +2446,21 @@
             const pp = popups[i];
             pp.y -= 0.9; pp.life -= 0.022;
             if (pp.life <= 0) { popups.splice(i, 1); continue; }
+            const isLightMode = document.documentElement.classList.contains('light');
+            const lightColorMap = {
+              '#FDE047': '#B45309',
+              '#FACC15': '#B45309',
+              '#38BDF8': '#0369A1',
+              '#60A5FA': '#1D4ED8',
+              '#34D399': '#047857'
+            };
             sctx.save(); sctx.globalAlpha = pp.life;
             sctx.font = '700 12px "JetBrains Mono", monospace'; sctx.textAlign = 'center';
-            sctx.fillStyle = pp.color; sctx.fillText(pp.text, pp.x, pp.y);
+            sctx.lineWidth = 3;
+            sctx.strokeStyle = isLightMode ? 'rgba(255, 255, 255, 0.92)' : 'rgba(6, 10, 16, 0.85)';
+            sctx.strokeText(pp.text, pp.x, pp.y);
+            sctx.fillStyle = isLightMode ? (lightColorMap[pp.color] || pp.color) : pp.color;
+            sctx.fillText(pp.text, pp.x, pp.y);
             sctx.restore();
           }
 
@@ -2200,6 +2473,7 @@
             sctx.restore();
           }
 
+          sctx.restore();
           requestAnimationFrame(loopSling);
         };
         loopSling();
