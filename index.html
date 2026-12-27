@@ -273,11 +273,18 @@
     @keyframes rotorBlur { 0%, 100% { transform: scaleX(1); opacity: 0.9; } 50% { transform: scaleX(0.25); opacity: 0.45; } }
     .drone-rotor { transform-box: fill-box; transform-origin: center; animation: rotorBlur 0.14s linear infinite; }
     @keyframes dronePatrolA {
-      0%   { transform: translate(12vw, 18vh) rotate(6deg); }
-      25%  { transform: translate(76vw, 24vh) rotate(-4deg); }
-      50%  { transform: translate(62vw, 56vh) rotate(5deg); }
-      75%  { transform: translate(18vw, 48vh) rotate(-6deg); }
-      100% { transform: translate(12vw, 18vh) rotate(6deg); }
+      0%   { transform: translate(12vw, 12vh) rotate(6deg); }
+      25%  { transform: translate(76vw, 18vh) rotate(-4deg); }
+      50%  { transform: translate(62vw, 38vh) rotate(5deg); }
+      75%  { transform: translate(18vw, 32vh) rotate(-6deg); }
+      100% { transform: translate(12vw, 12vh) rotate(6deg); }
+    }
+    @keyframes dronePatrolB {
+      0%   { transform: translate(78vw, 14vh) rotate(-5deg); }
+      30%  { transform: translate(22vw, 22vh) rotate(6deg); }
+      60%  { transform: translate(34vw, 39vh) rotate(-4deg); }
+      85%  { transform: translate(82vw, 30vh) rotate(5deg); }
+      100% { transform: translate(78vw, 14vh) rotate(-5deg); }
     }
     @keyframes dronePatrolB {
       0%   { transform: translate(78vw, 22vh) rotate(-5deg); }
@@ -1763,6 +1770,21 @@
         let audioCtx = null;
         let jetSoundNodes = null;
 
+        // Unlock Web Audio API on mobile (iOS Safari / Android Chrome) on first user gesture
+        const unlockAudio = () => {
+          try {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const silentBuf = audioCtx.createBuffer(1, 1, 22050);
+            const silentSrc = audioCtx.createBufferSource();
+            silentSrc.buffer = silentBuf;
+            silentSrc.connect(audioCtx.destination);
+            silentSrc.start(0);
+          } catch (_) {}
+        };
+        document.addEventListener('touchstart', unlockAudio, { passive: true, once: true });
+        document.addEventListener('click', unlockAudio, { passive: true, once: true });
+
         const stopJetSound = () => {
           if (!jetSoundNodes) return;
           try {
@@ -1997,6 +2019,7 @@
         const setSlingEnabled = (val) => {
           slingEnabled = val;
           slingToggle.checked = val;
+          if (val) unlockAudio();
           if (slingHud) {
             slingHud.classList.toggle('hidden', !val);
             slingHud.classList.toggle('flex', val);
@@ -2153,7 +2176,7 @@
           if (jet) return;
           // Always spawn on the side farthest from the sling's current X position
           const fromLeft = anchorX > sw / 2;
-          const jetSpeed = sw < 640 ? 2.6 : 5.8;
+          const jetSpeed = sw < 640 ? 3.8 : 7.0;
           const startY = Math.max(52, sh * 0.08);
           const maxPasses = Math.random() < 0.5 ? 1 : 2;
           jet = {
