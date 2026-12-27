@@ -2450,12 +2450,17 @@
             }
             if (slingEnabled && ds.mode !== 'falling' && ds.mode !== 'cooldown' && !ds.revealNext) {
               const barW = 42, barH = 4, bx = cx - barW / 2;
-              const by = rect.top + (ds.mode === 'respawning' ? ds.dropY : 0) - 10;
+              const by = rect.top + (ds.mode === 'respawning' || ds.mode === 'stunned' ? ds.dropY : 0) - 10;
               if (by >= -10) {
                 const pct = Math.max(0, ds.hp / ds.maxHp);
                 const barAlpha = ds.mode === 'respawning' ? (parseFloat(ds.el.style.opacity) || 0.1) : 1;
                 sctx.save();
                 sctx.globalAlpha = barAlpha;
+                if (ds.mode === 'stunned' && ds.rot) {
+                  sctx.translate(cx, by + barH / 2);
+                  sctx.rotate((ds.rot * 0.45 * Math.PI) / 180);
+                  sctx.translate(-cx, -(by + barH / 2));
+                }
                 sctx.fillStyle = 'rgba(15, 23, 42, 0.78)'; sctx.beginPath(); sctx.roundRect(bx, by, barW, barH, 2); sctx.fill();
                 sctx.fillStyle = pct > 0.5 ? '#22C55E' : pct > 0.25 ? '#F59E0B' : '#EF4444';
                 sctx.beginPath(); sctx.roundRect(bx, by, barW * pct, barH, 2); sctx.fill();
