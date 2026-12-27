@@ -2681,7 +2681,8 @@
               if (ds.timer <= 0) {
                 const rect = ds.el.getBoundingClientRect();
                 const wasGold = ds.isGold;
-                ds.isGold = !wasGold && Math.random() < 0.25;
+                const otherIsGold = droneStates.some((other) => other !== ds && other.isGold);
+                ds.isGold = !wasGold && !otherIsGold && Math.random() < 0.15;
                 ds.maxHp = 100;
                 ds.hp = ds.maxHp;
                 ds.el.style.filter = ds.isGold ? 'sepia(1) saturate(4) hue-rotate(6deg) brightness(1.15) drop-shadow(0 0 12px rgba(250,204,21,0.75))' : '';
