@@ -1774,6 +1774,7 @@
         let totalScore = 0;
         let combo = 1;
         let koCount = 0;
+        let dronesSpawnedCount = 0;
         let bestScore = parseInt(localStorage.getItem('sq-sling-best') || '0', 10) || 0;
         let newBestShown = false;
         let shakeTimer = 0;
@@ -1783,6 +1784,7 @@
         let hasDraggedOnce = false;
         let endSummaryText = '';
         let endSummaryTimer = 0;
+        let waitingForDismiss = false;
         let sfxEnabled = true;
         let audioCtx = null;
         let jetSoundNodes = null;
@@ -2007,10 +2009,12 @@
           missStreak = 0;
           combo = 1;
           koCount = 0;
+          dronesSpawnedCount = 0;
           newBestShown = false;
           shakeTimer = 0;
           hitStopTimer = 0;
           endSummaryTimer = 0;
+          waitingForDismiss = false;
           rocks.length = 0;
           sparks.length = 0;
           missiles.length = 0;
@@ -2122,6 +2126,12 @@
 
         const onDown = (e) => {
           if (!slingEnabled) return;
+          if (waitingForDismiss) {
+            waitingForDismiss = false;
+            endSummaryTimer = 0;
+            setSlingEnabled(false);
+            return;
+          }
           const p = getPointer(e);
           const ay = getAnchorY();
           touchStartX = p.x;
@@ -2559,7 +2569,7 @@
             if (!r.hitAny) {
               for (let d = 0; d < droneStates.length; d++) {
                 const ds = droneStates[d];
-                if (ds.mode === 'falling' || ds.mode === 'respawning') continue;
+                if (ds.mode === 'falling' || ds.mode === 'cooldown' || ds.mode === 'respawning') continue;
                 const rect = ds.el.getBoundingClientRect();
                 const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
                 if (hitSegment(prevX, prevY, r.x, r.y, cx, cy, rect.width * 0.44)) {
@@ -2680,9 +2690,9 @@
               ds.timer -= dt;
               if (ds.timer <= 0) {
                 const rect = ds.el.getBoundingClientRect();
-                const wasGold = ds.isGold;
+                dronesSpawnedCount += 1;
                 const otherIsGold = droneStates.some((other) => other !== ds && other.isGold);
-                ds.isGold = !wasGold && !otherIsGold && Math.random() < 0.15;
+                ds.isGold = !otherIsGold && (dronesSpawnedCount % 15 === 0);
                 ds.maxHp = 100;
                 ds.hp = ds.maxHp;
                 ds.el.style.filter = ds.isGold ? 'sepia(1) saturate(4) hue-rotate(6deg) brightness(1.15) drop-shadow(0 0 12px rgba(250,204,21,0.75))' : '';
@@ -2793,10 +2803,10 @@
               playSfx('ko'); triggerShake(12, 16);
               spawnSparks(anchorX, ay, '#EF4444', 32);
               spawnSparks(anchorX, ay, '#FDE047', 18);
-              endSummaryText = `HIT! Score: ${totalScore} • Best: ${bestScore}`;
-              endSummaryTimer = 110;
+              endSummaryText = `HIT! Score: ${totalScore} • Best: ${bestScore} (Click to close)`;
+              endSummaryTimer = 1;
+              waitingForDismiss = true;
               missiles.splice(i, 1);
-              setTimeout(() => setSlingEnabled(false), 1850);
             } else if (m.y > sh + 60 || m.x < -80 || m.x > sw + 80) {
               missiles.splice(i, 1);
             }
@@ -2830,11 +2840,10 @@
           }
 
           // End-of-Run Summary Toast
-          if (endSummaryTimer > 0) {
-            endSummaryTimer -= dt;
+          if (waitingForDismiss || endSummaryTimer > 0) {
             const isLightMode = document.documentElement.classList.contains('light');
             sctx.save();
-            sctx.globalAlpha = Math.min(1, endSummaryTimer / 25);
+            sctx.globalAlpha = waitingForDismiss ? 1 : Math.min(1, endSummaryTimer / 25);
             sctx.font = '700 12px "JetBrains Mono", monospace';
             sctx.textAlign = 'center';
             const tw = sctx.measureText(endSummaryText).width + 28;
