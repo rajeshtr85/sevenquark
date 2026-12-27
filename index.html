@@ -268,6 +268,10 @@
       pointer-events: none;
       filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.55));
       will-change: transform, opacity;
+      display: none;
+    }
+    body.sling-active .flying-drone {
+      display: block;
     }
     .drone-svg-inner { width: 100%; height: 100%; transform-origin: center; }
     @keyframes rotorBlur { 0%, 100% { transform: scaleX(1); opacity: 0.9; } 50% { transform: scaleX(0.25); opacity: 0.45; } }
@@ -276,32 +280,32 @@
     .flying-drone.is-stunned { animation-play-state: paused; }
 
     /* Seated 3D Robot */
-    @keyframes robotBob { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-2.4px); } }
-    @keyframes robotHeadTilt { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(3.2deg); } }
-    @keyframes robotShoulderWave { 0%, 100% { transform: rotate(8deg); } 25% { transform: rotate(-24deg); } 50% { transform: rotate(-10deg); } 75% { transform: rotate(-28deg); } }
-    @keyframes robotForearmWave { 0%, 100% { transform: rotate(6deg); } 25% { transform: rotate(-16deg); } 50% { transform: rotate(10deg); } 75% { transform: rotate(-18deg); } }
-    @keyframes robotLeftArm { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(4deg); } }
-    @keyframes robotBlink { 0%, 44%, 47.5%, 94%, 100% { transform: scaleY(1); } 46%, 96% { transform: scaleY(0.1); } }
-    @keyframes robotEyeScan { 0%, 100% { transform: translateX(-1.1px); } 50% { transform: translateX(1.1px); } }
-    @keyframes robotBeacon { 0%, 100% { opacity: 0.72; transform: scale(1); } 50% { opacity: 1; transform: scale(1.42); } }
-    @keyframes robotBeaconRing { 0% { transform: scale(0.8); opacity: 0.7; } 100% { transform: scale(2.4); opacity: 0; } }
-    @keyframes robotCorePulse { 0%, 100% { opacity: 0.85; filter: drop-shadow(0 0 2px #38BDF8); } 50% { opacity: 1; filter: drop-shadow(0 0 7px #38BDF8); } }
-    @keyframes robotVisorGlint { 0%, 65% { transform: translateX(-18px); opacity: 0; } 78% { opacity: 0.45; } 92%, 100% { transform: translateX(22px); opacity: 0; } }
-    @keyframes robotLegSwingL { 0%, 100% { transform: rotate(2.5deg); } 50% { transform: rotate(-8deg); } }
-    @keyframes robotLegSwingR { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(5deg); } }
-    .seated-robot { animation: robotBob 3.4s ease-in-out infinite; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.58)); }
-    .robot-head-group { transform-origin: 32px 32px; animation: robotHeadTilt 5s ease-in-out infinite; }
-    .robot-wave-arm { transform-origin: 46.5px 36.5px; animation: robotShoulderWave 2.7s ease-in-out infinite; }
-    .robot-forearm { transform-origin: 49.2px 29px; animation: robotForearmWave 2.7s ease-in-out infinite; }
-    .robot-arm-l { transform-origin: 17.5px 36.5px; animation: robotLeftArm 3.4s ease-in-out infinite; }
-    .robot-eye-group { animation: robotEyeScan 6.2s ease-in-out infinite; }
-    .robot-eye { transform-box: fill-box; transform-origin: center; animation: robotBlink 4.6s ease-in-out infinite; }
-    .robot-beacon { transform-box: fill-box; transform-origin: center; animation: robotBeacon 1.8s ease-in-out infinite; }
-    .robot-beacon-ring { transform-box: fill-box; transform-origin: center; animation: robotBeaconRing 1.8s ease-out infinite; }
-    .robot-core { animation: robotCorePulse 2.2s ease-in-out infinite; }
-    .robot-visor-glint { animation: robotVisorGlint 4.2s ease-in-out infinite; }
-    .robot-leg-l { transform-origin: 26px 49.5px; animation: robotLegSwingL 2.8s ease-in-out infinite; }
-    .robot-leg-r { transform-origin: 38px 49.5px; animation: robotLegSwingR 2.8s ease-in-out infinite; }
+    @keyframes robotBob { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-3px); } }
+    @keyframes robotWave { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-18deg); } }
+    .seated-robot { animation: robotBob 3.2s ease-in-out infinite; }
+    .robot-wave-arm { transform-origin: 48px 34px; animation: robotWave 2.4s ease-in-out infinite; }
+
+    /* Header Logo Stumble */
+    @keyframes logoStumble {
+      0%   { transform: translateY(0) rotate(0deg); }
+      18%  { transform: translateY(9px) rotate(140deg); }
+      38%  { transform: translateY(-5px) rotate(265deg); }
+      58%  { transform: translateY(6px) rotate(390deg); }
+      78%  { transform: translateY(-2px) rotate(348deg); }
+      90%  { transform: translateY(2px) rotate(365deg); }
+      100% { transform: translateY(0) rotate(360deg); }
+    }
+    .logo-stumble { animation: logoStumble 1s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* Orbiting Full-Spectrum Discipline Hub */
+    @keyframes hubSpinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes hubSpinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    .hub-ring-outer { animation: hubSpinCW 28s linear infinite; }
+    .hub-ring-mid   { animation: hubSpinCCW 22s linear infinite; }
+    .hub-ring-inner { animation: hubSpinCW 16s linear infinite; }
+    .hub-badge-outer { animation: hubSpinCCW 28s linear infinite; }
+    .hub-badge-mid   { animation: hubSpinCW 22s linear infinite; }
+    .hub-badge-inner { animation: hubSpinCCW 16s linear infinite; }
     .hub-pill {
       background: rgba(11, 17, 26, 0.88);
       border: 1px solid rgba(96, 165, 250, 0.45);
@@ -516,6 +520,12 @@
   <!-- Floating Compact Bold "Sling" Toggle Switch + Live Score -->
   <div class="fixed bottom-4 right-4 z-[80] flex items-center gap-2">
     <div id="sling-hud" class="hidden items-center gap-1.5">
+      <div id="sling-combo-badge" class="hidden glass-hud border border-amber-400/50 rounded-full px-2.5 py-1.5 font-mono text-[10px] font-bold tracking-[0.1em] text-amber-300 shadow-xl shadow-black/50 uppercase">
+        x<span id="sling-combo-val">2</span>
+      </div>
+      <div id="sling-super-badge" class="hidden glass-hud border border-cyan-400/60 rounded-full px-2.5 py-1.5 font-mono text-[10px] font-bold tracking-[0.1em] text-cyan-300 shadow-xl shadow-black/50 uppercase animate-pulse">
+        SUPER
+      </div>
       <div id="sling-score-badge" class="glass-hud border border-electric/40 rounded-full px-3 py-1.5 font-mono text-[10px] font-bold tracking-[0.12em] text-blue-300 shadow-xl shadow-black/50 uppercase">
         Score <span id="sling-score-val" class="text-white ml-1">0</span>
       </div>
@@ -822,15 +832,15 @@
 
             <div class="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div class="p-4 sm:p-5 rounded-2xl glass-hud border border-white/10">
-                <p class="text-xl sm:text-2xl font-bold tracking-tight text-white">6 + 1</p>
+                <p class="font-mono text-xl sm:text-2xl font-bold text-white">6 + 1</p>
                 <p class="text-xs text-ice/60 mt-1">Fundamental rigor plus one step beyond</p>
               </div>
               <div class="p-4 sm:p-5 rounded-2xl glass-hud border border-white/10">
-                <p class="text-xl sm:text-2xl font-bold tracking-tight text-white">End-to-End</p>
-                <p class="text-xs text-ice/60 mt-1">Concept, validation &amp; launch</p>
+                <p class="font-mono text-xl sm:text-2xl font-bold text-white">End-to-End</p>
+                <p class="text-xs text-ice/60 mt-1">Concept, prototyping, validation &amp; launch</p>
               </div>
               <div class="p-4 sm:p-5 rounded-2xl glass-hud border border-white/10">
-                <p class="text-xl sm:text-2xl font-bold tracking-tight text-white">IP-First</p>
+                <p class="font-mono text-xl sm:text-2xl font-bold text-white">IP-First</p>
                 <p class="text-xs text-ice/60 mt-1">Strict confidentiality &amp; clean ownership</p>
               </div>
             </div>
@@ -933,113 +943,41 @@
           </div>
 
           <div class="relative md:col-span-2 md:w-[calc(50%-0.5rem)] md:mx-auto lg:col-span-1 lg:col-start-2 lg:w-full lg:mx-0">
-            <div class="seated-robot block absolute -bottom-2.5 sm:-bottom-3.5 right-3 sm:right-4 z-20 w-12 h-12 sm:w-16 sm:h-16 pointer-events-none select-none" aria-hidden="true">
+            <div class="seated-robot block absolute -bottom-2.5 sm:-bottom-3.5 right-3 sm:right-4 z-20 w-11 h-11 sm:w-14 sm:h-14 pointer-events-none select-none" aria-hidden="true">
               <svg viewBox="0 0 64 64" fill="none">
                 <defs>
                   <linearGradient id="robHead" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#FFFFFF"/>
-                    <stop offset="32%" stop-color="#E2E8F0"/>
-                    <stop offset="72%" stop-color="#94A3B8"/>
+                    <stop offset="0%" stop-color="#F8FAFC"/>
+                    <stop offset="55%" stop-color="#94A3B8"/>
                     <stop offset="100%" stop-color="#334155"/>
                   </linearGradient>
-                  <linearGradient id="robBody" x1="0" y1="0" x2="0.85" y2="1">
-                    <stop offset="0%" stop-color="#F8FAFC"/>
-                    <stop offset="48%" stop-color="#CBD5E1"/>
-                    <stop offset="85%" stop-color="#64748B"/>
-                    <stop offset="100%" stop-color="#1E293B"/>
-                  </linearGradient>
-                  <linearGradient id="robVisor" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#020617"/>
-                    <stop offset="55%" stop-color="#0F172A"/>
-                    <stop offset="100%" stop-color="#1E293B"/>
-                  </linearGradient>
-                  <radialGradient id="robGlow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#BAE6FD"/>
-                    <stop offset="52%" stop-color="#38BDF8"/>
-                    <stop offset="100%" stop-color="#1D4ED8"/>
-                  </radialGradient>
-                  <clipPath id="robVisorClip">
-                    <rect x="20.5" y="17.2" width="23" height="10.8" rx="4.6"/>
-                  </clipPath>
                 </defs>
-                <!-- Soft Ground Contact Shadow -->
-                <ellipse cx="32" cy="61" rx="14.5" ry="2.4" fill="rgba(2, 6, 23, 0.52)"/>
-                <!-- Articulated Swinging Legs with Servo Knees -->
-                <g class="robot-leg-l">
-                  <rect x="23" y="48.5" width="6.2" height="9.2" rx="3" fill="url(#robBody)" stroke="#475569" stroke-width="0.6"/>
-                  <circle cx="26.1" cy="53" r="1.4" fill="#1E293B" stroke="#94A3B8" stroke-width="0.5"/>
-                  <rect x="21.4" y="56.4" width="8.6" height="3.8" rx="1.9" fill="#1E293B" stroke="#64748B" stroke-width="0.5"/>
-                </g>
-                <g class="robot-leg-r">
-                  <rect x="34.8" y="48.5" width="6.2" height="9.2" rx="3" fill="url(#robBody)" stroke="#475569" stroke-width="0.6"/>
-                  <circle cx="37.9" cy="53" r="1.4" fill="#1E293B" stroke="#94A3B8" stroke-width="0.5"/>
-                  <rect x="34" y="56.4" width="8.6" height="3.8" rx="1.9" fill="#1E293B" stroke="#64748B" stroke-width="0.5"/>
-                </g>
-                <!-- Left Stabilizer Arm -->
-                <g class="robot-arm-l">
-                  <circle cx="17.6" cy="36.5" r="2.8" fill="#334155" stroke="#94A3B8" stroke-width="0.6"/>
-                  <rect x="12.2" y="34.8" width="6.6" height="12.8" rx="3.3" fill="url(#robBody)" stroke="#475569" stroke-width="0.7"/>
-                  <circle cx="15.5" cy="46.8" r="2.5" fill="#1E293B" stroke="#64748B" stroke-width="0.6"/>
-                </g>
-                <!-- Sculpted Torso Chassis -->
-                <rect x="19.5" y="33.2" width="25" height="17" rx="6.5" fill="url(#robBody)" stroke="#E2E8F0" stroke-width="0.8"/>
-                <!-- Chest Telemetry Panel -->
-                <rect x="23.5" y="36.6" width="17" height="10.2" rx="3.2" fill="#0F172A" stroke="#334155" stroke-width="0.7"/>
-                <line x1="25.5" y1="41.7" x2="28.2" y2="41.7" stroke="#1E73FF" stroke-width="1" stroke-linecap="round"/>
-                <line x1="35.8" y1="41.7" x2="38.5" y2="41.7" stroke="#22C55E" stroke-width="1" stroke-linecap="round"/>
-                <circle class="robot-core" cx="32" cy="41.7" r="3.4" fill="url(#robGlow)" stroke="#93C5FD" stroke-width="0.7"/>
-                <circle cx="31.1" cy="40.8" r="0.9" fill="#FFFFFF"/>
-                <!-- Mechanical Neck Joint -->
-                <rect x="28.2" y="30.6" width="7.6" height="3.8" rx="1.6" fill="#334155" stroke="#64748B" stroke-width="0.6"/>
-                <!-- Articulated Tilting Head -->
-                <g class="robot-head-group">
-                  <!-- Antenna & Pulsing Telemetry Beacon -->
-                  <line x1="32" y1="6.2" x2="32" y2="13" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/>
-                  <circle class="robot-beacon-ring" cx="32" cy="5.2" r="2.7" stroke="#38BDF8" stroke-width="0.9" fill="none"/>
-                  <circle class="robot-beacon" cx="32" cy="5.2" r="2.5" fill="#38BDF8"/>
-                  <circle cx="32" cy="5.2" r="1.1" fill="#E0F2FE"/>
-                  <!-- Side Audio/Sensor Ear Pods -->
-                  <rect x="13.8" y="18.6" width="3.8" height="9.6" rx="1.9" fill="#334155" stroke="#94A3B8" stroke-width="0.6"/>
-                  <rect x="46.4" y="18.6" width="3.8" height="9.6" rx="1.9" fill="#334155" stroke="#94A3B8" stroke-width="0.6"/>
-                  <circle cx="15.7" cy="23.4" r="1" fill="#38BDF8"/>
-                  <circle cx="48.3" cy="23.4" r="1" fill="#38BDF8"/>
-                  <!-- Cranium Shell -->
-                  <rect x="16.8" y="12.2" width="30.4" height="20.4" rx="7.8" fill="url(#robHead)" stroke="#E2E8F0" stroke-width="0.9"/>
-                  <path d="M21 15.2 C26.5 13.5, 37.5 13.5, 43 15.2" stroke="rgba(255,255,255,0.72)" stroke-width="1.3" stroke-linecap="round"/>
-                  <!-- Glossy Visor with Scanning Glint -->
-                  <rect x="20.5" y="17.2" width="23" height="10.8" rx="4.6" fill="url(#robVisor)" stroke="#475569" stroke-width="0.7"/>
-                  <g clip-path="url(#robVisorClip)">
-                    <rect class="robot-visor-glint" x="28" y="15" width="5.5" height="15" transform="skewX(-22)" fill="rgba(255,255,255,0.35)"/>
-                  </g>
-                  <path d="M23.5 18.8 H32.5" stroke="rgba(255,255,255,0.22)" stroke-width="1" stroke-linecap="round"/>
-                  <!-- Scanning Blinking Eyes -->
-                  <g class="robot-eye-group">
-                    <ellipse class="robot-eye" cx="27" cy="22.8" rx="2.5" ry="2.2" fill="#38BDF8"/>
-                    <ellipse class="robot-eye" cx="37" cy="22.8" rx="2.5" ry="2.2" fill="#38BDF8"/>
-                    <circle cx="27.7" cy="22" r="0.75" fill="#FFFFFF"/>
-                    <circle cx="37.7" cy="22" r="0.75" fill="#FFFFFF"/>
-                  </g>
-                </g>
-                <!-- Shortened Waving Right Arm -->
-                <g class="robot-wave-arm">
-                  <circle cx="46.5" cy="36.5" r="2.8" fill="#334155" stroke="#94A3B8" stroke-width="0.6"/>
-                  <rect x="44.2" y="25.2" width="6.6" height="12.8" rx="3.3" fill="url(#robBody)" stroke="#475569" stroke-width="0.7"/>
-                  <circle cx="47.5" cy="25.2" r="2.5" fill="#E2E8F0" stroke="#64748B" stroke-width="0.6"/>
-                  <path d="M46.2 24.1 V22.6 M48.8 24.1 V22.6" stroke="#94A3B8" stroke-width="1.1" stroke-linecap="round"/>
-                </g>
+                <line x1="32" y1="6" x2="32" y2="14" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="32" cy="5" r="2.5" fill="#38BDF8"/>
+                <rect x="18" y="13" width="28" height="20" rx="7" fill="url(#robHead)" stroke="#CBD5E1" stroke-width="0.9"/>
+                <rect x="22" y="18" width="20" height="10" rx="4" fill="#0F172A"/>
+                <circle cx="27" cy="23" r="2.2" fill="#38BDF8"/>
+                <circle cx="37" cy="23" r="2.2" fill="#38BDF8"/>
+                <rect x="21" y="34" width="22" height="16" rx="5" fill="url(#robHead)" stroke="#94A3B8" stroke-width="0.8"/>
+                <circle cx="32" cy="42" r="3.2" fill="#1E73FF"/>
+                <rect x="12" y="35" width="7" height="13" rx="3.5" fill="#64748B"/>
+                <g class="robot-wave-arm"><rect x="45" y="25" width="7" height="14" rx="3.5" fill="#94A3B8"/></g>
+                <rect x="23" y="49" width="6" height="11" rx="3" fill="#475569"/>
+                <rect x="35" y="49" width="6" height="11" rx="3" fill="#475569"/>
               </svg>
             </div>
-            <div class="spotlight-card glass-hud border border-white/10 rounded-2xl p-5 reveal-on-scroll hover:border-electric/45 transition-colors">
+            <div class="spotlight-card glass-hud border border-white/10 rounded-2xl p-5 reveal-on-scroll hover:border-electric/45 transition-colors h-full">
               <svg class="card-bg-blueprint" viewBox="0 0 120 120" fill="none" stroke="#60A5FA" stroke-width="1.5">
-                <rect x="20" y="34" width="80" height="52" rx="6" />
-                <circle cx="44" cy="60" r="12" />
-                <circle cx="76" cy="60" r="12" stroke-dasharray="4 3" />
-                <path d="M56 60h8M44 48V24M76 72v24" stroke-linecap="round" />
+                <rect x="26" y="46" width="68" height="34" rx="8" />
+                <circle cx="40" cy="86" r="10" />
+                <circle cx="80" cy="86" r="10" />
+                <path d="M60 46V26M46 26h28" stroke-linecap="round" />
+                <circle cx="60" cy="22" r="5" />
               </svg>
-              <div class="relative z-10 pr-14 sm:pr-16">
+              <div class="relative z-10">
                 <span class="font-mono text-[10px] tracking-[0.2em] text-blue-300 uppercase">07 / Automation</span>
                 <h3 class="text-base font-bold text-white mt-2">Industrial Automation &amp; Controls</h3>
-                <p class="text-xs sm:text-[13px] text-ice/65 mt-1.5 leading-relaxed">PLC/SCADA integration, robotics cells, IIoT telemetry, and smart factory control systems.</p>
+                <p class="text-xs sm:text-[13px] text-ice/65 mt-1.5 leading-relaxed">PLC/SCADA, robotics integration, computer vision inspection, and test fixtures.</p>
               </div>
             </div>
           </div>
@@ -1355,23 +1293,34 @@
     </section>
 
     <!-- ==================== ENGAGEMENT MODELS ==================== -->
-    <section id="engagement" class="lg:h-screen flex items-center py-16 lg:pt-20 lg:pb-6 px-4 sm:px-6 lg:px-8 border-t border-white/5">
+    <section id="engagement" class="lg:h-screen flex items-center py-12 sm:py-16 lg:pt-20 lg:pb-6 px-4 sm:px-6 lg:px-8 border-t border-white/5">
       <div class="max-w-7xl mx-auto w-full">
         <div class="max-w-2xl reveal-on-scroll">
           <p class="font-mono text-[11px] tracking-[0.24em] text-electric uppercase mb-2">Engagement Models</p>
-          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">Flexible partnerships built for delivery.</h2>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">Flexible structures built for enterprise speed.</h2>
         </div>
 
-        <div class="mt-6 sm:mt-9 grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6">
+        <div class="mt-6 sm:mt-9 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
           <!-- Model 01 -->
           <div class="spotlight-card glass-hud border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-5 sm:pb-10 flex flex-col reveal-on-scroll hover:border-electric/50 transition-colors">
             <div class="eng-video-stage relative h-24 sm:h-32 rounded-xl sm:rounded-2xl border border-white/10 overflow-hidden flex items-center justify-center mb-3 sm:mb-5">
               <svg viewBox="0 0 180 96" class="w-full h-full" fill="none" aria-hidden="true">
-                <line x1="28" y1="48" x2="152" y2="48" stroke="rgba(96,165,250,0.28)" stroke-width="2" />
-                <line x1="28" y1="48" x2="152" y2="48" stroke="#1E73FF" stroke-width="2.5" class="eng-pipeline-fill" />
-                <circle cx="28" cy="48" r="6" fill="#0B111A" stroke="#60A5FA" stroke-width="2" />
-                <circle cx="90" cy="48" r="7" fill="#1E73FF" stroke="#E0F2FE" stroke-width="1.5" class="eng-node-pulse" />
-                <circle cx="152" cy="48" r="6" fill="#0B111A" stroke="#22C55E" stroke-width="2" />
+                <rect x="64" y="18" width="52" height="62" rx="8" fill="#0B111A" stroke="#60A5FA" stroke-width="1.8" />
+                <rect x="78" y="12" width="24" height="10" rx="4" fill="#1E73FF" stroke="#FFFFFF" stroke-width="1.2" />
+                <circle cx="77" cy="37" r="3" fill="#38BDF8" class="eng-node-pulse" />
+                <rect x="85" y="34.5" width="21" height="5" rx="2.5" fill="rgba(96,165,250,0.4)" />
+                <rect class="eng-pipeline-fill" x="85" y="34.5" width="21" height="5" rx="2.5" fill="#60A5FA" />
+                <circle cx="77" cy="51" r="3" fill="#38BDF8" class="eng-node-pulse" style="animation-delay:0.4s" />
+                <rect x="85" y="48.5" width="21" height="5" rx="2.5" fill="rgba(96,165,250,0.35)" />
+                <rect class="eng-pipeline-fill" x="85" y="48.5" width="21" height="5" rx="2.5" fill="#38BDF8" style="animation-delay:0.4s" />
+                <circle cx="77" cy="65" r="3" fill="#22C55E" class="eng-node-pulse" style="animation-delay:0.8s" />
+                <rect x="85" y="62.5" width="15" height="5" rx="2.5" fill="rgba(34,197,94,0.35)" />
+                <g transform="translate(116, 68)">
+                  <g class="eng-cube-float">
+                    <circle cx="0" cy="0" r="10" fill="#1E73FF" stroke="#FFFFFF" stroke-width="1.6" />
+                    <path d="M-4 0l2.8 2.8 5.2-5.6" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </g>
+                </g>
               </svg>
             </div>
             <p class="font-mono text-[10px] sm:text-[11px] text-electric font-semibold tracking-widest uppercase">01 / Turnkey</p>
@@ -1404,7 +1353,7 @@
             <div class="eng-video-stage relative h-24 sm:h-32 rounded-xl sm:rounded-2xl border border-white/10 overflow-hidden flex items-center justify-center mb-3 sm:mb-5">
               <svg viewBox="0 0 180 96" class="w-full h-full" fill="none" aria-hidden="true">
                 <g transform="translate(90, 56) scale(1.42)">
-                  <path d="M-24 12 H22 C28 12 33 7 33 1 C33 -5 28 -10 22 -10 C20 -19 12 -25 2 -25 C-8 -25 -17 -18 -19 -8 C-26 -8 -31 -2 -31 4 C-31 9 -28 12 -24 12 Z" fill="#0F172A" stroke="#60A5FA" stroke-width="1.6" />
+                  <path d="M-24 12 H22 C28 12 33 7 33 1 C33 -5 28 -10 22 -10 C20 -19 12 -25 2 -25 C-8 -25 -17 -18 -19 -8 C-26 -8 -31 -2 -31 4 C-31 9 -28 12 -24 12 Z" fill="#0F172A" stroke="#60A5FA" stroke-width="2" />
                   <rect x="-14" y="-4" width="5" height="10" rx="2" fill="#38BDF8" class="saas-bar" />
                   <rect x="-5" y="-9" width="5" height="15" rx="2" fill="#1E73FF" class="saas-bar" style="animation-delay:0.25s" />
                   <rect x="4" y="-6" width="5" height="12" rx="2" fill="#60A5FA" class="saas-bar" style="animation-delay:0.5s" />
@@ -1796,6 +1745,9 @@
       const slingCanvas = document.getElementById('sling-canvas');
       const slingToggle = document.getElementById('sling-toggle');
       const slingHud = document.getElementById('sling-hud');
+      const comboBadgeEl = document.getElementById('sling-combo-badge');
+      const comboValEl = document.getElementById('sling-combo-val');
+      const superBadgeEl = document.getElementById('sling-super-badge');
       const scoreValEl = document.getElementById('sling-score-val');
       const bestValEl = document.getElementById('sling-best-val');
       const sfxBtn = document.getElementById('sling-sfx-btn');
@@ -2026,8 +1978,6 @@
         const popups = [];
         let jet = null;
 
-        const getDroneMinY = () => (headerEl ? Math.max(88, Math.ceil(headerEl.getBoundingClientRect().bottom) + 14) : 96);
-
         const getDroneBounds = () => {
           const navEl = headerEl ? headerEl.querySelector('nav') : null;
           const navRect = navEl ? navEl.getBoundingClientRect() : null;
@@ -2035,7 +1985,7 @@
           const droneH = 44;
           const minX = navRect ? Math.ceil(navRect.left) : 16;
           const maxX = Math.max(minX + 40, (navRect ? Math.floor(navRect.right) : sw - 16) - droneW);
-          const minY = navRect ? Math.ceil(navRect.bottom) + 24 : Math.max(96, getDroneMinY() + 10);
+          const minY = navRect ? Math.ceil(navRect.bottom) + 24 : 104;
           const maxY = Math.max(minY + 40, Math.floor(sh * 0.5) - droneH);
           return { minX, maxX, minY, maxY };
         };
@@ -2121,6 +2071,13 @@
         const updateScoreUI = () => {
           if (scoreValEl) scoreValEl.textContent = String(totalScore);
           if (bestValEl) bestValEl.textContent = String(bestScore);
+          if (comboBadgeEl && comboValEl) {
+            comboValEl.textContent = String(combo);
+            comboBadgeEl.classList.toggle('hidden', combo <= 1);
+          }
+          if (superBadgeEl) {
+            superBadgeEl.classList.toggle('hidden', superShots <= 0);
+          }
         };
 
         const addScore = (pts, popupX, popupY) => {
@@ -2160,22 +2117,30 @@
           jet = null;
           stopJetSound();
           updateScoreUI();
-          droneStates.forEach((ds) => {
+          const b = getDroneBounds();
+          droneStates.forEach((ds, idx) => {
             ds.mode = 'patrol';
             ds.hp = ds.maxHp;
             ds.isGold = false;
             ds.isSpecial = false;
             ds.specialLife = 0;
             ds.el.style.filter = '';
+            ds.el.style.animationDuration = '';
             ds.timer = 0;
             ds.dropY = 0;
             ds.vy = 0;
             ds.rot = 0;
+            ds.px = idx === 0 ? b.minX + (b.maxX - b.minX) * 0.12 : b.minX + (b.maxX - b.minX) * 0.88;
+            ds.py = idx === 0 ? b.minY + (b.maxY - b.minY) * 0.2 : b.minY + (b.maxY - b.minY) * 0.75;
+            ds.tx = idx === 0 ? b.minX + (b.maxX - b.minX) * 0.82 : b.minX + (b.maxX - b.minX) * 0.18;
+            ds.ty = idx === 0 ? b.minY + (b.maxY - b.minY) * 0.65 : b.minY + (b.maxY - b.minY) * 0.25;
+            ds.vx = idx === 0 ? 1.8 : -1.8;
+            ds.facing = idx === 0 ? 1 : -1;
             ds.el.classList.remove('is-stunned');
             ds.el.style.opacity = '1';
             ds.el.style.visibility = 'visible';
+            ds.el.style.transform = `translate(${ds.px.toFixed(1)}px, ${ds.py.toFixed(1)}px)`;
             if (ds.svg) ds.svg.style.transform = ds.facing === -1 ? 'scaleX(-1)' : '';
-            pickRandomWaypoint(ds);
           });
         };
 
@@ -2266,7 +2231,8 @@
           if (waitingForDismiss) {
             waitingForDismiss = false;
             endSummaryTimer = 0;
-            setSlingEnabled(false);
+            resetGameState();
+            resetIdleTimer();
             return;
           }
           const p = getPointer(e);
@@ -2373,6 +2339,7 @@
                   target: t
                 });
               });
+              updateScoreUI();
               popups.push({ x: Math.min(sw - 64, Math.max(64, startX)), y: startY - 24, text: 'SUPER SHOT!', color: '#38BDF8', life: 1.1 });
             } else {
               rocks.push({ x: anchorX + pullX, y: ay + pullY, vx: -pullX * launchPower, vy: -pullY * launchPower, r: 4.8, hitAny: false });
@@ -2808,7 +2775,7 @@
                     ds.el.classList.add('is-stunned');
                     spawnSparks(cx, cy, ds.isSpecial ? '#E879F9' : ds.isGold ? '#FDE047' : '#F97316', 24);
                   } else {
-                    const pts = (ds.isGold ? 40 : 25) * combo;
+                    const pts = (ds.isSpecial ? 50 : ds.isGold ? 40 : 25) * combo;
                     const multTag = combo > 1 ? ` x${combo}` : '';
                     advanceCombo();
                     addScore(pts, cx, cy - 14);
@@ -2817,14 +2784,15 @@
                       x: Math.min(sw - 54, Math.max(54, cx)),
                       y: cy - 14,
                       text: `+${pts}${multTag}`,
-                      color: ds.isGold ? '#FDE047' : '#93C5FD',
+                      color: ds.isSpecial ? '#E879F9' : ds.isGold ? '#FDE047' : '#93C5FD',
                       life: 0.9
                     });
                     ds.mode = 'stunned';
-                    ds.timer = 16;
+                    ds.timer = 26;
                     ds.dropY = 0;
-                    ds.vy = 2.6;
-                    ds.rot = (Math.random() < 0.5 ? -1 : 1) * 18;
+                    ds.vy = 6.0;
+                    ds.vx = Math.max(-4.5, Math.min(4.5, r.vx * 0.16));
+                    ds.rot = (r.vx >= 0 ? 1 : -1) * 32;
                     ds.el.classList.add('is-stunned');
                   }
                   rocks.splice(i, 1);
@@ -2834,7 +2802,7 @@
               if (r.hitAny) continue;
             }
 
-            // Draw projectile
+            // Draw stone projectile
             sctx.save();
             const g = sctx.createRadialGradient(r.x - 1.5, r.y - 1.5, 0.8, r.x, r.y, r.r);
             if (r.isSuper) {
@@ -2851,6 +2819,7 @@
               if (!r.hitAny && !r.isSuper) {
                 combo = 1;
                 hitStreak = 0;
+                updateScoreUI();
                 missStreak += 1;
                 if (missStreak === 2) {
                   popups.push({ x: Math.min(sw - 64, Math.max(64, anchorX)), y: getAnchorY() - 56, text: 'JET IN 1!', color: '#F87171', life: 1.1 });
@@ -2916,9 +2885,18 @@
               ds.el.style.transform = `translate(${ds.px.toFixed(1)}px, ${ds.py.toFixed(1)}px) rotate(${tilt.toFixed(1)}deg)`;
             } else if (ds.mode === 'stunned') {
               ds.timer -= dt;
+              const b = getDroneBounds();
+              ds.px = Math.max(b.minX, Math.min(b.maxX, ds.px + (ds.vx || 0) * dt));
+              ds.vx = (ds.vx || 0) * Math.pow(0.86, dt);
               ds.dropY += ds.vy * dt;
-              ds.vy *= Math.pow(0.84, dt);
-              ds.rot *= Math.pow(0.9, dt);
+              ds.vy *= Math.pow(0.88, dt);
+              ds.rot *= Math.pow(0.92, dt);
+              if (ds.timer < 8) {
+                const ease = Math.pow(0.76, dt);
+                ds.dropY *= ease;
+                ds.rot *= ease;
+              }
+              ds.el.style.transform = `translate(${ds.px.toFixed(1)}px, ${ds.py.toFixed(1)}px)`;
               if (ds.svg) ds.svg.style.transform = `translateY(${ds.dropY.toFixed(1)}px) rotate(${ds.rot.toFixed(1)}deg)`;
               if (ds.timer <= 0) {
                 ds.mode = 'patrol';
@@ -2972,7 +2950,6 @@
                   : ds.isGold
                     ? 'hue-rotate(15deg) saturate(2.4) brightness(1.18) drop-shadow(0 0 14px rgba(250,204,21,0.85))'
                     : '';
-                // Always spawn farthest horizontally from the active drone within nav bar bounds
                 const b = getDroneBounds();
                 if (other && other.mode !== 'cooldown') {
                   const midX = (b.minX + b.maxX) / 2;
@@ -3090,7 +3067,7 @@
               playSfx('ko'); triggerShake(12, 16);
               spawnSparks(anchorX, ay, '#EF4444', 32);
               spawnSparks(anchorX, ay, '#FDE047', 18);
-              endSummaryText = `HIT! Score: ${totalScore} • Best: ${bestScore} (Click to close)`;
+              endSummaryText = `HIT! Score: ${totalScore} • Best: ${bestScore} (Tap to Play Again)`;
               endSummaryTimer = 1;
               waitingForDismiss = true;
               missiles.splice(i, 1);
@@ -3166,51 +3143,6 @@
             slingRafId = null;
           }
         };
-
-        // Lightweight Ambient Drone Patrol (runs smoothly when Sling is off)
-        let lastAmbientTime = performance.now();
-        const loopAmbientDrones = (now = performance.now()) => {
-          if (!slingEnabled && !document.hidden) {
-            const dt = Math.min(2.4, Math.max(0.5, (now - lastAmbientTime) / 16.6667));
-            if (droneStates.length === 2 && droneStates[0].vx * droneStates[1].vx > 0) {
-              const b = getDroneBounds();
-              const midX = (b.minX + b.maxX) / 2;
-              const flip = droneStates[0].px > midX ? droneStates[0] : droneStates[1];
-              flip.vx *= -1;
-              flip.tx = flip.vx > 0 ? midX + Math.random() * (b.maxX - midX) : b.minX + Math.random() * (midX - b.minX);
-            }
-            droneStates.forEach((ds) => {
-              const spd = getDroneSpeed(ds);
-              const b = getDroneBounds();
-              const pad = Math.min(36, (b.maxX - b.minX) * 0.14);
-              const dx = ds.tx - ds.px;
-              const dy = ds.ty - ds.py;
-              const dist = Math.hypot(dx, dy);
-              if (dist < 42 || ds.px <= b.minX + pad || ds.px >= b.maxX - pad) {
-                pickRandomWaypoint(ds);
-              }
-              let targetVx = (dx / (dist || 1)) * spd;
-              let targetVy = (dy / (dist || 1)) * spd;
-              if (ds.px < b.minX + pad) targetVx = Math.max(targetVx, spd * 0.85);
-              if (ds.px > b.maxX - pad) targetVx = Math.min(targetVx, -spd * 0.85);
-              const turnRate = Math.min(1, 0.055 * dt);
-              ds.vx = (ds.vx !== undefined ? ds.vx : targetVx) + (targetVx - (ds.vx !== undefined ? ds.vx : targetVx)) * turnRate;
-              ds.vy = (ds.vy !== undefined ? ds.vy : targetVy) + (targetVy - (ds.vy !== undefined ? ds.vy : targetVy)) * turnRate;
-              const curSpd = Math.hypot(ds.vx, ds.vy) || 1;
-              ds.vx = (ds.vx / curSpd) * spd;
-              ds.vy = (ds.vy / curSpd) * spd;
-              ds.px = Math.max(b.minX, Math.min(b.maxX, ds.px + ds.vx * dt));
-              ds.py = Math.max(b.minY, Math.min(b.maxY, ds.py + ds.vy * dt));
-              ds.facing = ds.vx < 0 ? -1 : 1;
-              const tilt = Math.max(-8, Math.min(8, ds.vx * 1.9));
-              ds.el.style.transform = `translate(${ds.px.toFixed(1)}px, ${ds.py.toFixed(1)}px) rotate(${tilt.toFixed(1)}deg)`;
-              if (ds.svg) ds.svg.style.transform = ds.facing === -1 ? 'scaleX(-1)' : '';
-            });
-          }
-          lastAmbientTime = now;
-          requestAnimationFrame(loopAmbientDrones);
-        };
-        requestAnimationFrame(loopAmbientDrones);
       }
     });
   </script>
