@@ -513,9 +513,6 @@
       <div id="sling-score-badge" class="glass-hud border border-electric/40 rounded-full px-3 py-1.5 font-mono text-[10px] font-bold tracking-[0.12em] text-blue-300 shadow-xl shadow-black/50 uppercase">
         Score <span id="sling-score-val" class="text-white ml-1">0</span>
       </div>
-      <div id="sling-combo-badge" class="hidden glass-hud border border-amber-400/50 rounded-full px-2.5 py-1.5 font-mono text-[10px] font-bold tracking-[0.1em] text-amber-300 shadow-xl shadow-black/50 uppercase">
-        x<span id="sling-combo-val">2</span>
-      </div>
       <div id="sling-best-badge" class="glass-hud border border-white/15 rounded-full px-2.5 py-1.5 font-mono text-[10px] font-bold tracking-[0.1em] text-ice/75 shadow-xl shadow-black/50 uppercase">
         Best <span id="sling-best-val" class="text-white ml-1">0</span>
       </div>
@@ -1731,8 +1728,6 @@
       const slingToggle = document.getElementById('sling-toggle');
       const slingHud = document.getElementById('sling-hud');
       const scoreValEl = document.getElementById('sling-score-val');
-      const comboBadge = document.getElementById('sling-combo-badge');
-      const comboValEl = document.getElementById('sling-combo-val');
       const bestValEl = document.getElementById('sling-best-val');
       const sfxBtn = document.getElementById('sling-sfx-btn');
       const sfxOnIcon = document.getElementById('sling-sfx-on');
@@ -1762,9 +1757,12 @@
         let sfxEnabled = true;
         let audioCtx = null;
         let jetSoundNodes = null;
-        // Unlock Web Audio API on mobile (iOS Safari / Android Chrome) across user gestures
+        // Unlock Web Audio API on mobile (iOS Safari silent-switch bypass via audioSession + resume)
         const unlockAudio = () => {
           try {
+            if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
+              navigator.audioSession.type = 'playback';
+            }
             if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
             if (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted') {
               audioCtx.resume().catch(() => {});
@@ -1958,10 +1956,6 @@
         const updateScoreUI = () => {
           if (scoreValEl) scoreValEl.textContent = String(totalScore);
           if (bestValEl) bestValEl.textContent = String(bestScore);
-          if (comboBadge && comboValEl) {
-            comboValEl.textContent = String(combo);
-            comboBadge.classList.toggle('hidden', combo < 2);
-          }
         };
 
         const addScore = (pts, popupX, popupY) => {
