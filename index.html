@@ -272,22 +272,7 @@
     .drone-svg-inner { width: 100%; height: 100%; transform-origin: center; }
     @keyframes rotorBlur { 0%, 100% { transform: scaleX(1); opacity: 0.9; } 50% { transform: scaleX(0.25); opacity: 0.45; } }
     .drone-rotor { transform-box: fill-box; transform-origin: center; animation: rotorBlur 0.14s linear infinite; }
-    @keyframes dronePatrolA {
-      0%   { transform: translate(12vw, 12vh) rotate(6deg); }
-      25%  { transform: translate(76vw, 18vh) rotate(-4deg); }
-      50%  { transform: translate(62vw, 38vh) rotate(5deg); }
-      75%  { transform: translate(18vw, 32vh) rotate(-6deg); }
-      100% { transform: translate(12vw, 12vh) rotate(6deg); }
-    }
-    @keyframes dronePatrolB {
-      0%   { transform: translate(78vw, 14vh) rotate(-5deg); }
-      30%  { transform: translate(22vw, 22vh) rotate(6deg); }
-      60%  { transform: translate(34vw, 39vh) rotate(-4deg); }
-      85%  { transform: translate(82vw, 30vh) rotate(5deg); }
-      100% { transform: translate(78vw, 14vh) rotate(-5deg); }
-    }
-    .drone-a { animation: dronePatrolA 18s ease-in-out infinite; }
-    .drone-b { animation: dronePatrolB 21s ease-in-out infinite; }
+    .drone-a, .drone-b { animation: none; }
     .flying-drone.is-stunned { animation-play-state: paused; }
 
     /* Seated 3D Robot */
@@ -456,7 +441,7 @@
     .theme-icon-sun { display: block; }
     .theme-icon-moon { display: none; }
 
-    /* Sling Focus Mode: Give game elements clean visual priority while keeping site recognizable */
+    /* Sling Focus Mode */
     main, header {
       transition: opacity 0.25s ease, filter 0.25s ease;
     }
@@ -1035,7 +1020,7 @@
                     <circle cx="37.7" cy="22" r="0.75" fill="#FFFFFF"/>
                   </g>
                 </g>
-                <!-- Two-Segment Articulated Waving Right Arm (Rendered in Front of Head) -->
+                <!-- Shortened Waving Right Arm -->
                 <g class="robot-wave-arm">
                   <circle cx="46.5" cy="36.5" r="2.8" fill="#334155" stroke="#94A3B8" stroke-width="0.6"/>
                   <rect x="44.2" y="25.2" width="6.6" height="12.8" rx="3.3" fill="url(#robBody)" stroke="#475569" stroke-width="0.7"/>
@@ -1391,7 +1376,7 @@
         document.addEventListener('click', (e) => { if (selectedKey && !quarkSvg.contains(e.target)) { selectedKey = null; clearQuarkState(); } });
       }
 
-      // Copy Buttons (Icon-only, modern Clipboard API + fallback)
+      // Copy Buttons
       const wireCopy = (btnId, labelId, statusId, attr, defaultText) => {
         const btn = document.getElementById(btnId);
         const label = document.getElementById(labelId);
@@ -1419,7 +1404,7 @@
       wireCopy('copy-email-btn', 'copy-email-label', 'copy-email-status', 'data-email', 'Copy Email');
       wireCopy('copy-phone-btn', 'copy-phone-label', 'copy-phone-status', 'data-phone', 'Copy Number');
 
-      // Legal Modal (DPDP Act 2023 aligned, zero em dashes)
+      // Legal Modal
       const policyTexts = {
         privacy: `
           <p class="text-[11px] font-mono text-blue-300 uppercase tracking-wider">Effective Date: December 2026</p>
@@ -1546,7 +1531,7 @@
         let sfxEnabled = true;
         let audioCtx = null;
         let jetSoundNodes = null;
-        // Unlock Web Audio API on mobile (iOS Safari silent-switch bypass via audioSession + resume)
+
         const unlockAudio = () => {
           try {
             if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
@@ -1592,7 +1577,6 @@
             if (audioCtx.state === 'suspended') audioCtx.resume();
             const now = audioCtx.currentTime;
 
-            // Filtered white noise for jet exhaust rush
             const bufferSize = audioCtx.sampleRate * 2;
             const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
             const data = noiseBuffer.getChannelData(0);
@@ -1607,7 +1591,6 @@
             filter.frequency.setValueAtTime(420, now);
             filter.Q.setValueAtTime(0.9, now);
 
-            // Subtle turbine hum
             const hum = audioCtx.createOscillator();
             hum.type = 'sawtooth';
             hum.frequency.setValueAtTime(92, now);
@@ -1615,7 +1598,6 @@
             const humGain = audioCtx.createGain();
             humGain.gain.setValueAtTime(0.018, now);
 
-            // Gentle Doppler-like modulation
             const lfo = audioCtx.createOscillator();
             lfo.frequency.setValueAtTime(0.45, now);
             const lfoGain = audioCtx.createGain();
@@ -1686,15 +1668,14 @@
               osc.start(now);
               osc.stop(now + 0.33);
             } else if (type === 'special') {
-              osc.type = 'sine';
-              osc.frequency.setValueAtTime(420, now);
-              osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
-              osc.frequency.exponentialRampToValueAtTime(620, now + 0.24);
-              osc.frequency.exponentialRampToValueAtTime(1120, now + 0.38);
-              gain.gain.setValueAtTime(0.11 * volBoost, now);
-              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+              osc.type = 'sawtooth';
+              osc.frequency.setValueAtTime(340, now);
+              osc.frequency.exponentialRampToValueAtTime(980, now + 0.16);
+              osc.frequency.exponentialRampToValueAtTime(520, now + 0.32);
+              gain.gain.setValueAtTime(0.09 * volBoost, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
               osc.start(now);
-              osc.stop(now + 0.44);
+              osc.stop(now + 0.38);
             }
           } catch (_) {}
         };
@@ -1706,6 +1687,7 @@
           sfxOnIcon?.classList.toggle('hidden', !sfxEnabled);
           sfxOffIcon?.classList.toggle('hidden', sfxEnabled);
         });
+
         const triggerShake = () => {
           shakeIntensity = 0;
           shakeTimer = 0;
@@ -1737,24 +1719,97 @@
         const popups = [];
         let jet = null;
 
-        const droneStates = droneEls.map((el) => ({
-          el,
-          svg: el.querySelector('.drone-svg-inner'),
-          mode: 'patrol', // 'patrol' | 'stunned' | 'falling' | 'respawning'
-          hp: 100,
-          maxHp: 100,
-          isGold: false,
-          isSpecial: false,
-          specialTimer: 0,
-          timer: 0,
-          dropY: 0,
-          vy: 0,
-          rot: 0,
-          lastX: 0,
-          lastY: 0,
-          facing: 1,
-          speed: 0
-        }));
+        const getDroneMinY = () => (headerEl ? Math.max(88, Math.ceil(headerEl.getBoundingClientRect().bottom) + 14) : 96);
+
+        const getDroneBounds = () => {
+          const navEl = headerEl ? headerEl.querySelector('nav') : null;
+          const navRect = navEl ? navEl.getBoundingClientRect() : null;
+          const droneW = 66;
+          const droneH = 44;
+          const minX = navRect ? Math.ceil(navRect.left) : 16;
+          const maxX = Math.max(minX + 40, (navRect ? Math.floor(navRect.right) : sw - 16) - droneW);
+          const minY = navRect ? Math.ceil(navRect.bottom) + 24 : Math.max(96, getDroneMinY() + 10);
+          const maxY = Math.max(minY + 40, Math.floor(sh * 0.5) - droneH);
+          return { minX, maxX, minY, maxY };
+        };
+
+        const droneStates = droneEls.map((el, idx) => {
+          const b = getDroneBounds();
+          const startX = idx === 0 ? b.minX + (b.maxX - b.minX) * 0.12 : b.minX + (b.maxX - b.minX) * 0.88;
+          const startY = idx === 0 ? b.minY + (b.maxY - b.minY) * 0.2 : b.minY + (b.maxY - b.minY) * 0.75;
+          el.style.transform = `translate(${startX}px, ${startY}px)`;
+          return {
+            el,
+            svg: el.querySelector('.drone-svg-inner'),
+            mode: 'patrol', // 'patrol' | 'stunned' | 'falling' | 'cooldown' | 'respawning'
+            hp: 100,
+            maxHp: 100,
+            isGold: false,
+            isSpecial: false,
+            specialLife: 0,
+            timer: 0,
+            dropY: 0,
+            vy: 0,
+            rot: 0,
+            px: startX,
+            py: startY,
+            tx: idx === 0 ? b.minX + (b.maxX - b.minX) * 0.82 : b.minX + (b.maxX - b.minX) * 0.18,
+            ty: idx === 0 ? b.minY + (b.maxY - b.minY) * 0.65 : b.minY + (b.maxY - b.minY) * 0.25,
+            vx: idx === 0 ? 1.8 : -1.8,
+            lastX: startX,
+            lastY: startY,
+            facing: idx === 0 ? 1 : -1,
+            speed: 0
+          };
+        });
+
+        const getDroneSpeed = (ds) => {
+          if (ds.isSpecial) return sw < 640 ? 3.2 : 4.2;
+          if (ds.isGold) return sw < 640 ? 2.2 : 2.8;
+          return sw < 640 ? 1.8 : 2.0;
+        };
+
+        const pickRandomWaypoint = (ds) => {
+          const other = droneStates.find((o) => o !== ds);
+          const { minX, maxX, minY, maxY } = getDroneBounds();
+          const midX = (minX + maxX) / 2;
+          let targetRight;
+          if (other && other.mode === 'patrol' && other.vx !== undefined) {
+            targetRight = other.vx < 0;
+          } else {
+            targetRight = ds.px < midX;
+          }
+          let bestX = targetRight
+            ? midX + Math.random() * (maxX - midX)
+            : minX + Math.random() * (midX - minX);
+          let bestY = minY + Math.random() * (maxY - minY);
+          let bestScore = -1;
+          for (let attempt = 0; attempt < 6; attempt++) {
+            const cx = targetRight
+              ? midX + Math.random() * (maxX - midX)
+              : minX + Math.random() * (midX - minX);
+            const cy = minY + Math.random() * (maxY - minY);
+            const distOther = other ? Math.hypot(cx - other.px, cy - other.py) : maxX - minX;
+            const distSelf = Math.hypot(cx - ds.px, cy - ds.py);
+            const score = distOther * 0.7 + distSelf * 0.3;
+            if (score > bestScore && distSelf > Math.min(100, (maxX - minX) * 0.2)) {
+              bestScore = score;
+              bestX = cx;
+              bestY = cy;
+            }
+          }
+          ds.tx = bestX;
+          ds.ty = bestY;
+        };
+
+        const advanceCombo = () => {
+          hitStreak += 1;
+          if (hitStreak < 4) {
+            combo = hitStreak + 1;
+          } else {
+            combo = 4 + Math.floor((hitStreak - 3) / 5);
+          }
+        };
 
         const updateScoreUI = () => {
           if (scoreValEl) scoreValEl.textContent = String(totalScore);
@@ -1803,9 +1858,8 @@
             ds.hp = ds.maxHp;
             ds.isGold = false;
             ds.isSpecial = false;
-            ds.specialTimer = 0;
+            ds.specialLife = 0;
             ds.el.style.filter = '';
-            ds.el.style.animationDuration = '';
             ds.timer = 0;
             ds.dropY = 0;
             ds.vy = 0;
@@ -1813,24 +1867,15 @@
             ds.el.classList.remove('is-stunned');
             ds.el.style.opacity = '1';
             ds.el.style.visibility = 'visible';
-            if (ds.svg) ds.svg.style.transform = '';
+            if (ds.svg) ds.svg.style.transform = ds.facing === -1 ? 'scaleX(-1)' : '';
+            pickRandomWaypoint(ds);
           });
-        };
-
-        const advanceCombo = () => {
-          hitStreak += 1;
-          if (hitStreak < 4) {
-            combo = hitStreak + 1;
-          } else {
-            combo = 4 + Math.floor((hitStreak - 3) / 5);
-          }
         };
 
         const resetIdleTimer = () => {
           clearTimeout(idleTimer);
           if (slingEnabled) {
             idleTimer = setTimeout(() => {
-              // Don't auto-disable mid-airstrike or while a missile is incoming
               if (jet !== null || missiles.length > 0) {
                 resetIdleTimer();
                 return;
@@ -1852,7 +1897,6 @@
           }
           document.body.classList.toggle('select-none', val);
           document.body.classList.toggle('sling-active', val);
-          // Lock page scrolling on both mobile and tablet views while Sling is active
           const lockScroll = val && isMobileOrTablet();
           document.documentElement.style.overflow = lockScroll ? 'hidden' : '';
           document.body.style.overflow = lockScroll ? 'hidden' : '';
@@ -1905,7 +1949,6 @@
 
         const isNearSlingZone = (x, y) => {
           const ay = getAnchorY();
-          // Keep a generous buffer around the slingshot stem, pouch, and bottom-right toggle
           const nearSlingshot = Math.abs(x - anchorX) < 88 && y > ay - 90 && y < ay + 120;
           const nearToggle = x > sw - 200 && y > sh - 100;
           return nearSlingshot || nearToggle;
@@ -1926,7 +1969,6 @@
           scrollUnlockTriggered = false;
           touchStartedNearSling = isNearSlingZone(p.x, p.y);
 
-          // Dedicated lower base handle (below stem) for intentional horizontal movement on mobile & desktop
           if (Math.abs(p.x - anchorX) < 34 && p.y > ay + 48 && p.y < ay + 92) {
             isMovingStem = true;
             hasDraggedOnce = true;
@@ -1935,7 +1977,6 @@
             resetIdleTimer();
             return;
           }
-          // Generous pouch pull zone so aiming on mobile never accidentally shifts the slingshot sideways
           if (Math.hypot(p.x - anchorX, p.y - ay) < 46) {
             isPulling = true;
             hasDraggedOnce = true;
@@ -1950,7 +1991,6 @@
           if (!slingEnabled) return;
           const p = getPointer(e);
 
-          // On mobile and tablet, if the user deliberately swipes vertically far from the sling zone, disable Sling and restore scroll
           if (
             e.touches &&
             e.touches.length &&
@@ -2000,35 +2040,35 @@
           if (Math.hypot(pullX, pullY) > 8) {
             unlockAudio();
             const ay = getAnchorY();
-            const startX = anchorX + pullX;
-            const startY = ay + pullY;
-            if (superShots > 0 && (jet || droneStates.some((d) => d.isSpecial && (d.mode === 'patrol' || d.mode === 'stunned')))) {
+            const hasSpecialActive = droneStates.some((d) => d.isSpecial && d.mode !== 'cooldown' && d.mode !== 'falling');
+            if (superShots > 0 && (jet || hasSpecialActive)) {
               superShots -= 1;
-              playSfx('best');
-              popups.push({ x: anchorX, y: ay - 54, text: 'SUPER SPLIT SHOT!', color: '#38BDF8', life: 1.2 });
-              spawnSparks(startX, startY, '#38BDF8', 22);
+              const startX = anchorX + pullX;
+              const startY = ay + pullY;
               const targets = [];
-              if (jet) targets.push({ type: 'jet', ref: jet });
-              missiles.forEach((m) => targets.push({ type: 'missile', ref: m }));
+              if (jet) targets.push({ type: 'jet' });
               droneStates.forEach((ds) => {
                 if (ds.mode !== 'falling' && ds.mode !== 'cooldown' && ds.mode !== 'respawning') {
-                  targets.push({ type: 'drone', ref: ds });
+                  targets.push({ type: 'drone', ds });
                 }
               });
-              targets.forEach((tgt) => {
+              missiles.forEach((m) => targets.push({ type: 'missile', m }));
+              if (targets.length === 0) targets.push({ type: 'free' });
+              targets.forEach((t) => {
                 rocks.push({
                   x: startX,
                   y: startY,
-                  vx: -pullX * launchPower * 0.4,
-                  vy: -pullY * launchPower * 0.4,
-                  r: 5.5,
+                  vx: -pullX * launchPower,
+                  vy: -pullY * launchPower,
+                  r: 6.2,
                   hitAny: false,
                   isSuper: true,
-                  target: tgt
+                  target: t
                 });
               });
+              popups.push({ x: Math.min(sw - 64, Math.max(64, startX)), y: startY - 24, text: 'SUPER SHOT!', color: '#38BDF8', life: 1.1 });
             } else {
-              rocks.push({ x: startX, y: startY, vx: -pullX * launchPower, vy: -pullY * launchPower, r: 4.8, hitAny: false });
+              rocks.push({ x: anchorX + pullX, y: ay + pullY, vx: -pullX * launchPower, vy: -pullY * launchPower, r: 4.8, hitAny: false });
             }
             playSfx('shoot');
             resetIdleTimer();
@@ -2052,32 +2092,37 @@
           }
         };
 
-        const spawnSplash = (x, y, color = '#38BDF8', maxR = 46) => {
-          splashRings.push({ x, y, r: 6, maxR, life: 1, color });
-          spawnSparks(x, y, color, 22);
+        const spawnSplash = (x, y, color = '#38BDF8', maxR = 54) => {
+          splashRings.push({ x, y, r: 6, maxR, color, life: 1 });
+          spawnSparks(x, y, color, 20);
           spawnSparks(x, y, '#E0F2FE', 10);
         };
 
         const triggerAirstrike = () => {
           if (jet) return;
-          const dir = Math.random() < 0.5 ? 1 : -1;
-          const speed = sw < 640 ? 6.2 : 7.8;
+          const fromLeft = anchorX > sw / 2;
+          const jetSpeed = sw < 640 ? 3.8 : 7.0;
+          const startY = Math.max(52, sh * 0.08);
+          const maxPasses = Math.random() < 0.5 ? 1 : 2;
           jet = {
-            x: dir === 1 ? -100 : sw + 100,
-            y: Math.max(66, sh * 0.14),
-            vx: dir * speed,
-            vy: 0.4,
-            dir,
-            speed,
-            bank: 0,
+            x: fromLeft ? -90 : sw + 90,
+            y: startY,
+            dir: fromLeft ? 1 : -1,
+            speed: jetSpeed,
+            vx: fromLeft ? jetSpeed : -jetSpeed,
+            vy: sw < 640 ? 0.85 : 1.05,
             pass: 1,
-            maxPasses: 2,
-            dropPass: 2,
+            maxPasses,
+            dropPass: maxPasses === 1 ? 1 : (Math.random() < 0.5 ? 1 : 2),
+            dropTargetX: sw * (0.12 + Math.random() * 0.76),
             dropped: false,
-            dropTargetX: Math.max(90, Math.min(sw - 90, anchorX)),
-            preDropTimer: 0
+            preDropTimer: 0,
+            turning: false,
+            turnTimer: 0,
+            turnFromDir: fromLeft ? 1 : -1,
+            rollScale: 1,
+            bank: 0
           };
-          popups.push({ x: sw / 2, y: 78, text: 'INCOMING AIRSTRIKE!', color: '#EF4444', life: 1.4 });
           startJetSound();
         };
 
@@ -2088,7 +2133,6 @@
           const pouchY = ay + pullY;
           const pullRatio = Math.hypot(pullX, pullY) / maxPull;
 
-          // First-time pull hint tooltip above the slingshot
           if (hintTimer > 0) {
             hintTimer -= 1;
             const hAlpha = Math.min(1, hintTimer / 35);
@@ -2113,7 +2157,6 @@
             sctx.restore();
           }
 
-          // Pulsing red lock-on warning reticle when a homing missile is incoming
           if (missiles.length > 0) {
             const pulse = 0.5 + 0.5 * Math.sin(performance.now() * 0.014);
             sctx.save();
@@ -2169,7 +2212,6 @@
           const leftForkX = -18, rightForkX = 18, forkY = -4;
 
           sctx.fillStyle = 'rgba(0,0,0,0.45)'; sctx.beginPath(); sctx.ellipse(0, 66, 22, 5, 0, 0, Math.PI * 2); sctx.fill();
-          // Subtle horizontal slide-bar handle below the stem for easy mobile repositioning
           const isLightHandle = document.documentElement.classList.contains('light');
           sctx.fillStyle = isMovingStem
             ? 'rgba(30, 115, 255, 0.9)'
@@ -2231,7 +2273,6 @@
           sctx.translate(j.x, j.y);
           const scaleX = j.dir * 0.54 * (j.rollScale !== undefined ? j.rollScale : 1);
           sctx.scale(scaleX, 0.54);
-          // Rotate after horizontal flip so nose pitch always matches dive/climb direction
           sctx.rotate(j.bank);
           sctx.shadowColor = 'rgba(0, 0, 0, 0.72)'; sctx.shadowBlur = 22; sctx.shadowOffsetY = 14;
           const abGrad = sctx.createLinearGradient(-46, 0, -92, 0);
@@ -2253,7 +2294,6 @@
           const glassGrad = sctx.createLinearGradient(12, -4, 34, 4);
           glassGrad.addColorStop(0, '#0C4A6E'); glassGrad.addColorStop(0.45, '#38BDF8'); glassGrad.addColorStop(1, '#E0F2FE');
           sctx.fillStyle = glassGrad; sctx.beginPath(); sctx.ellipse(23, 0, 11.5, 3.8, 0, 0, Math.PI * 2); sctx.fill();
-          // Pre-drop red telegraph flash on wingtips
           if (j.preDropTimer > 0 && Math.floor(j.preDropTimer / 3) % 2 === 0) {
             sctx.fillStyle = '#EF4444';
             sctx.beginPath(); sctx.arc(-20, -40, 6, 0, Math.PI * 2); sctx.fill();
@@ -2264,7 +2304,6 @@
 
         let lastFrameTime = performance.now();
         const loopSling = (now = performance.now()) => {
-          // Normalize physics to 60fps so mobile (30-45fps) runs at the same real-world speed as desktop
           const dt = Math.min(2.4, Math.max(0.5, (now - lastFrameTime) / 16.6667));
           lastFrameTime = now;
 
@@ -2286,37 +2325,8 @@
             const rect = ds.el.getBoundingClientRect();
             const cx = rect.left + rect.width / 2;
             const cy = rect.top + rect.height / 2;
-            if (ds.mode === 'patrol' && (ds.lastX || ds.lastY)) {
-              const vx = cx - ds.lastX;
-              ds.speed = Math.hypot(vx, cy - ds.lastY) / dt;
-              if (Math.abs(vx) > 0.35) ds.facing = vx < 0 ? -1 : 1;
-            }
-            ds.lastX = cx;
-            ds.lastY = cy;
             if (ds.mode === 'patrol' && ds.svg) {
               ds.svg.style.transform = ds.facing === -1 ? 'scaleX(-1)' : '';
-            }
-            if (slingEnabled && ds.isSpecial && ds.mode !== 'falling' && ds.mode !== 'cooldown' && ds.mode !== 'respawning') {
-              const pulse = 0.5 + 0.5 * Math.sin(performance.now() * 0.012);
-              const timerPct = Math.max(0, ds.specialTimer / (25 * 60));
-              sctx.save();
-              sctx.translate(cx, cy + (ds.mode === 'stunned' ? ds.dropY : 0));
-              // Outer pulsing magenta/cyan aura
-              const aura = sctx.createRadialGradient(0, 0, 10, 0, 0, 42 + pulse * 8);
-              aura.addColorStop(0, 'rgba(232, 121, 249, 0.34)');
-              aura.addColorStop(0.55, 'rgba(56, 189, 248, 0.18)');
-              aura.addColorStop(1, 'rgba(232, 121, 249, 0)');
-              sctx.fillStyle = aura;
-              sctx.beginPath();
-              sctx.arc(0, 0, 42 + pulse * 8, 0, Math.PI * 2);
-              sctx.fill();
-              // 25s vanish countdown ring
-              sctx.strokeStyle = `rgba(232, 121, 249, ${(0.55 + pulse * 0.4).toFixed(2)})`;
-              sctx.lineWidth = 2.2;
-              sctx.beginPath();
-              sctx.arc(0, 0, 32, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * timerPct);
-              sctx.stroke();
-              sctx.restore();
             }
             if (slingEnabled && ds.mode !== 'falling' && ds.mode !== 'cooldown' && !ds.revealNext) {
               const barW = 42, barH = 4, bx = cx - barW / 2;
@@ -2326,13 +2336,31 @@
                 const barAlpha = ds.mode === 'respawning' ? (parseFloat(ds.el.style.opacity) || 0.1) : 1;
                 sctx.save();
                 sctx.globalAlpha = barAlpha;
+                if (ds.isSpecial && ds.mode !== 'respawning') {
+                  const pulse = 0.5 + 0.5 * Math.sin(performance.now() * 0.01);
+                  const auraR = 32 + pulse * 8;
+                  const aura = sctx.createRadialGradient(cx, cy, 4, cx, cy, auraR);
+                  aura.addColorStop(0, 'rgba(232, 121, 249, 0.42)');
+                  aura.addColorStop(0.55, 'rgba(56, 189, 248, 0.22)');
+                  aura.addColorStop(1, 'rgba(56, 189, 248, 0)');
+                  sctx.fillStyle = aura;
+                  sctx.beginPath();
+                  sctx.arc(cx, cy, auraR, 0, Math.PI * 2);
+                  sctx.fill();
+                  const lifePct = Math.max(0, Math.min(1, ds.specialLife / (25 * 60)));
+                  sctx.strokeStyle = 'rgba(232, 121, 249, 0.72)';
+                  sctx.lineWidth = 2;
+                  sctx.beginPath();
+                  sctx.arc(cx, cy, 29, -Math.PI / 2, -Math.PI / 2 + lifePct * Math.PI * 2);
+                  sctx.stroke();
+                }
                 if (ds.mode === 'stunned' && ds.rot) {
                   sctx.translate(cx, by + barH / 2);
                   sctx.rotate((ds.rot * 0.45 * Math.PI) / 180);
                   sctx.translate(-cx, -(by + barH / 2));
                 }
                 sctx.fillStyle = 'rgba(15, 23, 42, 0.78)'; sctx.beginPath(); sctx.roundRect(bx, by, barW, barH, 2); sctx.fill();
-                sctx.fillStyle = pct > 0.5 ? '#22C55E' : pct > 0.25 ? '#F59E0B' : '#EF4444';
+                sctx.fillStyle = ds.isSpecial ? '#E879F9' : pct > 0.5 ? '#22C55E' : pct > 0.25 ? '#F59E0B' : '#EF4444';
                 sctx.beginPath(); sctx.roundRect(bx, by, barW * pct, barH, 2); sctx.fill();
                 sctx.restore();
               }
@@ -2353,38 +2381,26 @@
             const r = rocks[i];
             const prevX = r.x;
             const prevY = r.y;
+
             if (r.isSuper && r.target) {
-              let tx = r.x;
-              let ty = r.y;
-              let valid = true;
-              if (r.target.type === 'jet') {
-                if (!jet) valid = false;
-                else { tx = jet.x; ty = jet.y; }
-              } else if (r.target.type === 'missile') {
-                if (!missiles.includes(r.target.ref)) valid = false;
-                else { tx = r.target.ref.x; ty = r.target.ref.y; }
-              } else if (r.target.type === 'drone') {
-                const ds = r.target.ref;
-                if (ds.mode === 'falling' || ds.mode === 'cooldown' || ds.mode === 'respawning') valid = false;
-                else {
-                  const rect = ds.el.getBoundingClientRect();
-                  tx = rect.left + rect.width / 2;
-                  ty = rect.top + rect.height / 2;
-                }
+              let tx = null, ty = null;
+              if (r.target.type === 'jet' && jet) {
+                tx = jet.x; ty = jet.y;
+              } else if (r.target.type === 'drone' && r.target.ds.mode !== 'falling' && r.target.ds.mode !== 'cooldown' && r.target.ds.mode !== 'respawning') {
+                const tr = r.target.ds.el.getBoundingClientRect();
+                tx = tr.left + tr.width / 2; ty = tr.top + tr.height / 2;
+              } else if (r.target.type === 'missile' && missiles.includes(r.target.m)) {
+                tx = r.target.m.x; ty = r.target.m.y;
               }
-              if (valid) {
-                const dx = tx - r.x;
-                const dy = ty - r.y;
-                const dist = Math.hypot(dx, dy) || 1;
-                const spd = 14.5;
-                const desiredVx = (dx / dist) * spd;
-                const desiredVy = (dy / dist) * spd;
-                r.vx += (desiredVx - r.vx) * Math.min(1, 0.22 * dt);
-                r.vy += (desiredVy - r.vy) * Math.min(1, 0.22 * dt);
-                r.x += r.vx * dt;
-                r.y += r.vy * dt;
-                if (Math.random() < 0.85) {
-                  sparks.push({ x: r.x, y: r.y, vx: (Math.random() - 0.5) * 1.2, vy: (Math.random() - 0.5) * 1.2, life: 0.48, color: '#38BDF8', r: 2.2 });
+              if (tx !== null && ty !== null) {
+                const dx = tx - r.x, dy = ty - r.y;
+                const d = Math.hypot(dx, dy) || 1;
+                const spd = 16;
+                r.vx += ((dx / d) * spd - r.vx) * Math.min(1, 0.25 * dt);
+                r.vy += ((dy / d) * spd - r.vy) * Math.min(1, 0.25 * dt);
+                r.x += r.vx * dt; r.y += r.vy * dt;
+                if (Math.random() < 0.7) {
+                  sparks.push({ x: r.x, y: r.y, vx: (Math.random() - 0.5) * 1.2, vy: (Math.random() - 0.5) * 1.2, life: 0.45, color: '#38BDF8', r: 2.2 });
                 }
               } else {
                 r.x += r.vx * dt; r.y += r.vy * dt; r.vy += gravity * dt;
@@ -2393,24 +2409,30 @@
               r.x += r.vx * dt; r.y += r.vy * dt; r.vy += gravity * dt;
             }
 
-            if (!r.hitAny && jet && hitSegment(prevX, prevY, r.x, r.y, jet.x, jet.y, 28)) {
+            if (!r.hitAny && jet && hitSegment(prevX, prevY, r.x, r.y, jet.x, jet.y, r.isSuper ? 36 : 28)) {
               r.hitAny = true; missStreak = 0;
               const pts = 250 * combo;
               const multTag = combo > 1 ? ` x${combo}` : '';
               advanceCombo();
               addScore(pts, jet.x, jet.y - 16);
               playSfx('ko'); triggerShake(8, 10); hitStopTimer = 3;
-              popups.push({ x: Math.min(sw - 64, Math.max(64, jet.x)), y: jet.y - 16, text: `+${pts}${multTag} ${r.isSuper ? 'SUPER JET!' : 'JET KO!'}`, color: r.isSuper ? '#38BDF8' : '#FDE047', life: 1 });
+              popups.push({ x: Math.min(sw - 64, Math.max(64, jet.x)), y: jet.y - 16, text: `+${pts}${multTag} JET KO!`, color: '#FDE047', life: 1 });
               if (r.isSuper) spawnSplash(jet.x, jet.y, '#38BDF8', 68);
               else { spawnSparks(jet.x, jet.y, '#F97316', 28); spawnSparks(jet.x, jet.y, '#FDE047', 16); }
-              // Clear any lingering gray exhaust smoke so nothing hangs on the edge after KO
+              for (let s = sparks.length - 1; s >= 0; s--) {
+                if (sparks[s].color === '#94A3B8') sparks.splice(s, 1);
+              }
+              jet = null;
+              stopJetSound();
+              rocks.splice(i, 1);
+              continue;
             }
 
             if (!r.hitAny) {
               let intercepted = false;
               for (let mIdx = missiles.length - 1; mIdx >= 0; mIdx--) {
                 const m = missiles[mIdx];
-                if (hitSegment(prevX, prevY, r.x, r.y, m.x, m.y, 26)) {
+                if (hitSegment(prevX, prevY, r.x, r.y, m.x, m.y, r.isSuper ? 34 : 26)) {
                   r.hitAny = true; missStreak = 0; intercepted = true;
                   const pts = 150 * combo;
                   const multTag = combo > 1 ? ` x${combo}` : '';
@@ -2418,7 +2440,7 @@
                   addScore(pts, m.x, m.y - 14);
                   playSfx('ko'); triggerShake(7, 9); hitStopTimer = 3;
                   popups.push({ x: m.x, y: m.y - 14, text: `+${pts}${multTag} INTERCEPT!`, color: '#38BDF8', life: 1 });
-                  if (r.isSuper) spawnSplash(m.x, m.y, '#38BDF8', 48);
+                  if (r.isSuper) spawnSplash(m.x, m.y, '#38BDF8', 52);
                   else { spawnSparks(m.x, m.y, '#38BDF8', 22); spawnSparks(m.x, m.y, '#FDE047', 14); }
                   missiles.splice(mIdx, 1);
                   rocks.splice(i, 1);
@@ -2445,41 +2467,39 @@
                 if (ds.mode === 'falling' || ds.mode === 'cooldown' || ds.mode === 'respawning') continue;
                 const rect = ds.el.getBoundingClientRect();
                 const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
-                if (hitSegment(prevX, prevY, r.x, r.y, cx, cy, rect.width * 0.44)) {
+                if (hitSegment(prevX, prevY, r.x, r.y, cx, cy, rect.width * (r.isSuper ? 0.56 : 0.44))) {
                   r.hitAny = true; missStreak = 0;
                   const ay = getAnchorY();
                   const dist = Math.hypot(cx - anchorX, cy - ay);
                   const isLongShot = dist > Math.max(260, sh * 0.5) && (ay - cy) > sh * 0.28;
-                  const dmg = r.isSuper ? ds.hp : ((ds.isGold ? 25 : 34) + (isLongShot ? 10 : 0));
+                  const dmg = r.isSuper ? ds.hp : (ds.isGold ? 25 : 34) + (isLongShot ? 10 : 0);
                   ds.hp = Math.max(0, ds.hp - dmg);
-                  spawnSparks(r.x, r.y, ds.isSpecial ? '#E879F9' : (ds.isGold ? '#FDE047' : '#60A5FA'), 14);
+                  if (r.isSuper) spawnSplash(cx, cy, '#38BDF8', 56);
+                  else spawnSparks(r.x, r.y, ds.isSpecial ? '#E879F9' : ds.isGold ? '#FDE047' : '#60A5FA', 14);
                   if (ds.hp <= 0) {
-                    const basePts = (ds.isSpecial ? 300 : (ds.isGold ? 220 : 120)) + (isLongShot ? 60 : 0);
+                    const basePts = (ds.isSpecial ? 300 : ds.isGold ? 220 : 120) + (isLongShot ? 60 : 0);
                     const pts = basePts * combo;
                     const multTag = combo > 1 ? ` x${combo}` : '';
                     advanceCombo();
                     koCount += 1;
                     addScore(pts, cx, cy - 16);
+                    playSfx('ko'); triggerShake(7, 8); hitStopTimer = 3;
                     if (ds.isSpecial) {
                       superShots = 1;
-                      ds.isSpecial = false;
-                      ds.specialTimer = 0;
-                      popups.push({ x: Math.min(sw - 64, Math.max(64, cx)), y: cy - 34, text: 'SUPER SHOT READY!', color: '#38BDF8', life: 1.4 });
+                      popups.push({ x: Math.min(sw - 64, Math.max(64, cx)), y: cy - 34, text: 'SUPER SHOT READY!', color: '#38BDF8', life: 1.35 });
                     }
-                    playSfx('ko'); triggerShake(7, 8); hitStopTimer = 3;
                     popups.push({
                       x: Math.min(sw - 64, Math.max(64, cx)),
                       y: cy - 16,
-                      text: `+${pts}${multTag} ${r.isSuper ? 'SUPER KO!' : (isLongShot ? 'LONG KO!' : 'KO!')}`,
-                      color: r.isSuper ? '#38BDF8' : (ds.isGold ? '#FDE047' : '#34D399'),
+                      text: `+${pts}${multTag} ${isLongShot ? 'LONG KO!' : 'KO!'}`,
+                      color: ds.isSpecial ? '#E879F9' : ds.isGold ? '#FDE047' : '#34D399',
                       life: 1.15
                     });
                     ds.mode = 'falling';
                     ds.vy = -2.2;
                     ds.rot = ds.facing * 22;
                     ds.el.classList.add('is-stunned');
-                    if (r.isSuper) spawnSplash(cx, cy, '#38BDF8', 56);
-                    else spawnSparks(cx, cy, ds.isGold ? '#FDE047' : '#F97316', 24);
+                    spawnSparks(cx, cy, ds.isSpecial ? '#E879F9' : ds.isGold ? '#FDE047' : '#F97316', 24);
                   } else {
                     const pts = (ds.isGold ? 40 : 25) * combo;
                     const multTag = combo > 1 ? ` x${combo}` : '';
@@ -2496,38 +2516,32 @@
                     ds.mode = 'stunned';
                     ds.timer = 16;
                     ds.dropY = 0;
-                    ds.vy = 3.2;
-                    ds.rot = ds.facing * 18;
+                    ds.vy = 2.6;
+                    ds.rot = (Math.random() < 0.5 ? -1 : 1) * 18;
                     ds.el.classList.add('is-stunned');
                   }
+                  rocks.splice(i, 1);
                   break;
                 }
               }
+              if (r.hitAny) continue;
             }
 
-            // Draw stone projectile or sleek homing super missile
+            // Draw projectile
             sctx.save();
+            const g = sctx.createRadialGradient(r.x - 1.5, r.y - 1.5, 0.8, r.x, r.y, r.r);
             if (r.isSuper) {
-              const ang = Math.atan2(r.vy, r.vx);
-              sctx.translate(r.x, r.y);
-              sctx.rotate(ang);
-              sctx.shadowColor = '#38BDF8'; sctx.shadowBlur = 14;
-              sctx.fillStyle = '#E0F2FE';
-              sctx.beginPath(); sctx.moveTo(-10, -2.5); sctx.lineTo(-18 - Math.random() * 6, 0); sctx.lineTo(-10, 2.5); sctx.closePath(); sctx.fill();
-              sctx.fillStyle = '#0284C7';
-              sctx.beginPath(); sctx.roundRect(-10, -3.5, 16, 7, 3); sctx.fill();
-              sctx.fillStyle = '#38BDF8';
-              sctx.beginPath(); sctx.moveTo(5, -3.5); sctx.lineTo(13, 0); sctx.lineTo(5, 3.5); sctx.closePath(); sctx.fill();
+              g.addColorStop(0, '#FFFFFF'); g.addColorStop(0.55, '#38BDF8'); g.addColorStop(1, '#1E73FF');
+              sctx.shadowColor = '#38BDF8'; sctx.shadowBlur = 12;
             } else {
-              const g = sctx.createRadialGradient(r.x - 1.5, r.y - 1.5, 0.8, r.x, r.y, r.r);
               g.addColorStop(0, '#F1F5F9'); g.addColorStop(0.65, '#64748B'); g.addColorStop(1, '#1E293B');
-              sctx.fillStyle = g;
-              sctx.beginPath(); sctx.arc(r.x, r.y, r.r, 0, Math.PI * 2); sctx.fill();
             }
+            sctx.fillStyle = g;
+            sctx.beginPath(); sctx.arc(r.x, r.y, r.r, 0, Math.PI * 2); sctx.fill();
             sctx.restore();
 
             if (r.y > sh + 40 || r.x < -60 || r.x > sw + 60) {
-              if (!r.hitAny) {
+              if (!r.hitAny && !r.isSuper) {
                 combo = 1;
                 hitStreak = 0;
                 missStreak += 1;
@@ -2544,23 +2558,56 @@
             }
           }
 
-          // Drone Stun / Fall / Cooldown / Respawn state machine
+          // Drone Random Patrol / Stun / Fall / Cooldown / Respawn state machine
+          if (droneStates.length === 2 && droneStates[0].mode === 'patrol' && droneStates[1].mode === 'patrol') {
+            if (droneStates[0].vx * droneStates[1].vx > 0) {
+              const b = getDroneBounds();
+              const midX = (b.minX + b.maxX) / 2;
+              const flip = droneStates[0].px > midX ? droneStates[0] : droneStates[1];
+              flip.vx *= -1;
+              flip.tx = flip.vx > 0 ? midX + Math.random() * (b.maxX - midX) : b.minX + Math.random() * (midX - b.minX);
+            }
+          }
           droneStates.forEach((ds) => {
-            if (ds.isSpecial && (ds.mode === 'patrol' || ds.mode === 'stunned')) {
-              ds.specialTimer -= dt;
-              if (ds.specialTimer <= 0) {
+            if (ds.isSpecial && ds.mode === 'patrol') {
+              ds.specialLife -= dt;
+              if (ds.specialLife <= 0) {
                 ds.isSpecial = false;
-                ds.specialTimer = 0;
+                ds.el.style.filter = 'none';
                 ds.mode = 'cooldown';
-                ds.timer = 18;
+                ds.timer = 24;
                 ds.el.style.visibility = 'hidden';
                 ds.el.style.opacity = '0';
-                ds.el.style.filter = 'none';
-                ds.el.style.animationDuration = '';
-                popups.push({ x: ds.lastX, y: ds.lastY, text: 'VANISHED!', color: '#E879F9', life: 0.9 });
+                return;
               }
             }
-            if (ds.mode === 'stunned') {
+            if (ds.mode === 'patrol') {
+              const spd = getDroneSpeed(ds);
+              const b = getDroneBounds();
+              const pad = Math.min(36, (b.maxX - b.minX) * 0.14);
+              const dx = ds.tx - ds.px;
+              const dy = ds.ty - ds.py;
+              const dist = Math.hypot(dx, dy);
+              if (dist < 42 || ds.px <= b.minX + pad || ds.px >= b.maxX - pad) {
+                pickRandomWaypoint(ds);
+              }
+              let targetVx = (dx / (dist || 1)) * spd;
+              let targetVy = (dy / (dist || 1)) * spd;
+              if (ds.px < b.minX + pad) targetVx = Math.max(targetVx, spd * 0.85);
+              if (ds.px > b.maxX - pad) targetVx = Math.min(targetVx, -spd * 0.85);
+              const turnRate = Math.min(1, 0.055 * dt);
+              ds.vx = (ds.vx !== undefined ? ds.vx : targetVx) + (targetVx - (ds.vx !== undefined ? ds.vx : targetVx)) * turnRate;
+              ds.vy = (ds.vy !== undefined ? ds.vy : targetVy) + (targetVy - (ds.vy !== undefined ? ds.vy : targetVy)) * turnRate;
+              const curSpd = Math.hypot(ds.vx, ds.vy) || 1;
+              ds.vx = (ds.vx / curSpd) * spd;
+              ds.vy = (ds.vy / curSpd) * spd;
+              ds.px = Math.max(b.minX, Math.min(b.maxX, ds.px + ds.vx * dt));
+              ds.py = Math.max(b.minY, Math.min(b.maxY, ds.py + ds.vy * dt));
+              ds.facing = ds.vx < 0 ? -1 : 1;
+              ds.speed = spd;
+              const tilt = Math.max(-8, Math.min(8, ds.vx * 1.9));
+              ds.el.style.transform = `translate(${ds.px.toFixed(1)}px, ${ds.py.toFixed(1)}px) rotate(${tilt.toFixed(1)}deg)`;
+            } else if (ds.mode === 'stunned') {
               ds.timer -= dt;
               ds.dropY += ds.vy * dt;
               ds.vy *= Math.pow(0.84, dt);
@@ -2595,32 +2642,43 @@
             } else if (ds.mode === 'cooldown') {
               ds.timer -= dt;
               if (ds.timer <= 0) {
-                const rect = ds.el.getBoundingClientRect();
                 dronesSpawnedCount += 1;
-                const otherIsSpecial = droneStates.some((other) => other !== ds && other.isSpecial);
-                const otherIsGold = droneStates.some((other) => other !== ds && other.isGold);
+                const other = droneStates.find((o) => o !== ds);
+                const otherIsGold = other && other.isGold;
+                const otherIsSpecial = other && other.isSpecial;
                 const shouldBeSpecial = dronesSpawnedCount >= nextSpecialSpawn && !otherIsSpecial;
                 const shouldBeGold = !shouldBeSpecial && dronesSpawnedCount >= nextGoldSpawn && !otherIsGold;
                 ds.isSpecial = shouldBeSpecial;
                 ds.isGold = shouldBeGold;
                 if (shouldBeSpecial) {
                   nextSpecialSpawn = dronesSpawnedCount + 25;
-                  ds.specialTimer = 25 * 60;
+                  ds.specialLife = 25 * 60;
                   playSfx('special');
-                  popups.push({ x: sw / 2, y: 96, text: 'SPECIAL DRONE INBOUND!', color: '#E879F9', life: 1.5 });
-                } else if (shouldBeGold) {
+                }
+                if (shouldBeGold) {
                   nextGoldSpawn = dronesSpawnedCount + 15;
                 }
                 ds.maxHp = 100;
                 ds.hp = ds.maxHp;
-                if (ds.isSpecial) {
-                  ds.el.style.filter = 'hue-rotate(115deg) saturate(2.8) brightness(1.2) drop-shadow(0 0 14px rgba(232,121,249,0.9))';
-                  ds.el.style.animationDuration = '8.5s';
+                ds.el.style.filter = ds.isSpecial
+                  ? 'hue-rotate(255deg) saturate(3.2) brightness(1.22) drop-shadow(0 0 18px rgba(232,121,249,0.95)) drop-shadow(0 0 28px rgba(56,189,248,0.7))'
+                  : ds.isGold
+                    ? 'hue-rotate(15deg) saturate(2.4) brightness(1.18) drop-shadow(0 0 14px rgba(250,204,21,0.85))'
+                    : '';
+                // Always spawn farthest horizontally from the active drone within nav bar bounds
+                const b = getDroneBounds();
+                if (other && other.mode !== 'cooldown') {
+                  const midX = (b.minX + b.maxX) / 2;
+                  ds.px = other.px < midX
+                    ? b.maxX - Math.random() * ((b.maxX - b.minX) * 0.14)
+                    : b.minX + Math.random() * ((b.maxX - b.minX) * 0.14);
                 } else {
-                  ds.el.style.filter = ds.isGold ? 'sepia(1) saturate(4) hue-rotate(6deg) brightness(1.15) drop-shadow(0 0 12px rgba(250,204,21,0.75))' : 'none';
-                  ds.el.style.animationDuration = ds.isGold ? '13s' : '';
+                  ds.px = b.minX + Math.random() * (b.maxX - b.minX);
                 }
-                ds.dropY = -(Math.max(120, rect.top + 110));
+                ds.py = b.minY + Math.random() * Math.max(20, b.maxY - b.minY);
+                ds.el.style.transform = `translate(${ds.px.toFixed(1)}px, ${ds.py.toFixed(1)}px)`;
+                pickRandomWaypoint(ds);
+                ds.dropY = -(Math.max(120, ds.py + 110));
                 ds.el.style.opacity = '0';
                 ds.el.style.visibility = 'hidden';
                 if (ds.svg) ds.svg.style.transform = `translateY(${ds.dropY.toFixed(1)}px)`;
@@ -2678,7 +2736,6 @@
             }
             if (jet) {
               drawJet(jet);
-              // Brief spawn edge warning arrow
               if ((jet.dir === 1 && jet.x < 30) || (jet.dir === -1 && jet.x > sw - 30)) {
                 const ex = jet.dir === 1 ? 18 : sw - 18;
                 const pulse = 0.5 + 0.5 * Math.sin(performance.now() * 0.02);
@@ -2722,33 +2779,30 @@
             sctx.beginPath(); sctx.moveTo(8, -3); sctx.lineTo(14, 0); sctx.lineTo(8, 3); sctx.closePath(); sctx.fill();
             sctx.restore();
 
-            if (Math.hypot(m.x - anchorX, m.y - ay) < 28) {
-              missiles.splice(i, 1);
-              playSfx('ko');
-              spawnSplash(anchorX, ay, '#EF4444', 58);
+            if (dist < 28) {
+              playSfx('ko'); triggerShake(12, 16);
+              spawnSparks(anchorX, ay, '#EF4444', 32);
+              spawnSparks(anchorX, ay, '#FDE047', 18);
               endSummaryText = `HIT! Score: ${totalScore} • Best: ${bestScore} (Click to close)`;
-              endSummaryTimer = 110;
+              endSummaryTimer = 1;
               waitingForDismiss = true;
-              continue;
-            }
-            if (m.y > sh + 60 || m.x < -60 || m.x > sw + 60) {
+              missiles.splice(i, 1);
+            } else if (m.y > sh + 60 || m.x < -80 || m.x > sw + 80) {
               missiles.splice(i, 1);
             }
           }
 
-          // Special Super Splash Shockwave Rings
+          // Super Shot Splash Shockwave Rings
           for (let i = splashRings.length - 1; i >= 0; i--) {
             const sr = splashRings[i];
-            sr.r += (sr.maxR - sr.r) * Math.min(1, 0.16 * dt);
-            sr.life -= 0.036 * dt;
+            sr.r += (sr.maxR - sr.r) * Math.min(1, 0.22 * dt);
+            sr.life -= 0.045 * dt;
             if (sr.life <= 0) { splashRings.splice(i, 1); continue; }
             sctx.save();
             sctx.globalAlpha = Math.max(0, sr.life);
             sctx.strokeStyle = sr.color;
-            sctx.lineWidth = 3.5 * sr.life;
+            sctx.lineWidth = 3 * sr.life + 1;
             sctx.beginPath(); sctx.arc(sr.x, sr.y, sr.r, 0, Math.PI * 2); sctx.stroke();
-            sctx.fillStyle = 'rgba(56, 189, 248, 0.18)';
-            sctx.beginPath(); sctx.arc(sr.x, sr.y, sr.r * 0.72, 0, Math.PI * 2); sctx.fill();
             sctx.restore();
           }
 
@@ -2805,6 +2859,51 @@
             slingRafId = null;
           }
         };
+
+        // Lightweight Ambient Drone Patrol (runs smoothly when Sling is off)
+        let lastAmbientTime = performance.now();
+        const loopAmbientDrones = (now = performance.now()) => {
+          if (!slingEnabled && !document.hidden) {
+            const dt = Math.min(2.4, Math.max(0.5, (now - lastAmbientTime) / 16.6667));
+            if (droneStates.length === 2 && droneStates[0].vx * droneStates[1].vx > 0) {
+              const b = getDroneBounds();
+              const midX = (b.minX + b.maxX) / 2;
+              const flip = droneStates[0].px > midX ? droneStates[0] : droneStates[1];
+              flip.vx *= -1;
+              flip.tx = flip.vx > 0 ? midX + Math.random() * (b.maxX - midX) : b.minX + Math.random() * (midX - b.minX);
+            }
+            droneStates.forEach((ds) => {
+              const spd = getDroneSpeed(ds);
+              const b = getDroneBounds();
+              const pad = Math.min(36, (b.maxX - b.minX) * 0.14);
+              const dx = ds.tx - ds.px;
+              const dy = ds.ty - ds.py;
+              const dist = Math.hypot(dx, dy);
+              if (dist < 42 || ds.px <= b.minX + pad || ds.px >= b.maxX - pad) {
+                pickRandomWaypoint(ds);
+              }
+              let targetVx = (dx / (dist || 1)) * spd;
+              let targetVy = (dy / (dist || 1)) * spd;
+              if (ds.px < b.minX + pad) targetVx = Math.max(targetVx, spd * 0.85);
+              if (ds.px > b.maxX - pad) targetVx = Math.min(targetVx, -spd * 0.85);
+              const turnRate = Math.min(1, 0.055 * dt);
+              ds.vx = (ds.vx !== undefined ? ds.vx : targetVx) + (targetVx - (ds.vx !== undefined ? ds.vx : targetVx)) * turnRate;
+              ds.vy = (ds.vy !== undefined ? ds.vy : targetVy) + (targetVy - (ds.vy !== undefined ? ds.vy : targetVy)) * turnRate;
+              const curSpd = Math.hypot(ds.vx, ds.vy) || 1;
+              ds.vx = (ds.vx / curSpd) * spd;
+              ds.vy = (ds.vy / curSpd) * spd;
+              ds.px = Math.max(b.minX, Math.min(b.maxX, ds.px + ds.vx * dt));
+              ds.py = Math.max(b.minY, Math.min(b.maxY, ds.py + ds.vy * dt));
+              ds.facing = ds.vx < 0 ? -1 : 1;
+              const tilt = Math.max(-8, Math.min(8, ds.vx * 1.9));
+              ds.el.style.transform = `translate(${ds.px.toFixed(1)}px, ${ds.py.toFixed(1)}px) rotate(${tilt.toFixed(1)}deg)`;
+              if (ds.svg) ds.svg.style.transform = ds.facing === -1 ? 'scaleX(-1)' : '';
+            });
+          }
+          lastAmbientTime = now;
+          requestAnimationFrame(loopAmbientDrones);
+        };
+        requestAnimationFrame(loopAmbientDrones);
       }
     });
   </script>
