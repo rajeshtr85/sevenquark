@@ -1775,6 +1775,7 @@
         let combo = 1;
         let koCount = 0;
         let dronesSpawnedCount = 0;
+        let nextGoldSpawn = 15;
         let bestScore = parseInt(localStorage.getItem('sq-sling-best') || '0', 10) || 0;
         let newBestShown = false;
         let shakeTimer = 0;
@@ -2010,6 +2011,7 @@
           combo = 1;
           koCount = 0;
           dronesSpawnedCount = 0;
+          nextGoldSpawn = 15;
           newBestShown = false;
           shakeTimer = 0;
           hitStopTimer = 0;
@@ -2692,10 +2694,14 @@
                 const rect = ds.el.getBoundingClientRect();
                 dronesSpawnedCount += 1;
                 const otherIsGold = droneStates.some((other) => other !== ds && other.isGold);
-                ds.isGold = !otherIsGold && (dronesSpawnedCount % 15 === 0);
+                const shouldBeGold = dronesSpawnedCount >= nextGoldSpawn && !otherIsGold;
+                ds.isGold = shouldBeGold;
+                if (shouldBeGold) {
+                  nextGoldSpawn = dronesSpawnedCount + 15;
+                }
                 ds.maxHp = 100;
                 ds.hp = ds.maxHp;
-                ds.el.style.filter = ds.isGold ? 'sepia(1) saturate(4) hue-rotate(6deg) brightness(1.15) drop-shadow(0 0 12px rgba(250,204,21,0.75))' : '';
+                ds.el.style.filter = ds.isGold ? 'sepia(1) saturate(4) hue-rotate(6deg) brightness(1.15) drop-shadow(0 0 12px rgba(250,204,21,0.75))' : 'none';
                 ds.el.style.animationDuration = ds.isGold ? '13s' : '';
                 ds.dropY = -(Math.max(120, rect.top + 110));
                 ds.el.style.opacity = '0';
