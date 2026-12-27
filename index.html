@@ -1761,6 +1761,79 @@
         let shakeIntensity = 0;
         let sfxEnabled = true;
         let audioCtx = null;
+        let jetSoundNodes = null;
+
+        const stopJetSound = () => {
+          if (!jetSoundNodes) return;
+          try {
+            const { gain, src, hum, lfo } = jetSoundNodes;
+            if (audioCtx) {
+              const now = audioCtx.currentTime;
+              gain.gain.cancelScheduledValues(now);
+              gain.gain.setValueAtTime(gain.gain.value, now);
+              gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+            }
+            setTimeout(() => {
+              try { src.stop(); hum.stop(); lfo.stop(); } catch (_) {}
+            }, 220);
+          } catch (_) {}
+          jetSoundNodes = null;
+        };
+
+        const startJetSound = () => {
+          if (!sfxEnabled || jetSoundNodes) return;
+          try {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const now = audioCtx.currentTime;
+
+            // Filtered white noise for jet exhaust rush
+            const bufferSize = audioCtx.sampleRate * 2;
+            const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = noiseBuffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+            const src = audioCtx.createBufferSource();
+            src.buffer = noiseBuffer;
+            src.loop = true;
+
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(420, now);
+            filter.Q.setValueAtTime(0.9, now);
+
+            // Subtle turbine hum
+            const hum = audioCtx.createOscillator();
+            hum.type = 'sawtooth';
+            hum.frequency.setValueAtTime(92, now);
+
+            const humGain = audioCtx.createGain();
+            humGain.gain.setValueAtTime(0.018, now);
+
+            // Gentle Doppler-like modulation
+            const lfo = audioCtx.createOscillator();
+            lfo.frequency.setValueAtTime(0.45, now);
+            const lfoGain = audioCtx.createGain();
+            lfoGain.gain.setValueAtTime(110, now);
+            lfo.connect(lfoGain);
+            lfoGain.connect(filter.frequency);
+
+            const gain = audioCtx.createGain();
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.075, now + 0.35);
+
+            src.connect(filter);
+            filter.connect(gain);
+            hum.connect(humGain);
+            humGain.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            src.start(now);
+            hum.start(now);
+            lfo.start(now);
+            jetSoundNodes = { gain, src, hum, lfo, filter };
+          } catch (_) {}
+        };
 
         const playSfx = (type) => {
           if (!sfxEnabled) return;
@@ -1775,39 +1848,36 @@
             if (type === 'shoot') {
               osc.type = 'triangle';
               osc.frequency.setValueAtTime(220, now);
-              osc.frequency.exponentialRampToValueAtTime(90, now + 0.12);
-              gain.gain.setValueAtTime(0.08, now);
-              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-              osc.start(now); osc.stop(now + 0.13);
+              osc.frequency.exponentialRampToValueAtTime(85, now + 0.11);
+              gain.gain.setValueAtTime(0.09, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+              osc.start(now);
+              osc.stop(now + 0.12);
             } else if (type === 'hit') {
-              osc.type = 'square';
-              osc.frequency.setValueAtTime(520, now);
-              osc.frequency.exponentialRampToValueAtTime(760, now + 0.08);
-              gain.gain.setValueAtTime(0.06, now);
-              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-              osc.start(now); osc.stop(now + 0.11);
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(560, now);
+              osc.frequency.exponentialRampToValueAtTime(240, now + 0.08);
+              gain.gain.setValueAtTime(0.11, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+              osc.start(now);
+              osc.stop(now + 0.1);
             } else if (type === 'ko') {
               osc.type = 'sawtooth';
-              osc.frequency.setValueAtTime(340, now);
-              osc.frequency.exponentialRampToValueAtTime(110, now + 0.28);
-              gain.gain.setValueAtTime(0.09, now);
-              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
-              osc.start(now); osc.stop(now + 0.31);
-            } else if (type === 'jet') {
-              osc.type = 'sawtooth';
-              osc.frequency.setValueAtTime(140, now);
-              osc.frequency.linearRampToValueAtTime(85, now + 0.4);
-              gain.gain.setValueAtTime(0.07, now);
-              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
-              osc.start(now); osc.stop(now + 0.44);
+              osc.frequency.setValueAtTime(260, now);
+              osc.frequency.exponentialRampToValueAtTime(65, now + 0.24);
+              gain.gain.setValueAtTime(0.12, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+              osc.start(now);
+              osc.stop(now + 0.26);
             } else if (type === 'best') {
-              osc.type = 'sine';
+              osc.type = 'triangle';
               osc.frequency.setValueAtTime(523.25, now);
-              osc.frequency.setValueAtTime(659.25, now + 0.09);
-              osc.frequency.setValueAtTime(783.99, now + 0.18);
-              gain.gain.setValueAtTime(0.08, now);
-              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
-              osc.start(now); osc.stop(now + 0.36);
+              osc.frequency.setValueAtTime(659.25, now + 0.07);
+              osc.frequency.setValueAtTime(783.99, now + 0.14);
+              gain.gain.setValueAtTime(0.09, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+              osc.start(now);
+              osc.stop(now + 0.33);
             }
           } catch (_) {}
         };
@@ -1815,6 +1885,7 @@
         sfxBtn?.addEventListener('click', (e) => {
           e.stopPropagation();
           sfxEnabled = !sfxEnabled;
+          if (!sfxEnabled) stopJetSound();
           sfxOnIcon?.classList.toggle('hidden', !sfxEnabled);
           sfxOffIcon?.classList.toggle('hidden', sfxEnabled);
         });
@@ -1899,6 +1970,7 @@
           missiles.length = 0;
           popups.length = 0;
           jet = null;
+          stopJetSound();
           updateScoreUI();
           droneStates.forEach((ds) => {
             ds.mode = 'patrol';
@@ -2079,17 +2151,32 @@
 
         const triggerAirstrike = () => {
           if (jet) return;
+          // Always spawn on the side farthest from the sling's current X position
           const fromLeft = anchorX > sw / 2;
-          const jetSpeed = sw < 640 ? 3.6 : 6.2;
+          const jetSpeed = sw < 640 ? 2.6 : 5.8;
+          const startY = Math.max(52, sh * 0.08);
+          const maxPasses = Math.random() < 0.5 ? 1 : 2;
           jet = {
             x: fromLeft ? -90 : sw + 90,
-            y: Math.max(48, sh * 0.08),
+            y: startY,
             dir: fromLeft ? 1 : -1,
+            speed: jetSpeed,
             vx: fromLeft ? jetSpeed : -jetSpeed,
-            vy: sw < 640 ? 0.35 : 0.48,
-            dropped: false
+            vy: sw < 640 ? 0.85 : 1.05,
+            pass: 1,
+            maxPasses,
+            dropPass: maxPasses === 1 ? 1 : (Math.random() < 0.5 ? 1 : 2),
+            // Truly randomized X across the viewport (12% to 88%) so it never drops from the same spot
+            dropTargetX: sw * (0.12 + Math.random() * 0.76),
+            dropped: false,
+            preDropTimer: 0,
+            turning: false,
+            turnTimer: 0,
+            turnFromDir: fromLeft ? 1 : -1,
+            rollScale: 1,
+            bank: 0
           };
-          playSfx('jet');
+          startJetSound();
         };
 
         const drawSlingshot = () => {
@@ -2168,7 +2255,10 @@
         const drawJet = (j) => {
           sctx.save();
           sctx.translate(j.x, j.y);
-          sctx.scale(j.dir * 0.54, 0.54);
+          const scaleX = j.dir * 0.54 * (j.rollScale !== undefined ? j.rollScale : 1);
+          sctx.scale(scaleX, 0.54);
+          // Rotate after horizontal flip so nose pitch always matches dive/climb direction
+          sctx.rotate(j.bank);
           sctx.shadowColor = 'rgba(0, 0, 0, 0.72)'; sctx.shadowBlur = 22; sctx.shadowOffsetY = 14;
           const abGrad = sctx.createLinearGradient(-46, 0, -92, 0);
           abGrad.addColorStop(0, '#FFFFFF'); abGrad.addColorStop(0.28, '#60A5FA'); abGrad.addColorStop(0.65, '#F97316'); abGrad.addColorStop(1, 'rgba(249, 115, 22, 0)');
@@ -2189,6 +2279,12 @@
           const glassGrad = sctx.createLinearGradient(12, -4, 34, 4);
           glassGrad.addColorStop(0, '#0C4A6E'); glassGrad.addColorStop(0.45, '#38BDF8'); glassGrad.addColorStop(1, '#E0F2FE');
           sctx.fillStyle = glassGrad; sctx.beginPath(); sctx.ellipse(23, 0, 11.5, 3.8, 0, 0, Math.PI * 2); sctx.fill();
+          // Pre-drop red telegraph flash on wingtips
+          if (j.preDropTimer > 0 && Math.floor(j.preDropTimer / 3) % 2 === 0) {
+            sctx.fillStyle = '#EF4444';
+            sctx.beginPath(); sctx.arc(-20, -40, 6, 0, Math.PI * 2); sctx.fill();
+            sctx.beginPath(); sctx.arc(-20, 40, 6, 0, Math.PI * 2); sctx.fill();
+          }
           sctx.restore();
         };
 
@@ -2278,15 +2374,19 @@
             const r = rocks[i];
             r.x += r.vx; r.y += r.vy; r.vy += gravity;
 
-            if (!r.hitAny && jet && Math.hypot(r.x - jet.x, r.y - jet.y) < 30) {
+            if (!r.hitAny && jet && Math.hypot(r.x - jet.x, r.y - jet.y) < 22) {
               r.hitAny = true; missStreak = 0;
               const pts = 250 * combo;
               combo = Math.min(4, combo + 1);
               addScore(pts, jet.x, jet.y - 16);
               playSfx('ko'); triggerShake(8, 10);
-              popups.push({ x: jet.x, y: jet.y - 16, text: `+${pts} JET KO!`, color: '#FDE047', life: 1 });
+              popups.push({ x: Math.min(sw - 64, Math.max(64, jet.x)), y: jet.y - 16, text: `+${pts} JET KO!`, color: '#FDE047', life: 1 });
               spawnSparks(jet.x, jet.y, '#F97316', 28); spawnSparks(jet.x, jet.y, '#FDE047', 16);
-              jet = null; rocks.splice(i, 1); continue;
+              // Clear any lingering gray exhaust smoke so nothing hangs on the edge after KO
+              for (let s = sparks.length - 1; s >= 0; s--) {
+                if (sparks[s].color === '#94A3B8') sparks.splice(s, 1);
+              }
+              jet = null; stopJetSound(); rocks.splice(i, 1); continue;
             }
 
             if (!r.hitAny) {
@@ -2391,38 +2491,112 @@
           }
 
           if (jet) {
-            jet.x += jet.vx;
-            // Subtle dive from top toward mid-sky until it reaches the sling, then level out
-            if (!jet.dropped && jet.y < Math.max(120, sh * 0.28)) {
+            const rightTurnX = sw - 54;
+            const leftTurnX = 54;
+            const launchMissile = (j) => {
+              j.dropped = true;
+              j.preDropTimer = 0;
+              const initSpeed = sw < 640 ? 5.2 : 7.4;
+              const sideKick = (Math.random() < 0.5 ? -1 : 1) * (2.6 + Math.random() * 2.8);
+              missiles.push({
+                x: j.x,
+                y: j.y + 12,
+                vx: j.dir * 1.6 + sideKick,
+                vy: 1.4 + Math.random() * 1.8,
+                speed: initSpeed,
+                wobble: Math.random() * Math.PI * 2,
+                life: 300 // ~5s fuel timeout
+              });
+            };
+
+            if (jet.turning) {
+              // Smooth banking turnaround arc inside the screen
+              jet.turnTimer += 1;
+              const progress = Math.min(1, jet.turnTimer / 22);
+              jet.y += Math.sin(progress * Math.PI) * 1.1;
+              jet.y = Math.max(46, Math.min(sh * 0.52, jet.y));
+              jet.rollScale = Math.max(0.22, Math.abs(Math.cos(progress * Math.PI)));
+              if (progress >= 0.5 && jet.dir === jet.turnFromDir) {
+                jet.dir = -jet.turnFromDir;
+              }
+              if (jet.turnTimer >= 22) {
+                jet.turning = false;
+                jet.rollScale = 1;
+                jet.pass += 1;
+                jet.vx = jet.dir * jet.speed * 1.12;
+                jet.vy = jet.y > sh * 0.28 ? -(sw < 640 ? 0.55 : 0.75) : (sw < 640 ? 0.55 : 0.75);
+              }
+            } else {
+              const prevX = jet.x;
+              jet.x += jet.vx;
               jet.y += jet.vy;
+              const targetBank = Math.max(-0.28, Math.min(0.28, (jet.vy / jet.speed) * 0.95));
+              jet.bank += (targetBank - jet.bank) * 0.12;
+              jet.y = Math.max(46, Math.min(sh * 0.52, jet.y));
+
+              // Telegraph flash right before missile release
+              if (!jet.dropped && jet.pass === jet.dropPass) {
+                const distToDrop = Math.abs(jet.x - jet.dropTargetX);
+                if (distToDrop < 110 && jet.preDropTimer === 0) {
+                  jet.preDropTimer = 18;
+                }
+                if (jet.preDropTimer > 0) jet.preDropTimer -= 1;
+
+                // Crossing check ensures the missile drop is never skipped
+                const crossedDrop = (jet.dir === 1 && prevX <= jet.dropTargetX && jet.x >= jet.dropTargetX) ||
+                                    (jet.dir === -1 && prevX >= jet.dropTargetX && jet.x <= jet.dropTargetX);
+                if (crossedDrop || distToDrop < 24) {
+                  launchMissile(jet);
+                }
+              }
+
+              if (jet.pass < jet.maxPasses && ((jet.dir === 1 && jet.x >= rightTurnX) || (jet.dir === -1 && jet.x <= leftTurnX))) {
+                // Guarantee drop before turning if this was the designated drop pass
+                if (!jet.dropped && jet.pass === jet.dropPass) launchMissile(jet);
+                jet.x = jet.dir === 1 ? rightTurnX : leftTurnX;
+                jet.turning = true;
+                jet.turnTimer = 0;
+                jet.turnFromDir = jet.dir;
+              } else if ((jet.dir === 1 && jet.x > sw + 110) || (jet.dir === -1 && jet.x < -110)) {
+                if (!jet.dropped) launchMissile(jet);
+                jet = null;
+                stopJetSound();
+              }
             }
-            // Subtle jet exhaust smoke trail
-            sparks.push({
-              x: jet.x - jet.dir * 28,
-              y: jet.y + (Math.random() - 0.5) * 4,
-              vx: -jet.dir * 0.8 + (Math.random() - 0.5) * 0.5,
-              vy: (Math.random() - 0.5) * 0.5,
-              life: 0.42,
-              color: '#94A3B8',
-              r: 2.2 + Math.random() * 1.2
-            });
-            // Release homing missile right when flying over the sling
-            if (!jet.dropped && Math.abs(jet.x - anchorX) < 40) {
-              jet.dropped = true;
-              const initSpeed = sw < 640 ? 4.4 : 6.4;
-              missiles.push({ x: jet.x, y: jet.y + 12, vx: jet.dir * 1.8, vy: 2.6, speed: initSpeed });
+
+            if (jet) {
+              // Subtle jet exhaust smoke trail
+              sparks.push({
+                x: jet.x - jet.dir * 28,
+                y: jet.y + (Math.random() - 0.5) * 4,
+                vx: -jet.dir * 0.8 + (Math.random() - 0.5) * 0.5,
+                vy: (Math.random() - 0.5) * 0.5,
+                life: 0.42,
+                color: '#94A3B8',
+                r: 2.2 + Math.random() * 1.2
+              });
+              drawJet(jet);
             }
-            drawJet(jet);
-            if ((jet.dir === 1 && jet.x > sw + 130) || (jet.dir === -1 && jet.x < -130)) jet = null;
           }
 
           for (let i = missiles.length - 1; i >= 0; i--) {
             const m = missiles[i];
+            m.life = (m.life !== undefined ? m.life : 300) - 1;
+            if (m.life <= 0) {
+              spawnSparks(m.x, m.y, '#F97316', 16);
+              missiles.splice(i, 1);
+              continue;
+            }
             const tx = anchorX, ty = getAnchorY() + 18;
             const dx = tx - m.x, dy = ty - m.y, dist = Math.hypot(dx, dy);
             if (dist > 1) {
-              const steer = 0.22;
-              const nvx = (dx / dist) * m.speed, nvy = (dy / dist) * m.speed;
+              m.wobble = (m.wobble || 0) + 0.14;
+              const steer = dist < 160 ? 0.24 : 0.11;
+              const perpX = -dy / dist;
+              const perpY = dx / dist;
+              const weave = dist > 110 ? Math.sin(m.wobble) * 1.6 : 0;
+              const nvx = (dx / dist) * m.speed + perpX * weave;
+              const nvy = (dy / dist) * m.speed + perpY * weave;
               m.vx += (nvx - m.vx) * steer; m.vy += (nvy - m.vy) * steer;
             }
             m.x += m.vx; m.y += m.vy;
