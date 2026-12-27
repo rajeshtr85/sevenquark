@@ -462,11 +462,19 @@
     }
     body.sling-active main {
       opacity: 0.42;
-      filter: brightness(0.75) blur(1px);
+      filter: brightness(0.75);
+    }
+    @media (min-width: 1024px) {
+      body.sling-active main {
+        filter: brightness(0.75) blur(1px);
+      }
+      html.light body.sling-active main {
+        filter: brightness(0.95) blur(1px);
+      }
     }
     html.light body.sling-active main {
       opacity: 0.35;
-      filter: brightness(0.95) blur(1px);
+      filter: brightness(0.95);
     }
   </style>
 </head>
@@ -2413,7 +2421,12 @@
           sctx.restore();
         };
 
-        const loopSling = () => {
+        let lastFrameTime = performance.now();
+        const loopSling = (now = performance.now()) => {
+          // Normalize physics to 60fps so mobile (30-45fps) runs at the same real-world speed as desktop
+          const dt = Math.min(2.4, Math.max(0.5, (now - lastFrameTime) / 16.6667));
+          lastFrameTime = now;
+
           if (hitStopTimer > 0) {
             hitStopTimer -= 1;
             requestAnimationFrame(loopSling);
@@ -2426,13 +2439,13 @@
             const dy = (Math.random() - 0.5) * shakeIntensity * 2;
             sctx.translate(dx, dy);
             document.body.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
-            shakeTimer -= 1;
+            shakeTimer -= dt;
             if (shakeTimer <= 0) {
               shakeIntensity = 0;
               document.body.style.transform = '';
             }
           }
-          anchorX += (targetAnchorX - anchorX) * 0.2;
+          anchorX += (targetAnchorX - anchorX) * Math.min(1, 0.2 * dt);
 
           droneStates.forEach((ds) => {
             const rect = ds.el.getBoundingClientRect();
@@ -2440,7 +2453,7 @@
             const cy = rect.top + rect.height / 2;
             if (ds.mode === 'patrol' && (ds.lastX || ds.lastY)) {
               const vx = cx - ds.lastX;
-              ds.speed = Math.hypot(vx, cy - ds.lastY);
+              ds.speed = Math.hypot(vx, cy - ds.lastY) / dt;
               if (Math.abs(vx) > 0.35) ds.facing = vx < 0 ? -1 : 1;
             }
             ds.lastX = cx;
@@ -2470,15 +2483,15 @@
 
             if (!ds.svg) return;
             if (ds.mode === 'stunned') {
-              ds.timer += 1;
-              if (ds.timer < 30) { ds.vy += 0.3; ds.dropY += ds.vy; ds.rot += Math.sin(ds.timer * 0.65) * 4; }
-              else if (ds.timer < 64) { ds.dropY *= 0.88; ds.rot *= 0.86; }
+              ds.timer += dt;
+              if (ds.timer < 30) { ds.vy += 0.3 * dt; ds.dropY += ds.vy * dt; ds.rot += Math.sin(ds.timer * 0.65) * 4 * dt; }
+              else if (ds.timer < 64) { const damp = Math.pow(0.88, dt); ds.dropY *= damp; ds.rot *= Math.pow(0.86, dt); }
               else { ds.mode = 'patrol'; ds.dropY = 0; ds.vy = 0; ds.rot = 0; ds.el.classList.remove('is-stunned'); ds.svg.style.transform = ''; return; }
               ds.svg.style.transform = `translateY(${ds.dropY.toFixed(1)}px) rotate(${ds.rot.toFixed(1)}deg)`;
             } else if (ds.mode === 'falling') {
-              ds.vy = Math.min(11, ds.vy + 0.24);
-              ds.dropY += ds.vy;
-              ds.rot += 3.2;
+              ds.vy = Math.min(11, ds.vy + 0.24 * dt);
+              ds.dropY += ds.vy * dt;
+              ds.rot += 3.2 * dt;
               const fade = Math.max(0, 1 - Math.max(0, (rect.top + ds.dropY - (sh - 140)) / 180));
               ds.el.style.opacity = fade.toFixed(2);
               ds.svg.style.transform = `translateY(${ds.dropY.toFixed(1)}px) rotate(${ds.rot.toFixed(1)}deg)`;
@@ -2536,7 +2549,7 @@
 
           for (let i = rocks.length - 1; i >= 0; i--) {
             const r = rocks[i];
-            r.x += r.vx; r.y += r.vy; r.vy += gravity;
+            r.x += r.vx * dt; r.y += r.vy * dt; r.vy += gravity * dt;
 
             if (!r.hitAny && jet && Math.hypot(r.x - jet.x, r.y - jet.y) < 22) {
               r.hitAny = true; missStreak = 0;
@@ -2840,7 +2853,7 @@
 
           for (let i = sparks.length - 1; i >= 0; i--) {
             const sp = sparks[i];
-            sp.x += sp.vx; sp.y += sp.vy; sp.vy += 0.14; sp.life -= 0.03;
+            sp.x += sp.vx * dt; sp.y += sp.vy * dt; sp.vy += 0.14 * dt; sp.life -= 0.03 * dt;
             if (sp.life <= 0) { sparks.splice(i, 1); continue; }
             sctx.save(); sctx.globalAlpha = sp.life; sctx.fillStyle = sp.color;
             sctx.beginPath(); sctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2); sctx.fill();
@@ -2850,7 +2863,7 @@
           sctx.restore();
           requestAnimationFrame(loopSling);
         };
-        loopSling();
+        requestAnimationFrame(loopSling);
       }
     });
   </script>
