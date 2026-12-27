@@ -286,13 +286,6 @@
       85%  { transform: translate(82vw, 30vh) rotate(5deg); }
       100% { transform: translate(78vw, 14vh) rotate(-5deg); }
     }
-    @keyframes dronePatrolB {
-      0%   { transform: translate(78vw, 22vh) rotate(-5deg); }
-      30%  { transform: translate(22vw, 30vh) rotate(6deg); }
-      60%  { transform: translate(34vw, 62vh) rotate(-4deg); }
-      85%  { transform: translate(82vw, 46vh) rotate(5deg); }
-      100% { transform: translate(78vw, 22vh) rotate(-5deg); }
-    }
     .drone-a { animation: dronePatrolA 18s ease-in-out infinite; }
     .drone-b { animation: dronePatrolB 21s ease-in-out infinite; }
     .flying-drone.is-stunned { animation-play-state: paused; }
@@ -1769,12 +1762,13 @@
         let sfxEnabled = true;
         let audioCtx = null;
         let jetSoundNodes = null;
-
-        // Unlock Web Audio API on mobile (iOS Safari / Android Chrome) on first user gesture
+        // Unlock Web Audio API on mobile (iOS Safari / Android Chrome) across user gestures
         const unlockAudio = () => {
           try {
             if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            if (audioCtx.state === 'suspended') audioCtx.resume();
+            if (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted') {
+              audioCtx.resume().catch(() => {});
+            }
             const silentBuf = audioCtx.createBuffer(1, 1, 22050);
             const silentSrc = audioCtx.createBufferSource();
             silentSrc.buffer = silentBuf;
@@ -1782,8 +1776,10 @@
             silentSrc.start(0);
           } catch (_) {}
         };
-        document.addEventListener('touchstart', unlockAudio, { passive: true, once: true });
-        document.addEventListener('click', unlockAudio, { passive: true, once: true });
+        document.addEventListener('touchstart', unlockAudio, { passive: true });
+        document.addEventListener('touchend', unlockAudio, { passive: true });
+        document.addEventListener('pointerdown', unlockAudio, { passive: true });
+        document.addEventListener('click', unlockAudio, { passive: true });
 
         const stopJetSound = () => {
           if (!jetSoundNodes) return;
@@ -1841,8 +1837,9 @@
             lfoGain.connect(filter.frequency);
 
             const gain = audioCtx.createGain();
+            const targetJetVol = window.innerWidth < 640 ? 0.16 : 0.085;
             gain.gain.setValueAtTime(0.001, now);
-            gain.gain.linearRampToValueAtTime(0.075, now + 0.35);
+            gain.gain.linearRampToValueAtTime(targetJetVol, now + 0.35);
 
             src.connect(filter);
             filter.connect(gain);
@@ -1865,13 +1862,14 @@
             const now = audioCtx.currentTime;
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
+            const volBoost = window.innerWidth < 640 ? 1.8 : 1;
             osc.connect(gain);
             gain.connect(audioCtx.destination);
             if (type === 'shoot') {
               osc.type = 'triangle';
               osc.frequency.setValueAtTime(220, now);
               osc.frequency.exponentialRampToValueAtTime(85, now + 0.11);
-              gain.gain.setValueAtTime(0.09, now);
+              gain.gain.setValueAtTime(0.09 * volBoost, now);
               gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
               osc.start(now);
               osc.stop(now + 0.12);
@@ -1879,7 +1877,7 @@
               osc.type = 'sine';
               osc.frequency.setValueAtTime(560, now);
               osc.frequency.exponentialRampToValueAtTime(240, now + 0.08);
-              gain.gain.setValueAtTime(0.11, now);
+              gain.gain.setValueAtTime(0.11 * volBoost, now);
               gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
               osc.start(now);
               osc.stop(now + 0.1);
@@ -1887,7 +1885,7 @@
               osc.type = 'sawtooth';
               osc.frequency.setValueAtTime(260, now);
               osc.frequency.exponentialRampToValueAtTime(65, now + 0.24);
-              gain.gain.setValueAtTime(0.12, now);
+              gain.gain.setValueAtTime(0.12 * volBoost, now);
               gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
               osc.start(now);
               osc.stop(now + 0.26);
@@ -1896,7 +1894,7 @@
               osc.frequency.setValueAtTime(523.25, now);
               osc.frequency.setValueAtTime(659.25, now + 0.07);
               osc.frequency.setValueAtTime(783.99, now + 0.14);
-              gain.gain.setValueAtTime(0.09, now);
+              gain.gain.setValueAtTime(0.09 * volBoost, now);
               gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
               osc.start(now);
               osc.stop(now + 0.33);
@@ -2148,6 +2146,7 @@
           if (!isPulling) return;
           isPulling = false;
           if (Math.hypot(pullX, pullY) > 8) {
+            unlockAudio();
             const ay = getAnchorY();
             rocks.push({ x: anchorX + pullX, y: ay + pullY, vx: -pullX * launchPower, vy: -pullY * launchPower, r: 4.8, hitAny: false });
             playSfx('shoot');
