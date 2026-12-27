@@ -2049,6 +2049,8 @@
           }
         };
 
+        const isMobileOrTablet = () => window.innerWidth <= 1180 || (navigator.maxTouchPoints > 0 && window.innerWidth <= 1366);
+
         const setSlingEnabled = (val) => {
           slingEnabled = val;
           slingToggle.checked = val;
@@ -2059,8 +2061,8 @@
           }
           document.body.classList.toggle('select-none', val);
           document.body.classList.toggle('sling-active', val);
-          // Lock page scrolling on mobile view (< 1024px) while Sling is active
-          const lockScroll = val && window.innerWidth < 1024;
+          // Lock page scrolling on both mobile and tablet views while Sling is active
+          const lockScroll = val && isMobileOrTablet();
           document.documentElement.style.overflow = lockScroll ? 'hidden' : '';
           document.body.style.overflow = lockScroll ? 'hidden' : '';
           document.body.style.touchAction = lockScroll ? 'none' : '';
@@ -2097,7 +2099,7 @@
           targetAnchorX = Math.max(60, Math.min(sw - 80, targetAnchorX));
           anchorX = targetAnchorX;
           if (slingEnabled) {
-            const lockScroll = window.innerWidth < 1024;
+            const lockScroll = isMobileOrTablet();
             document.documentElement.style.overflow = lockScroll ? 'hidden' : '';
             document.body.style.overflow = lockScroll ? 'hidden' : '';
             document.body.style.touchAction = lockScroll ? 'none' : '';
@@ -2151,11 +2153,11 @@
           if (!slingEnabled) return;
           const p = getPointer(e);
 
-          // On mobile, if the user deliberately swipes vertically far from the sling zone, disable Sling and restore scroll
+          // On mobile and tablet, if the user deliberately swipes vertically far from the sling zone, disable Sling and restore scroll
           if (
             e.touches &&
             e.touches.length &&
-            window.innerWidth < 1024 &&
+            isMobileOrTablet() &&
             !isPulling &&
             !isMovingStem &&
             !touchStartedNearSling &&
@@ -2678,8 +2680,9 @@
               ds.timer -= dt;
               if (ds.timer <= 0) {
                 const rect = ds.el.getBoundingClientRect();
-                ds.isGold = Math.random() < 0.25;
-                ds.maxHp = ds.isGold ? 100 : 100;
+                const wasGold = ds.isGold;
+                ds.isGold = !wasGold && Math.random() < 0.25;
+                ds.maxHp = 100;
                 ds.hp = ds.maxHp;
                 ds.el.style.filter = ds.isGold ? 'sepia(1) saturate(4) hue-rotate(6deg) brightness(1.15) drop-shadow(0 0 12px rgba(250,204,21,0.75))' : '';
                 ds.el.style.animationDuration = ds.isGold ? '13s' : '';
