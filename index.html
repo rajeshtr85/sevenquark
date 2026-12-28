@@ -1752,7 +1752,8 @@
       // Active Navbar Link Highlighting on Scroll
       const navLinks = document.querySelectorAll('header nav a[href^="#"]');
       const navSections = Array.from(document.querySelectorAll('main section[id]'));
-      let navClickLockUntil = 0;
+      let pendingNavId = null;
+      let navLockTimer = null;
       const setActiveNav = (id) => {
         navLinks.forEach((link) => {
           const isActive = link.getAttribute('href') === `#${id}`;
@@ -1761,12 +1762,23 @@
           link.setAttribute('aria-current', isActive ? 'true' : 'false');
         });
       };
+      const releaseNavLock = () => {
+        pendingNavId = null;
+        if (navLockTimer) {
+          clearTimeout(navLockTimer);
+          navLockTimer = null;
+        }
+      };
       const updateActiveNav = () => {
-        if (!navSections.length || Date.now() < navClickLockUntil) return;
+        if (!navSections.length) return;
         const scrollPos = (window.scrollY || document.documentElement.scrollTop) + 120;
         let currentId = '';
         for (const sec of navSections) {
           if (scrollPos >= sec.offsetTop) currentId = sec.getAttribute('id') || '';
+        }
+        if (pendingNavId) {
+          if (currentId === pendingNavId) releaseNavLock();
+          else return;
         }
         setActiveNav(currentId);
       };
@@ -1774,11 +1786,15 @@
         link.addEventListener('click', () => {
           const href = link.getAttribute('href') || '';
           if (href.startsWith('#') && href.length > 1) {
-            navClickLockUntil = Date.now() + 750;
-            setActiveNav(href.slice(1));
+            pendingNavId = href.slice(1);
+            setActiveNav(pendingNavId);
+            if (navLockTimer) clearTimeout(navLockTimer);
+            navLockTimer = setTimeout(releaseNavLock, 1600);
           }
         });
       });
+      window.addEventListener('wheel', releaseNavLock, { passive: true });
+      window.addEventListener('touchstart', releaseNavLock, { passive: true });
       window.addEventListener('scroll', updateActiveNav, { passive: true });
       updateActiveNav();
 
