@@ -387,11 +387,11 @@
     html.light .text-amber-300 { color: #B45309 !important; }
     html.light .text-cyan-300 { color: #0369A1 !important; }
     /* Active Nav Link Highlight (Dark & Light Mode) */
-    header nav a[aria-current="true"] {
-      color: #60A5FA !important;
+    header nav a[href^="#"] {
       position: relative;
+      transition: color 0.28s ease;
     }
-    header nav a[aria-current="true"]::after {
+    header nav a[href^="#"]::after {
       content: '';
       position: absolute;
       left: 0;
@@ -400,6 +400,17 @@
       height: 2px;
       border-radius: 9999px;
       background-color: #1E73FF;
+      transform: scaleX(0);
+      transform-origin: center;
+      opacity: 0;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+    }
+    header nav a[aria-current="true"] {
+      color: #60A5FA !important;
+    }
+    header nav a[aria-current="true"]::after {
+      transform: scaleX(1);
+      opacity: 1;
     }
     html.light header nav a[aria-current="true"] {
       color: #1E73FF !important;
@@ -1741,6 +1752,7 @@
       // Active Navbar Link Highlighting on Scroll
       const navLinks = document.querySelectorAll('header nav a[href^="#"]');
       const navSections = Array.from(document.querySelectorAll('main section[id]'));
+      let navClickLockUntil = 0;
       const setActiveNav = (id) => {
         navLinks.forEach((link) => {
           const isActive = link.getAttribute('href') === `#${id}`;
@@ -1750,7 +1762,7 @@
         });
       };
       const updateActiveNav = () => {
-        if (!navSections.length) return;
+        if (!navSections.length || Date.now() < navClickLockUntil) return;
         const scrollPos = (window.scrollY || document.documentElement.scrollTop) + 120;
         let currentId = '';
         for (const sec of navSections) {
@@ -1761,7 +1773,10 @@
       navLinks.forEach((link) => {
         link.addEventListener('click', () => {
           const href = link.getAttribute('href') || '';
-          if (href.startsWith('#') && href.length > 1) setActiveNav(href.slice(1));
+          if (href.startsWith('#') && href.length > 1) {
+            navClickLockUntil = Date.now() + 750;
+            setActiveNav(href.slice(1));
+          }
         });
       });
       window.addEventListener('scroll', updateActiveNav, { passive: true });
