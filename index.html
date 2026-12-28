@@ -276,8 +276,6 @@
     .drone-svg-inner { width: 100%; height: 100%; transform-origin: center; }
     @keyframes rotorBlur { 0%, 100% { transform: scaleX(1); opacity: 0.9; } 50% { transform: scaleX(0.25); opacity: 0.45; } }
     .drone-rotor { transform-box: fill-box; transform-origin: center; animation: rotorBlur 0.14s linear infinite; }
-    .drone-a, .drone-b { animation: none; }
-    .flying-drone.is-stunned { animation-play-state: paused; }
 
     /* Seated 3D Robot */
     @keyframes robotBob { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-3px); } }
@@ -387,6 +385,25 @@
     html.light .text-ice\/50 { color: #334155 !important; }
     html.light .text-blue-300 { color: #1D4ED8 !important; }
     html.light .text-amber-300 { color: #B45309 !important; }
+    html.light .text-cyan-300 { color: #0369A1 !important; }
+    /* Active Nav Link Highlight (Dark & Light Mode) */
+    header nav a[aria-current="true"] {
+      color: #60A5FA !important;
+      position: relative;
+    }
+    header nav a[aria-current="true"]::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 2px;
+      border-radius: 9999px;
+      background-color: #1E73FF;
+    }
+    html.light header nav a[aria-current="true"] {
+      color: #1E73FF !important;
+    }
     html.light .border-white\/15,
     html.light .border-white\/10,
     html.light .border-white\/5 { border-color: rgba(15, 23, 42, 0.12) !important; }
@@ -518,11 +535,8 @@
   </div>
 
   <!-- Floating Compact Bold "Sling" Toggle Switch + Live Score -->
-  <div class="fixed bottom-4 right-4 z-[80] flex items-center gap-2">
-    <div id="sling-hud" class="hidden items-center gap-1.5">
-      <div id="sling-combo-badge" class="hidden glass-hud border border-amber-400/50 rounded-full px-2.5 py-1.5 font-mono text-[10px] font-bold tracking-[0.1em] text-amber-300 shadow-xl shadow-black/50 uppercase">
-        x<span id="sling-combo-val">2</span>
-      </div>
+  <div class="fixed bottom-4 left-4 right-4 sm:left-auto z-[80] flex flex-wrap justify-end items-center gap-2 pointer-events-none">
+    <div id="sling-hud" class="hidden flex-wrap justify-end items-center gap-1.5 pointer-events-auto">
       <div id="sling-super-badge" class="hidden glass-hud border border-cyan-400/60 rounded-full px-2.5 py-1.5 font-mono text-[10px] font-bold tracking-[0.1em] text-cyan-300 shadow-xl shadow-black/50 uppercase animate-pulse">
         SUPER
       </div>
@@ -541,7 +555,7 @@
         </svg>
       </button>
     </div>
-    <label for="sling-toggle" class="glass-hud border border-white/15 rounded-full px-3 py-1.5 flex items-center gap-2 shadow-xl shadow-black/50 cursor-pointer hover:border-electric/50 transition-colors select-none">
+    <label for="sling-toggle" class="pointer-events-auto glass-hud border border-white/15 rounded-full px-3 py-1.5 flex items-center gap-2 shadow-xl shadow-black/50 cursor-pointer hover:border-electric/50 transition-colors select-none">
       <span class="font-mono text-[10px] font-bold tracking-[0.14em] text-white uppercase">Sling</span>
       <input id="sling-toggle" type="checkbox" class="sr-only peer" />
       <span class="relative w-7 h-4 rounded-full bg-white/15 peer-checked:bg-electric transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-3 after:h-3 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-3"></span>
@@ -646,7 +660,7 @@
           </h1>
 
           <p class="hero-reveal mt-5 text-base sm:text-lg text-ice/70 max-w-2xl leading-relaxed" style="animation-delay: 0.12s;">
-            Seven Quark Technologies LLP partners with enterprises and product leaders across hardware, embedded firmware, mechanical design, industrial automation, validation labs, and modular enterprise SaaS platforms - delivering turnkey R&amp;D programs at scale.
+            Seven Quark Technologies LLP partners with enterprises and product leaders across hardware, embedded firmware, mechanical design, industrial automation, validation labs, and modular enterprise SaaS platforms, delivering turnkey R&amp;D programs at scale.
           </p>
 
           <div class="hero-reveal mt-8 flex flex-nowrap sm:flex-wrap items-center gap-2.5 sm:gap-4" style="animation-delay: 0.16s;">
@@ -716,23 +730,22 @@
                   <span class="font-mono text-[7px] sm:text-[8px] tracking-[0.14em] text-blue-100/80 uppercase mt-1">ER&amp;D</span>
                 </div>
               </div>
-
-              <p class="mt-2 font-mono text-[9px] sm:text-[10px] tracking-[0.1em] text-ice/60 text-center">
+              <p class="mt-2 font-mono text-[9px] sm:text-[10px] tracking-[0.08em] text-ice/60 text-center">
                 R1 Design &amp; Build &middot; R2 Validate &amp; Produce &middot; R3 Scale &amp; Connect
               </p>
             </div>
 
             <div class="relative z-10 mt-3 pt-3.5 border-t border-white/10 grid grid-cols-3 gap-2.5 sm:gap-3 text-center">
               <div class="p-2.5 rounded-2xl bg-white/[0.02] border border-white/5">
-                <p class="font-mono text-sm font-bold text-white">100%</p>
+                <p class="text-sm font-bold text-white">100%</p>
                 <p class="font-mono text-[9px] tracking-wider text-ice/55 uppercase mt-1">IP Ownership</p>
               </div>
               <div class="p-2.5 rounded-2xl bg-white/[0.02] border border-white/5">
-                <p class="font-mono text-sm font-bold text-electric">E2E</p>
+                <p class="text-sm font-bold text-electric">E2E</p>
                 <p class="font-mono text-[9px] tracking-wider text-ice/55 uppercase mt-1">Accountable</p>
               </div>
               <div class="p-2.5 rounded-2xl bg-white/[0.02] border border-white/5">
-                <p class="font-mono text-sm font-bold text-white">NDA</p>
+                <p class="text-sm font-bold text-white">NDA</p>
                 <p class="font-mono text-[9px] tracking-wider text-ice/55 uppercase mt-1">First Ready</p>
               </div>
             </div>
@@ -832,15 +845,15 @@
 
             <div class="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div class="p-4 sm:p-5 rounded-2xl glass-hud border border-white/10">
-                <p class="font-mono text-xl sm:text-2xl font-bold text-white">6 + 1</p>
+                <p class="text-lg sm:text-xl font-bold text-white whitespace-nowrap tracking-tight">6 + 1</p>
                 <p class="text-xs text-ice/60 mt-1">Fundamental rigor plus one step beyond</p>
               </div>
               <div class="p-4 sm:p-5 rounded-2xl glass-hud border border-white/10">
-                <p class="font-mono text-xl sm:text-2xl font-bold text-white">End-to-End</p>
+                <p class="text-lg sm:text-xl font-bold text-white whitespace-nowrap tracking-tight">End-to-End</p>
                 <p class="text-xs text-ice/60 mt-1">Concept, prototyping, validation &amp; launch</p>
               </div>
               <div class="p-4 sm:p-5 rounded-2xl glass-hud border border-white/10">
-                <p class="font-mono text-xl sm:text-2xl font-bold text-white">IP-First</p>
+                <p class="text-lg sm:text-xl font-bold text-white whitespace-nowrap tracking-tight">IP-First</p>
                 <p class="text-xs text-ice/60 mt-1">Strict confidentiality &amp; clean ownership</p>
               </div>
             </div>
@@ -1487,10 +1500,10 @@
   </main>
 
   <!-- ==================== TABBED POLICY MODAL ==================== -->
-  <div id="policy-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+  <div id="policy-modal" role="dialog" aria-modal="true" aria-labelledby="policy-modal-title" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
     <div class="w-full max-w-2xl glass-hud rounded-2xl border border-white/15 p-6 shadow-2xl">
       <div class="flex items-center justify-between border-b border-white/10 pb-3">
-        <h3 class="text-base font-bold text-white">Legal &amp; Compliance Policies</h3>
+        <h3 id="policy-modal-title" class="text-base font-bold text-white">Legal &amp; Compliance Policies</h3>
         <button id="policy-close-btn" type="button" class="rounded-lg border border-white/15 px-2.5 py-1 text-xs text-ice/80 hover:bg-white/10">Close &times;</button>
       </div>
       <div class="mt-4 flex flex-wrap gap-2 border-b border-white/10 pb-3 text-xs font-mono">
@@ -1627,6 +1640,13 @@
           node.addEventListener('mouseenter', () => { if (!selectedKey) activateQuark(key, node); });
           node.addEventListener('focus', () => activateQuark(key, node));
           node.addEventListener('click', (e) => { e.stopPropagation(); selectedKey = key; activateQuark(key, node); });
+          node.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              selectedKey = key;
+              activateQuark(key, node);
+            }
+          });
         });
         quarkSvg.addEventListener('mouseleave', () => { if (!selectedKey) clearQuarkState(); });
         document.addEventListener('click', (e) => { if (selectedKey && !quarkSvg.contains(e.target)) { selectedKey = null; clearQuarkState(); } });
@@ -1668,7 +1688,7 @@
           <p><strong>1. Information We Collect:</strong> We only collect personal information that you voluntarily provide when contacting us via email (<code>contact@sevenquark.in</code>), phone, or WhatsApp, such as your name, company name, email address, phone number, and project brief.</p>
           <p><strong>2. Purpose of Use:</strong> Your information is used strictly to respond to business inquiries, evaluate engineering/SaaS requirements, prepare proposals, and deliver contracted services under a mutual NDA, SOW, or MSA. <strong>We never sell, rent, or trade personal data</strong> to third parties.</p>
           <p><strong>3. Data Security &amp; Retention:</strong> We implement reasonable technical and organizational safeguards to protect your communications against unauthorized access or disclosure, and retain inquiry records only as long as necessary for business or legal compliance.</p>
-          <p><strong>4. Your Rights &amp; Grievance Redressal:</strong> Under the DPDP Act, 2023, you may request access, correction, or erasure of your personal data, or withdraw consent, by emailing <code>contact@sevenquark.in</code>.</p>
+          <p><strong>4. Your Rights &amp; Grievance Redressal:</strong> Under the DPDP Act, 2023, you may request access, correction, or erasure of your personal data, or withdraw consent, by emailing our designated Grievance Contact (<strong>Rajesh T R</strong>, Founder &amp; Designated Partner) at <code>contact@sevenquark.in</code>.</p>
         `,
         terms: `
           <p class="text-[11px] font-mono text-blue-300 uppercase tracking-wider">Effective Date: December 2026</p>
@@ -1691,6 +1711,8 @@
       };
       const policyModal = document.getElementById('policy-modal');
       const policyContent = document.getElementById('policy-content');
+      const policyCloseBtn = document.getElementById('policy-close-btn');
+      let lastPolicyTrigger = null;
       function setPolicyTab(tab) {
         if (policyContent) policyContent.innerHTML = policyTexts[tab] || policyTexts.privacy;
         document.querySelectorAll('.policy-tab').forEach((btn) => {
@@ -1699,12 +1721,51 @@
             : 'policy-tab rounded-lg bg-white/5 px-3 py-1.5 text-ice/75 hover:bg-white/10';
         });
       }
-      function openPolicyModal(tab) { setPolicyTab(tab); policyModal?.classList.remove('hidden'); policyModal?.classList.add('flex'); }
-      function closePolicyModal() { policyModal?.classList.add('hidden'); policyModal?.classList.remove('flex'); }
-      document.querySelectorAll('.policy-open-btn').forEach((btn) => btn.addEventListener('click', () => openPolicyModal(btn.dataset.policy)));
+      function openPolicyModal(tab, triggerEl) {
+        lastPolicyTrigger = triggerEl || document.activeElement;
+        setPolicyTab(tab);
+        policyModal?.classList.remove('hidden');
+        policyModal?.classList.add('flex');
+        policyCloseBtn?.focus();
+      }
+      function closePolicyModal() {
+        policyModal?.classList.add('hidden');
+        policyModal?.classList.remove('flex');
+        if (lastPolicyTrigger && typeof lastPolicyTrigger.focus === 'function') lastPolicyTrigger.focus();
+      }
+      document.querySelectorAll('.policy-open-btn').forEach((btn) => btn.addEventListener('click', () => openPolicyModal(btn.dataset.policy, btn)));
       document.querySelectorAll('.policy-tab').forEach((btn) => btn.addEventListener('click', () => setPolicyTab(btn.dataset.tab)));
-      document.getElementById('policy-close-btn')?.addEventListener('click', closePolicyModal);
+      policyCloseBtn?.addEventListener('click', closePolicyModal);
       policyModal?.addEventListener('click', (e) => { if (e.target === policyModal) closePolicyModal(); });
+
+      // Active Navbar Link Highlighting on Scroll
+      const navLinks = document.querySelectorAll('header nav a[href^="#"]');
+      const navSections = Array.from(document.querySelectorAll('main section[id]'));
+      const setActiveNav = (id) => {
+        navLinks.forEach((link) => {
+          const isActive = link.getAttribute('href') === `#${id}`;
+          link.classList.toggle('font-semibold', isActive);
+          link.classList.toggle('text-white', isActive);
+          link.setAttribute('aria-current', isActive ? 'true' : 'false');
+        });
+      };
+      const updateActiveNav = () => {
+        if (!navSections.length) return;
+        const scrollPos = (window.scrollY || document.documentElement.scrollTop) + 120;
+        let currentId = '';
+        for (const sec of navSections) {
+          if (scrollPos >= sec.offsetTop) currentId = sec.getAttribute('id') || '';
+        }
+        setActiveNav(currentId);
+      };
+      navLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          const href = link.getAttribute('href') || '';
+          if (href.startsWith('#') && href.length > 1) setActiveNav(href.slice(1));
+        });
+      });
+      window.addEventListener('scroll', updateActiveNav, { passive: true });
+      updateActiveNav();
 
       // Ambient Constellation Canvas
       const canvas = document.getElementById('bg-canvas');
@@ -1745,8 +1806,6 @@
       const slingCanvas = document.getElementById('sling-canvas');
       const slingToggle = document.getElementById('sling-toggle');
       const slingHud = document.getElementById('sling-hud');
-      const comboBadgeEl = document.getElementById('sling-combo-badge');
-      const comboValEl = document.getElementById('sling-combo-val');
       const superBadgeEl = document.getElementById('sling-super-badge');
       const scoreValEl = document.getElementById('sling-score-val');
       const bestValEl = document.getElementById('sling-best-val');
@@ -1787,6 +1846,7 @@
         let endSummaryText = '';
         let endSummaryTimer = 0;
         let waitingForDismiss = false;
+        let gamePaused = false;
         let sfxEnabled = true;
         let audioCtx = null;
         let jetSoundNodes = null;
@@ -2071,10 +2131,6 @@
         const updateScoreUI = () => {
           if (scoreValEl) scoreValEl.textContent = String(totalScore);
           if (bestValEl) bestValEl.textContent = String(bestScore);
-          if (comboBadgeEl && comboValEl) {
-            comboValEl.textContent = String(combo);
-            comboBadgeEl.classList.toggle('hidden', combo <= 1);
-          }
           if (superBadgeEl) {
             superBadgeEl.classList.toggle('hidden', superShots <= 0);
           }
@@ -2152,14 +2208,14 @@
                 resetIdleTimer();
                 return;
               }
-              setSlingEnabled(false);
-            }, 20000);
+              setSlingEnabled(false, true);
+            }, 25000);
           }
         };
 
         const isMobileOrTablet = () => window.innerWidth <= 1180 || (navigator.maxTouchPoints > 0 && window.innerWidth <= 1366);
 
-        const setSlingEnabled = (val) => {
+        const setSlingEnabled = (val, isAutoIdle = false) => {
           slingEnabled = val;
           slingToggle.checked = val;
           if (val) unlockAudio();
@@ -2179,9 +2235,15 @@
           pullX = 0;
           pullY = 0;
           if (val) {
-            resetGameState();
-            anchorX = Math.max(60, Math.min(sw - 80, sw - 140));
-            targetAnchorX = anchorX;
+            if (!gamePaused || waitingForDismiss) {
+              resetGameState();
+              anchorX = Math.max(60, Math.min(sw - 80, sw - 140));
+              targetAnchorX = anchorX;
+            } else {
+              updateScoreUI();
+              if (jet) startJetSound();
+            }
+            gamePaused = false;
             if (!hasDraggedOnce) hintTimer = 190;
             resetIdleTimer();
             if (!slingRafId) {
@@ -2189,6 +2251,8 @@
               slingRafId = requestAnimationFrame(loopSling);
             }
           } else {
+            gamePaused = isAutoIdle;
+            stopJetSound();
             clearTimeout(idleTimer);
             if (slingRafId) {
               cancelAnimationFrame(slingRafId);
@@ -2198,7 +2262,7 @@
           }
         };
 
-        slingToggle.addEventListener('change', (e) => setSlingEnabled(e.target.checked));
+        slingToggle.addEventListener('change', (e) => setSlingEnabled(e.target.checked, false));
 
         window.addEventListener('resize', () => {
           sw = slingCanvas.width = window.innerWidth;
@@ -2450,6 +2514,45 @@
               : `rgba(248, 113, 113, ${(0.65 + pulse * 0.35).toFixed(2)})`;
             sctx.fillText('LOCK', 0, -44);
             sctx.restore();
+          }
+
+          if (hitStreak > 0 || combo > 1) {
+            const isLightMode = document.documentElement.classList.contains('light');
+            const badgeY = ay + 14;
+            const sideOffset = 46;
+            const drawSideBadge = (bx, text, borderColor, textColor) => {
+              sctx.save();
+              sctx.font = '700 10px "JetBrains Mono", monospace';
+              const tw = sctx.measureText(text).width + 14;
+              const clampedX = Math.max(tw / 2 + 8, Math.min(sw - tw / 2 - 8, bx));
+              sctx.fillStyle = isLightMode ? 'rgba(255, 255, 255, 0.92)' : 'rgba(11, 17, 26, 0.88)';
+              sctx.strokeStyle = borderColor;
+              sctx.lineWidth = 1.2;
+              sctx.beginPath();
+              sctx.roundRect(clampedX - tw / 2, badgeY - 10, tw, 20, 10);
+              sctx.fill();
+              sctx.stroke();
+              sctx.fillStyle = textColor;
+              sctx.textAlign = 'center';
+              sctx.fillText(text, clampedX, badgeY + 3.5);
+              sctx.restore();
+            };
+            if (combo > 1) {
+              drawSideBadge(
+                anchorX - sideOffset,
+                `x${combo}`,
+                'rgba(245, 158, 11, 0.7)',
+                isLightMode ? '#B45309' : '#FCD34D'
+              );
+            }
+            if (hitStreak > 0) {
+              drawSideBadge(
+                anchorX + sideOffset,
+                `${hitStreak} HIT`,
+                'rgba(56, 189, 248, 0.7)',
+                isLightMode ? '#0369A1' : '#7DD3FC'
+              );
+            }
           }
 
           if (isPulling && Math.hypot(pullX, pullY) > 6) {
@@ -2948,7 +3051,7 @@
                 ds.el.style.filter = ds.isSpecial
                   ? 'hue-rotate(255deg) saturate(3.2) brightness(1.22) drop-shadow(0 0 18px rgba(232,121,249,0.95)) drop-shadow(0 0 28px rgba(56,189,248,0.7))'
                   : ds.isGold
-                    ? 'hue-rotate(15deg) saturate(2.4) brightness(1.18) drop-shadow(0 0 14px rgba(250,204,21,0.85))'
+                    ? 'sepia(1) saturate(4) hue-rotate(6deg) brightness(1.15) drop-shadow(0 0 14px rgba(250,204,21,0.85))'
                     : '';
                 const b = getDroneBounds();
                 if (other && other.mode !== 'cooldown') {
